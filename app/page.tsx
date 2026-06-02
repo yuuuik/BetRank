@@ -189,6 +189,32 @@ export default function HomePage() {
       </section>
 
 
+      {/* Telegram Banner */}
+      <section className="py-8">
+        <div className="max-w-7xl mx-auto px-4">
+          <a href="https://t.me/TOP_10_KASINO" target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-5 p-6 rounded-2xl border border-sky-500/30 bg-gradient-to-r from-sky-900/40 via-blue-900/30 to-purple-900/30 hover:border-sky-400/60 hover:from-sky-900/60 transition-all group cursor-pointer">
+            <div className="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center shrink-0 text-3xl group-hover:scale-110 transition-transform">
+              ✈️
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-white font-700 text-lg leading-tight" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+                Telegram-канал BetRank
+              </p>
+              <p className="text-sky-300/80 text-sm mt-0.5">
+                Бонусы, новости казино и эксклюзивные промокоды — первыми узнавай в нашем канале
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-500/40 text-sky-300 font-600 text-sm group-hover:bg-sky-500/40 group-hover:text-white transition-all">
+                Подписаться <ArrowRight size={14} />
+              </span>
+              <ArrowRight size={18} className="sm:hidden text-sky-400 group-hover:text-white transition-colors" />
+            </div>
+          </a>
+        </div>
+      </section>
+
       {/* Bottom CTAs */}
       <section className="py-8 pb-16">
         <div className="max-w-7xl mx-auto px-4">
