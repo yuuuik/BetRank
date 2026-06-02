@@ -3,25 +3,25 @@ import Link from 'next/link'
 
 const recentNews = [
   {
-    title: 'РКН продолжает блокировку зарубежных казино без лицензии',
-    date: '2026-03-11',
-    tag: 'Регуляция',
+    title: 'Pragmatic Play запустил летний турнир с призовым фондом 1 000 000 ₽',
+    date: '2026-06-01',
+    tag: 'Акция',
     tagColor: '#22c55e',
-    sourceUrl: 'https://rkn.gov.ru',
+    sourceUrl: 'https://www.pragmaticplay.com/en/',
   },
   {
-    title: 'Pragmatic Play: сетевые турниры по Gates of Olympus',
-    date: '2026-03-08',
-    tag: 'Игры',
+    title: 'Evolution Gaming: новый слот Sweet Bonanza Xmas 2 уже в казино',
+    date: '2026-05-28',
+    tag: 'Новинка',
     tagColor: '#f59e0b',
-    sourceUrl: 'https://www.pragmaticplay.com/en/games/gates-of-olympus/',
+    sourceUrl: 'https://www.evolution.com/games/',
   },
   {
-    title: 'Crazy Time от Evolution — топ live-игра года по версии GamblingInsider',
-    date: '2026-03-05',
-    tag: 'Рейтинг',
+    title: 'Stake Casino обновил VIP-программу: кэшбек до 20% для топ-игроков',
+    date: '2026-05-25',
+    tag: 'Бонус',
     tagColor: '#a855f7',
-    sourceUrl: 'https://www.evolution.com/games/crazy-time/',
+    sourceUrl: 'https://stake.com',
   },
 ]
 
