@@ -89,7 +89,7 @@ export const services: Service[] = [
     fullDescription: `1Win основан в 2016 году. Пакет на 4 депозита: 200%+150%+100%+50%, суммарно до 200 000 ₽ (до 50 000 ₽ на каждый). Казино с тысячами слотов, Авиатор, уникальные быстрые игры 1Win Games.`,
     rating: 4.5, userRating: 4.3, reviewCount: 12350, type: 'casino', founded: 2016,
     license: 'Curaçao eGaming (8048/JAZ)', website: 'https://1win.com',
-    refUrl: 'https://1wguup.com/casino/list?open=register&p=q4lj',
+    refUrl: 'https://one-vv1220.com/casino/list?open=register&p=q4lj',
     mainBonus: '500% до 200 000 ₽ на 4 депозита',
     bonuses: [
       { type: 'deposit', title: 'Мегапакет', description: '200%+150%+100%+50% на первые 4 депозита', amount: 'до 200 000 ₽', wagering: 'ординар кф 3.0+, 5% за выигрыш', validDays: 30 },
@@ -118,7 +118,7 @@ export const services: Service[] = [
     fullDescription: `Vavada работает с 2017 года по лицензии Curaçao. Уникальное предложение: 100 фриспинов без депозита просто за регистрацию. Плюс приветственный бонус 100% до 50 000 ₽ за первый депозит. Тысячи слотов, live-казино, программа лояльности с 12 уровнями.`,
     rating: 4.4, userRating: 4.2, reviewCount: 10500, type: 'casino', founded: 2017,
     license: 'Curaçao eGaming', website: 'https://vavada.com',
-    refUrl: 'https://gate707.com/?promo=01ab618f-1b7a-420f-8614-0b959ba0482b&target=register',
+    refUrl: 'https://getruvada.com/?promo=01ab618f-1b7a-420f-8614-0b959ba0482b&target=register',
     mainBonus: '100 FS без депозита + 100%',
     bonuses: [
       { type: 'registration', title: '100 фриспинов без депозита', description: 'Бесплатные спины за регистрацию', amount: '100 фриспинов', wagering: '60x', validDays: 7 },
@@ -145,7 +145,7 @@ export const services: Service[] = [
     fullDescription: `RamenBet работает по лицензии Curaçao. Оригинальное казино с азиатской тематикой. Бездепозитный бонус 150 фриспинов за регистрацию. Бонус 100% до 50 000 ₽ за первый депозит. Кэшбек до 15%, программа лояльности.`,
     rating: 4.85, userRating: 4.7, reviewCount: 5400, type: 'casino', founded: 2020,
     license: 'Curaçao eGaming', website: 'https://ramenbet.com',
-    refUrl: 'https://52377.call2me.xyz/ru/registration?partner=p52377p3327389pe482',
+    refUrl: 'https://1414.call2me.xyz/ru/registration?partner=p1414p7667pe66b',
     mainBonus: '150 FS без депозита',
     bonuses: [
       { type: 'registration', title: '150 фриспинов без депозита', description: 'Фриспины за регистрацию', amount: '150 фриспинов', wagering: '45x', validDays: 7 },
@@ -174,7 +174,7 @@ export const services: Service[] = [
     fullDescription: `Casino-X работает с 2012 года по лицензии Curaçao. Приветственный пакет до 300 000 ₽ на первые 4 депозита. Более 3000 слотов от 60+ провайдеров. Live-казино с русскоязычными дилерами. Эксклюзивные игры и turbo-режим.`,
     rating: 4.8, userRating: 4.6, reviewCount: 9100, type: 'casino', founded: 2012,
     license: 'Curaçao eGaming', website: 'https://casino-x.com',
-    refUrl: 'https://52377.gameshere.xyz/ru/registration?partner=p52377p3327388p963f',
+    refUrl: 'https://1414.gameshere.xyz/ru/registration2?partner=p1414p7666pa27d',
     mainBonus: 'До 300 000 ₽ на 4 депозита',
     bonuses: [
       { type: 'deposit', title: 'Пакет на 4 депозита', description: 'Суммарно до 300 000 ₽', amount: 'до 300 000 ₽', wagering: '40x', validDays: 30 },
@@ -201,7 +201,7 @@ export const services: Service[] = [
     fullDescription: `Joy Casino работает с 2014 года по лицензии Curaçao. Приветственный бонус 100% до 50 000 ₽ + 100 фриспинов. Тысячи слотов от NetEnt, Microgaming, Play'n GO. Live-казино с реальными дилерами, лотереи, виртуальный спорт.`,
     rating: 4.9, userRating: 4.8, reviewCount: 11300, type: 'casino', founded: 2014,
     license: 'Curaçao eGaming', website: 'https://joycasino.com',
-    refUrl: 'https://52377.call2me.pro/ru/registration?partner=p52377p3327387pf2ab',
+    refUrl: 'https://1414.brightwhale.co/ru/registration?partner=p1414p7665pb33f',
     mainBonus: '100% до 50 000 ₽ + 100 FS',
     bonuses: [
       { type: 'deposit', title: 'Приветственный бонус', description: '100% до 50 000 ₽ + 100 фриспинов', amount: '100% до 50 000 ₽', wagering: '45x', validDays: 30 },
@@ -228,7 +228,7 @@ export const services: Service[] = [
     fullDescription: `RioBet работает по лицензии Curaçao. Приветственный бонус 100% до 30 000 ₽ + 100 фриспинов за первый депозит. Широкий выбор слотов от ведущих провайдеров. Live-казино с реальными дилерами. Кэшбек, программа лояльности.`,
     rating: 4.2, userRating: 4.0, reviewCount: 4100, type: 'casino', founded: 2014,
     license: 'Curaçao eGaming', website: 'https://riobet.com',
-    refUrl: 'https://tracker.referislinks.com/link?btag=104352448_486116',
+    refUrl: 'https://tracker.referiqwlinks.com/link?btag=104352448_486116',
     mainBonus: '100% до 30 000 ₽ + 100 FS',
     bonuses: [
       { type: 'deposit', title: 'Приветственный бонус', description: '100% до 30 000 ₽ + 100 фриспинов', amount: '100% до 30 000 ₽', wagering: '40x', validDays: 30 },
@@ -255,7 +255,7 @@ export const services: Service[] = [
     fullDescription: `MONRO Casino работает по лицензии Curaçao. Элегантный кинематографический стиль. Бездепозитный бонус 100 фриспинов за регистрацию. Приветственный бонус 100% до 30 000 ₽. Слоты, live-казино, программа лояльности.`,
     rating: 4.1, userRating: 4.0, reviewCount: 3400, type: 'casino', founded: 2021,
     license: 'Curaçao eGaming', website: 'https://monro.casino',
-    refUrl: 'https://mnr-blse21.com/c580ddf65',
+    refUrl: 'https://monroway1.com/c580ddf65',
     mainBonus: '100 FS без депозита + 100%',
     bonuses: [
       { type: 'registration', title: '100 фриспинов без депозита', description: 'Фриспины за регистрацию', amount: '100 фриспинов', wagering: '45x', validDays: 7 },
@@ -282,7 +282,7 @@ export const services: Service[] = [
     fullDescription: `STARDA Casino работает по лицензии Curaçao. Бездепозитный бонус 100 фриспинов за регистрацию. Приветственный бонус 100% до 30 000 ₽. Слоты, live-казино, краш-игры Aviator. Кэшбек до 10%.`,
     rating: 4.1, userRating: 4.0, reviewCount: 4800, type: 'casino', founded: 2020,
     license: 'Curaçao eGaming', website: 'https://starda.casino',
-    refUrl: 'https://stardaway2.com/c3b4d2ce8',
+    refUrl: 'https://stardaway63.com/c3b4d2ce8',
     mainBonus: '100 FS без депозита + 100%',
     bonuses: [
       { type: 'registration', title: '100 фриспинов без депозита', description: 'Фриспины за регистрацию', amount: '100 фриспинов', wagering: '45x', validDays: 7 },
@@ -310,7 +310,7 @@ export const services: Service[] = [
     fullDescription: `JET Casino работает по лицензии Curaçao. Бездепозитный бонус 100 фриспинов за регистрацию. Приветственный бонус 150% до 50 000 ₽. Слоты от ведущих провайдеров, live-казино. Быстрые выплаты, программа лояльности.`,
     rating: 4.2, userRating: 4.0, reviewCount: 5200, type: 'casino', founded: 2021,
     license: 'Curaçao eGaming', website: 'https://jet.casino',
-    refUrl: 'https://jetb-intsemed3.com/c0d583288',
+    refUrl: 'https://jetway66.com/c0d583288',
     mainBonus: '100 FS без депозита + 150%',
     bonuses: [
       { type: 'registration', title: '100 фриспинов без депозита', description: 'Фриспины за регистрацию', amount: '100 фриспинов', wagering: '45x', validDays: 7 },
@@ -338,7 +338,7 @@ export const services: Service[] = [
     fullDescription: `ROX Casino работает по лицензии Curaçao. Бездепозитный бонус 100 фриспинов за регистрацию. Приветственный бонус 150% до 50 000 ₽. Слоты, live-казино, Aviator, Crash-игры. Программа лояльности с ежедневными бонусами.`,
     rating: 4.2, userRating: 4.1, reviewCount: 6700, type: 'casino', founded: 2020,
     license: 'Curaçao eGaming', website: 'https://rox.casino',
-    refUrl: 'https://rox-media4.com/c54f8969b',
+    refUrl: 'https://roxway65.com/c54f8969b',
     mainBonus: '100 FS без депозита + 150%',
     bonuses: [
       { type: 'registration', title: '100 фриспинов без депозита', description: 'Фриспины за регистрацию', amount: '100 фриспинов', wagering: '45x', validDays: 7 },
@@ -366,7 +366,7 @@ export const services: Service[] = [
     fullDescription: `MARTIN Casino работает по лицензии Curaçao. Элегантный стиль. Бездепозитный бонус 100 фриспинов за регистрацию. Приветственный бонус 150% до 50 000 ₽. Слоты, live-казино, краш-игры. Программа лояльности.`,
     rating: 4.1, userRating: 4.0, reviewCount: 3700, type: 'casino', founded: 2021,
     license: 'Curaçao eGaming', website: 'https://martin.casino',
-    refUrl: 'https://martin-route-two.com/ce6c79d66',
+    refUrl: 'https://martinway65.com/ce6c79d66',
     mainBonus: '100 FS без депозита + 150%',
     bonuses: [
       { type: 'registration', title: '100 фриспинов без депозита', description: 'Фриспины за регистрацию', amount: '100 фриспинов', wagering: '45x', validDays: 7 },
@@ -393,8 +393,8 @@ export const services: Service[] = [
     description: 'Stake — крупнейшее криптоказино в мире с мгновенными выплатами, 3000+ играми и встроенным букмекером.',
     fullDescription: `Stake — мировой лидер среди криптоказино с лицензией Curaçao. Более 3000 слотов от лучших провайдеров, расширенное live-казино с реальными дилерами, встроенный букмекер с Live-ставками. Мгновенные выплаты в криптовалюте. Уникальные оригинальные игры: Crash, Dice, Mines, Plinko. Программа VIP с персональным менеджером.`,
     rating: 4.35, userRating: 4.3, reviewCount: 28000, type: 'casino', founded: 2017,
-    license: 'Curaçao eGaming (8048/JAZ)', website: 'https://stake.com/?c=FF7nk5KX',
-    refUrl: 'https://stake.com/?c=FF7nk5KX',
+    license: 'Curaçao eGaming (8048/JAZ)', website: 'https://stake3071.com/?c=FF7nk5KX',
+    refUrl: 'https://stake3071.com/?c=FF7nk5KX',
     mainBonus: 'VIP-программа + ежедневные бонусы',
     bonuses: [
       { type: 'cashback', title: 'Rakeback', description: 'Ежедневный рейкбек до 10%', amount: 'до 10%', wagering: '1x', validDays: 1 },
