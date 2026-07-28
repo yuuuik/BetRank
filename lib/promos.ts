@@ -41,8 +41,8 @@ export const promoCodes: PromoCode[] = [
   {
     slug: 'fugu-promo',
     serviceSlug: 'fugu', serviceName: 'FUGU Casino', serviceLogo: '🐡',
-    serviceAccent: '#ec4899', serviceWebsite: 'https://fuguway65.com/cebe2a83e',
-    refUrl: 'https://fuguway65.com/cebe2a83e',
+    serviceAccent: '#ec4899', serviceWebsite: 'https://fuguway610.com/cebe2a83e',
+    refUrl: 'https://fuguway610.com/cebe2a83e',
     code: 'FUGURANK', title: '200% + 200 фриспинов',
     description: 'Промокод BetRank: мегабонус 200% до 50 000₽ и 200 фриспинов. Один из лучших приветственных пакетов.',
     amount: '200% до 50 000 ₽ + 200 FS', type: 'deposit',
