@@ -49,7 +49,7 @@ export function BestBonusesSection() {
                 </p>
               </div>
 
-              <a href={service.refUrl || service.website} target="_blank" rel="noopener noreferrer nofollow"
+              <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
                 className="btn-neon w-full justify-center text-xs py-2">
                 Получить бонус
               </a>

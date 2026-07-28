@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${provider.name} — Игры и казино 2026`,
     description: provider.metaDesc,
+    alternates: { canonical: `/providers/${params.slug}` },
   }
 }
 
@@ -150,7 +151,7 @@ export default function ProviderPage({ params }: Props) {
                       className="hidden sm:block text-xs py-2 px-3 rounded-xl border border-slate-700/40 text-slate-400 hover:text-white hover:border-purple-700/40 transition-all">
                       Обзор
                     </Link>
-                    <a href={casino.refUrl || casino.website} target="_blank" rel="noopener noreferrer nofollow"
+                    <a href={casino.refUrl || casino.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
                       className="btn-neon text-xs py-2 px-3">
                       Играть <ExternalLink size={11} />
                     </a>

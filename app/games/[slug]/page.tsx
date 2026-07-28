@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGameBySlug(params.slug)
   if (!game) return {}
-  return { title: `${game.name} — играть онлайн 2026`, description: game.metaDesc }
+  return { title: `${game.name} — играть онлайн 2026`, description: game.metaDesc, alternates: { canonical: `/games/${params.slug}` } }
 }
 
 const typeLabel: Record<string, string> = { slot: 'Слот', crash: 'Краш-игра', live: 'Live казино', card: 'Карточная', instant: 'Мгновенная' }
@@ -162,7 +162,7 @@ export default function GamePage({ params }: Props) {
                         className="text-xs py-2 px-3 rounded-xl border border-slate-700/40 text-slate-400 hover:text-white hover:border-purple-700/40 transition-all hidden sm:block">
                         Обзор
                       </Link>
-                      <a href={casino.refUrl || casino.website} target="_blank" rel="noopener noreferrer nofollow"
+                      <a href={casino.refUrl || casino.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
                         className="btn-neon text-xs py-2 px-3">
                         Играть <ExternalLink size={11} />
                       </a>

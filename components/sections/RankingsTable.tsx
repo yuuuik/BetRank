@@ -81,7 +81,7 @@ export function RankingsTable() {
                       <span className="text-slate-300 text-sm">{service.minDeposit} ₽</span>
                     </td>
                     <td className="px-4 py-4 text-right">
-                      <a href={service.refUrl || service.website} target="_blank" rel="noopener noreferrer nofollow"
+                      <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
                         className="inline-flex items-center gap-1 btn-neon text-xs py-1.5 px-3">
                         Играть <ExternalLink size={11} />
                       </a>

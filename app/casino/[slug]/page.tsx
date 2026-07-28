@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = casinoCategories.find(c => c.slug === params.slug)
   if (!cat) return {}
-  return { title: cat.title, description: cat.metaDesc }
+  return { title: cat.title, description: cat.metaDesc, alternates: { canonical: `/casino/${params.slug}` } }
 }
 
 export default function CasinoCategoryPage({ params }: Props) {

@@ -124,7 +124,7 @@ export default function NewsPage() {
       </div>
 
       {/* Главная новость */}
-      <a href={featured.sourceUrl} target="_blank" rel="noopener noreferrer nofollow"
+      <a href={featured.sourceUrl} target="_blank" rel="nofollow noopener noreferrer"
         className="block service-card p-6 mb-8 group cursor-pointer">
         <div className="flex items-center gap-2 mb-4 flex-wrap">
           <span className="text-2xl">{featured.emoji}</span>
@@ -155,7 +155,7 @@ export default function NewsPage() {
       {/* Остальные новости */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {rest.map(item => (
-          <a key={item.slug} href={item.sourceUrl} target="_blank" rel="noopener noreferrer nofollow"
+          <a key={item.slug} href={item.sourceUrl} target="_blank" rel="nofollow noopener noreferrer"
             className="service-card p-5 flex flex-col group cursor-pointer">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">

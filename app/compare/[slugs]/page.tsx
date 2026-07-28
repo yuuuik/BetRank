@@ -20,6 +20,10 @@ export async function generateStaticParams() {
   return pairs
 }
 
+// Только заранее сгенерированные пары — иначе любые случайные slug-комбинации
+// рендерились бы и индексировались как тонкие дубли
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [slugA, , slugB] = params.slugs.split('-vs-')
   const a = getBySlug(slugA), b = getBySlug(slugB)
@@ -27,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${a.name} vs ${b.name} — Сравнение 2026`,
     description: `Подробное сравнение ${a.name} и ${b.name}: бонусы, лицензии, выплаты, мобильные приложения. Что выбрать?`,
+    alternates: { canonical: `/compare/${params.slugs}` },
   }
 }
 
@@ -69,7 +74,7 @@ export default function ComparePage({ params }: Props) {
       <p className="text-slate-400 text-center mb-10">Детальное сравнение двух сервисов по всем ключевым параметрам</p>
 
       {/* Шапка сравнения */}
-      <div className="grid grid-cols-3 gap-4 mb-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
         <div className="glass rounded-2xl border border-purple-900/20 p-5 text-center col-start-1">
           <BrandLogo website={a.website} name={a.name} logo={a.logo} logoUrl={a.logoUrl} accentColor={a.accentColor} size="lg" />
           <p className="text-white font-700 text-lg mt-3" style={{ fontFamily: 'Exo 2, sans-serif' }}>{a.name}</p>
@@ -80,7 +85,7 @@ export default function ComparePage({ params }: Props) {
             ))}
           </div>
           <p className="text-amber-400 font-700 mt-1">{a.rating}</p>
-          <a href={a.website} target="_blank" rel="noopener noreferrer nofollow"
+          <a href={a.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
             className="btn-neon text-xs py-2 px-4 mt-3 w-full justify-center">
             Играть <ExternalLink size={11} />
           </a>
@@ -107,7 +112,7 @@ export default function ComparePage({ params }: Props) {
             ))}
           </div>
           <p className="text-amber-400 font-700 mt-1">{b.rating}</p>
-          <a href={b.website} target="_blank" rel="noopener noreferrer nofollow"
+          <a href={b.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
             className="btn-neon text-xs py-2 px-4 mt-3 w-full justify-center">
             Играть <ExternalLink size={11} />
           </a>
@@ -118,31 +123,31 @@ export default function ComparePage({ params }: Props) {
       <div className="glass rounded-2xl border border-purple-900/20 overflow-hidden mb-10">
         {rows.map((row, i) => (
           <div key={i} className={`grid grid-cols-3 border-b border-purple-900/10 last:border-0 ${i % 2 === 0 ? 'bg-white/1' : ''}`}>
-            <div className="px-5 py-3.5 flex items-center">
+            <div className="px-2 sm:px-5 py-3.5 flex items-center">
               {row.type === 'bool' ? (
                 <div className={`flex items-center justify-center ${row.aVal ? 'text-emerald-400' : 'text-red-400/60'}`}>
                   {row.aVal ? <Check size={16} /> : <X size={16} />}
                 </div>
               ) : row.type === 'rating' ? (
-                <span className="text-amber-400 font-700 text-lg" style={{ fontFamily: 'Exo 2, sans-serif' }}>{row.aVal}</span>
+                <span className="text-amber-400 font-700 text-base sm:text-lg" style={{ fontFamily: 'Exo 2, sans-serif' }}>{row.aVal}</span>
               ) : (
-                <span className="text-slate-300 text-sm" style={{ color: row.aVal === row.bVal ? undefined : Number(String(row.aVal).replace(/[^\d]/g, '')) > Number(String(row.bVal).replace(/[^\d]/g, '')) ? a.accentColor : undefined }}>
+                <span className="text-slate-300 text-xs sm:text-sm" style={{ color: row.aVal === row.bVal ? undefined : Number(String(row.aVal).replace(/[^\d]/g, '')) > Number(String(row.bVal).replace(/[^\d]/g, '')) ? a.accentColor : undefined }}>
                   {row.aVal as string}
                 </span>
               )}
             </div>
-            <div className="px-5 py-3.5 flex items-center justify-center border-x border-purple-900/10">
-              <span className="text-slate-500 text-xs text-center">{row.label}</span>
+            <div className="px-1 sm:px-5 py-3.5 flex items-center justify-center border-x border-purple-900/10">
+              <span className="text-slate-500 text-[10px] sm:text-xs text-center">{row.label}</span>
             </div>
-            <div className="px-5 py-3.5 flex items-center justify-end">
+            <div className="px-2 sm:px-5 py-3.5 flex items-center justify-end">
               {row.type === 'bool' ? (
                 <div className={`flex items-center justify-center ${row.bVal ? 'text-emerald-400' : 'text-red-400/60'}`}>
                   {row.bVal ? <Check size={16} /> : <X size={16} />}
                 </div>
               ) : row.type === 'rating' ? (
-                <span className="text-amber-400 font-700 text-lg" style={{ fontFamily: 'Exo 2, sans-serif' }}>{row.bVal}</span>
+                <span className="text-amber-400 font-700 text-base sm:text-lg" style={{ fontFamily: 'Exo 2, sans-serif' }}>{row.bVal}</span>
               ) : (
-                <span className="text-slate-300 text-sm text-right">{row.bVal as string}</span>
+                <span className="text-slate-300 text-xs sm:text-sm text-right">{row.bVal as string}</span>
               )}
             </div>
           </div>

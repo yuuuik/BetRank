@@ -77,7 +77,7 @@ export function HotDealBanner({
           <p className="text-slate-400 text-sm mb-2">{description}</p>
           <CountdownTimer targetDate={expiresAt} accentColor={accentColor} />
         </div>
-        <a href={ctaHref} target="_blank" rel="noopener noreferrer nofollow"
+        <a href={ctaHref} target="_blank" rel="nofollow sponsored noopener noreferrer"
           className="btn-neon shrink-0 text-sm" style={{ '--neon-color': accentColor } as any}>
           {ctaText}
         </a>

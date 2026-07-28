@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${service.name} — Обзор, бонусы и отзывы 2026`,
     description: `Полный обзор ${service.name}: ${service.tagline}. Бонус: ${service.mainBonus}. Рейтинг: ${service.rating}/5.`,
+    alternates: { canonical: `/review/${params.slug}` },
   }
 }
 
@@ -92,7 +93,7 @@ export default function ReviewPage({ params }: Props) {
               </div>
             </div>
             <div className="shrink-0 flex flex-col gap-2 w-full md:w-56">
-              <a href={service.refUrl || service.website} target="_blank" rel="noopener noreferrer nofollow"
+              <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
                 className="btn-neon justify-center px-6 py-3 text-base">
                 Играть в {service.name} <ExternalLink size={16} />
               </a>
@@ -319,7 +320,7 @@ export default function ReviewPage({ params }: Props) {
                   </p>
                 </div>
 
-                <a href={service.refUrl || service.website} target="_blank" rel="noopener noreferrer nofollow"
+                <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
                   className="btn-neon w-full justify-center mb-2 text-sm py-2.5">
                   Играть сейчас <ExternalLink size={14} />
                 </a>

@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const method = paymentMethods.find(m => m.slug === params.method)
   if (!method) return {}
-  return { title: `Казино с ${method.name} 2026`, description: method.metaDesc }
+  return { title: `Казино с ${method.name} 2026`, description: method.metaDesc, alternates: { canonical: `/payment/${params.method}` } }
 }
 
 export default function PaymentMethodPage({ params }: Props) {

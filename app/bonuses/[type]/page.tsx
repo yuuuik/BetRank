@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = bonusCategories.find(c => c.slug === params.type)
   if (!cat) return {}
-  return { title: cat.title, description: cat.metaDesc }
+  return { title: cat.title, description: cat.metaDesc, alternates: { canonical: `/bonuses/${params.type}` } }
 }
 
 export default function BonusTypePage({ params }: Props) {
@@ -79,7 +79,7 @@ export default function BonusTypePage({ params }: Props) {
               <p className="font-800 text-lg" style={{ fontFamily: 'Exo 2, sans-serif', fontWeight: 800, color: bonus.service.accentColor }}>
                 {bonus.amount}
               </p>
-              <a href={bonus.service.refUrl || bonus.service.website} target="_blank" rel="noopener noreferrer nofollow"
+              <a href={bonus.service.refUrl || bonus.service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
                 className="btn-neon text-xs py-2 px-4">
                 Получить <ExternalLink size={12} />
               </a>

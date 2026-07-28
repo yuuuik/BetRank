@@ -47,7 +47,7 @@ export function NewsWidget() {
       </div>
       <div className="divide-y divide-purple-900/10">
         {recentNews.map((item, i) => (
-          <a key={i} href={item.sourceUrl} target="_blank" rel="noopener noreferrer nofollow"
+          <a key={i} href={item.sourceUrl} target="_blank" rel="nofollow noopener noreferrer"
             className="flex items-start gap-3 px-5 py-3 hover:bg-white/3 transition-colors group cursor-pointer">
             <div className="flex-1 min-w-0">
               <span className="text-xs px-1.5 py-0.5 rounded mb-1.5 inline-block"

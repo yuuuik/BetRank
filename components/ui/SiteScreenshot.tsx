@@ -54,7 +54,7 @@ export function SiteScreenshot({ website, refUrl, name, accentColor, mainBonus, 
               <span className="text-amber-400 text-sm font-600 ml-1">{rating}</span>
             </div>
           </div>
-          <a href={refUrl || website} target="_blank" rel="noopener noreferrer nofollow"
+          <a href={refUrl || website} target="_blank" rel="nofollow sponsored noopener noreferrer"
             className="shrink-0 flex items-center gap-1.5 text-xs px-4 py-2 rounded-xl font-600 text-white transition-opacity hover:opacity-80"
             style={{background: accentColor, fontFamily:'Exo 2, sans-serif'}}>
             Открыть <ExternalLink size={12} />

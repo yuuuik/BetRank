@@ -122,7 +122,7 @@ export function ServiceCard({ service, rank, paymentHighlight }: ServiceCardProp
 
       {/* Buttons */}
       <div className="flex flex-col sm:flex-row gap-2 mt-4 pt-4 border-t border-purple-900/20">
-        <a href={service.refUrl || service.website} target="_blank" rel="noopener noreferrer nofollow"
+        <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
           className="btn-neon flex-1 justify-center text-sm py-3 font-700">
           Получить бонус <ExternalLink size={14} />
         </a>
