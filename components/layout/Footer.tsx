@@ -76,13 +76,16 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <p>© 2026 BetRank. Все права защищены.</p>
+          <p>© {new Date().getFullYear()} BetRank. Все права защищены.</p>
           <div className="flex gap-4">
             <Link href="/faq" className="hover:text-slate-300 transition-colors">Политика конфиденциальности</Link>
             <Link href="/faq" className="hover:text-slate-300 transition-colors">Условия использования</Link>
             <Link href="/faq" className="hover:text-slate-300 transition-colors">Контакты</Link>
           </div>
         </div>
+        <p className="text-center text-xs text-slate-600 mt-4">
+          Обновлено: {new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}
+        </p>
       </div>
     </footer>
   )
