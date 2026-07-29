@@ -26,11 +26,17 @@ const footerLinks = {
   ],
 }
 
+const externalGameLinks = [
+  { href: 'https://towercrash.vercel.app/', label: 'Tower Rush' },
+  { href: 'https://towerrush2.vercel.app/', label: 'Tower Rush 2' },
+  { href: 'https://chicken-play.vercel.app/', label: 'Chicken Road' },
+]
+
 export function Footer() {
   return (
     <footer className="border-t border-purple-900/20 mt-20">
       <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-600 to-blue-500 flex items-center justify-center">
@@ -64,6 +70,19 @@ export function Footer() {
               </ul>
             </div>
           ))}
+
+          <div>
+            <h3 className="text-white font-600 mb-4 text-sm" style={{fontFamily:'Exo 2, sans-serif'}}>Другие игры</h3>
+            <ul className="space-y-2">
+              {externalGameLinks.map(link => (
+                <li key={link.href}>
+                  <a href={link.href} rel="noopener noreferrer" className="text-slate-400 hover:text-purple-300 text-sm transition-colors">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="neon-divider mb-8" />
