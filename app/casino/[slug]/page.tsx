@@ -27,6 +27,17 @@ export default function CasinoCategoryPage({ params }: Props) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
+      {cat.faqs.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: cat.faqs.map(f => ({
+            '@type': 'Question', name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        }) }} />
+      )}
+
       {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-sm text-slate-500 mb-6 flex-wrap">
         <Link href="/" className="hover:text-slate-300">Главная</Link>
