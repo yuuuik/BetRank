@@ -50,6 +50,33 @@ export default function ReviewPage({ params }: Props) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Review',
+        itemReviewed: {
+          '@type': 'Organization',
+          name: service.name,
+          url: service.website,
+        },
+        author: { '@type': 'Organization', name: 'BetRank' },
+        reviewRating: { '@type': 'Rating', ratingValue: service.rating, bestRating: 5, worstRating: 1 },
+        aggregateRating: service.reviewCount > 0 ? {
+          '@type': 'AggregateRating',
+          ratingValue: service.userRating,
+          reviewCount: service.reviewCount,
+          bestRating: 5, worstRating: 1,
+        } : undefined,
+        ...(service.reviews.length > 0 ? {
+          review: service.reviews.map(r => ({
+            '@type': 'Review',
+            author: { '@type': 'Person', name: r.author },
+            datePublished: r.date,
+            reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+            reviewBody: r.text,
+          })),
+        } : {}),
+      }) }} />
+
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 py-4">
         <div className="flex items-center gap-2 text-sm text-slate-500 flex-wrap">
