@@ -201,7 +201,7 @@ export const services: Service[] = [
     fullDescription: `Joy Casino работает с 2014 года по лицензии Curaçao. Приветственный бонус 100% до 50 000 ₽ + 100 фриспинов. Тысячи слотов от NetEnt, Microgaming, Play'n GO. Live-казино с реальными дилерами, лотереи, виртуальный спорт.`,
     rating: 4.9, userRating: 4.8, reviewCount: 11300, type: 'casino', founded: 2014,
     license: 'Curaçao eGaming', website: 'https://joycasino.com',
-    refUrl: 'https://1414.brightwhale.co/ru/registration?partner=p1414p7665pb33f',
+    refUrl: 'https://1414.move-now.co/ru/registration?partner=p1414p39020p3d0a',
     mainBonus: '100% до 50 000 ₽ + 100 FS',
     bonuses: [
       { type: 'deposit', title: 'Приветственный бонус', description: '100% до 50 000 ₽ + 100 фриспинов', amount: '100% до 50 000 ₽', wagering: '45x', validDays: 30 },
