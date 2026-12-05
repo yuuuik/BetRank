@@ -6,7 +6,6 @@ import { games, getGameBySlug } from '@/lib/games'
 import { services } from '@/lib/data'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { GameLogo, ProviderLogo } from '@/components/ui/ProviderLogo'
-import { EmailSubscribe } from '@/components/widgets/EmailSubscribe'
 import { ChevronRight, HelpCircle, ExternalLink, Star, Zap, TrendingUp } from 'lucide-react'
 import { providers } from '@/lib/providers'
 

@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { bonusCategories } from '@/lib/categories'
 import { services } from '@/lib/data'
 import { BrandLogo } from '@/components/ui/BrandLogo'
-import { EmailSubscribe } from '@/components/widgets/EmailSubscribe'
 import { ChevronRight, ExternalLink } from 'lucide-react'
 
 interface Props { params: { type: string } }

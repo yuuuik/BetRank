@@ -1,97 +1,18 @@
-import { TrendingUp, TrendingDown, Minus } from 'lucide-react'
 import { services } from '@/lib/data'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import Link from 'next/link'
 
-// Изменения позиции: положительное = вырос в рейтинге, отрицательное = упал
-// 1xBet на 1 месте — был на 2 (вырос на +1), или был на 1 (без изменений)
-// Aviator/Spribe удалён из рейтинга — только реальные казино и БК
-const POSITION_CHANGES: Record<string, number> = {
-  '1win':        +2,
-  'vavada':      +2,
-  'stake':        0,
-  'jozz':        +1,
-  'booi':        -1,
-  'playfortuna': +1,
-  'ramenbet':    -2,
-  'casino-x':    +1,
-  'joycasino':   -1,
-  'winity':       0,
-  'monro':       +1,
-  'starda':      -1,
-  'jet':         +2,
-  'rox':         -1,
-  'martin':      +1,
-}
-
-function getChange(slug: string): number {
-  if (slug in POSITION_CHANGES) return POSITION_CHANGES[slug]
-  let h = 0
-  for (let i = 0; i < slug.length; i++) { h = ((h << 5) - h) + slug.charCodeAt(i); h |= 0 }
-  return [-2, -1, 0, 0, +1, +1, +2][Math.abs(h) % 7]
-}
-
-export function RatingChangeTable() {
-  // Исключаем не-казино/БК сервисы из рейтинга
-  const topServices = [...services]
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, 15)
-
-  return (
-    <div className="glass rounded-2xl border border-line overflow-hidden">
-      <div className="px-5 py-4 border-b border-line flex items-center justify-between">
-        <div>
-          <h3 className="text-ink font-700 text-base" style={{ fontFamily: 'var(--font-display)' }}>
-            Изменения рейтинга
-          </h3>
-          <p className="text-muted text-xs mt-0.5">За последний месяц</p>
-        </div>
-        <Link href="/ratings" className="text-accent text-xs hover:text-accent-dark transition-colors">
-          Все →
-        </Link>
-      </div>
-      <div className="divide-y divide-line">
-        {topServices.map((service, i) => {
-          const change = getChange(service.slug)
-          return (
-            <Link key={service.slug} href={`/review/${service.slug}`} target="_blank"
-              className="flex items-center gap-3 px-5 py-3 hover:bg-paper transition-colors group">
-              <span className="text-muted text-xs w-5 text-center font-600 shrink-0">{i + 1}</span>
-              <BrandLogo website={service.website} name={service.name} logo={service.logo} logoUrl={service.logoUrl}
-                accentColor={service.accentColor} size="sm" />
-              <div className="flex-1 min-w-0">
-                <p className="text-ink text-sm font-600 truncate group-hover:text-accent transition-colors">{service.name}</p>
-                <p className="text-amber-700 text-xs"></p>
-              </div>
-              <div className={`flex items-center gap-0.5 text-xs font-700 shrink-0 min-w-[40px] justify-end ${
-                change > 0 ? 'text-emerald-700' : change < 0 ? 'text-red-700' : 'text-subtle'
-              }`}>
-                {change > 0
-                  ? <><TrendingUp size={12} /><span>+{change}</span></>
-                  : change < 0
-                  ? <><TrendingDown size={12} /><span>{change}</span></>
-                  : <><Minus size={12} /><span className="text-subtle">—</span></>
-                }
-              </div>
-            </Link>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
 export function TopWeekWidget() {
   const topServices = [...services]
-    .sort((a, b) => b.userRating - a.userRating)
+    .sort((a, b) => b.rating - a.rating)
     .slice(0, 5)
   return (
     <div className="glass rounded-2xl border border-line overflow-hidden">
       <div className="px-5 py-4 border-b border-line">
         <h3 className="text-ink font-700 text-base" style={{ fontFamily: 'var(--font-display)' }}>
-          Топ недели
+          Топ рейтинга
         </h3>
-        <p className="text-muted text-xs mt-0.5">По оценкам пользователей</p>
+        <p className="text-muted text-xs mt-0.5">По оценке редакции BetRank</p>
       </div>
       <div className="divide-y divide-line">
         {topServices.map((service, i) => (

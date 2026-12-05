@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { paymentMethods } from '@/lib/categories'
 import { services } from '@/lib/data'
 import { ServiceCard } from '@/components/cards/ServiceCard'
-import { EmailSubscribe } from '@/components/widgets/EmailSubscribe'
 import { ChevronRight, Clock, CreditCard, DollarSign, HelpCircle } from 'lucide-react'
 
 interface Props { params: { method: string } }

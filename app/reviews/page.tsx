@@ -48,7 +48,6 @@ export default function ReviewsPage() {
                     <Star key={i} size={12} className={i < Math.floor(service.rating) ? 'text-amber-700 fill-amber-400' : 'text-subtle'} />
                   ))}
                   <span className="text-amber-700 text-xs ml-1 font-600">{service.rating}</span>
-                  <span className="text-subtle text-xs">({service.reviewCount.toLocaleString('ru')})</span>
                 </div>
               </div>
             </div>

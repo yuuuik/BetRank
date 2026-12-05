@@ -49,7 +49,7 @@ export function ServiceCard({ service, rank, paymentHighlight }: ServiceCardProp
             <span className="font-display text-base text-ink font-700 tabular-nums">{service.rating.toFixed(1)}</span>
             <span className="text-subtle"> / 5</span>
             <span className="mx-1.5 text-line-strong">·</span>
-            {service.reviewCount.toLocaleString('ru-RU')} отзывов
+            с {service.founded} г.
           </p>
         </div>
       </div>

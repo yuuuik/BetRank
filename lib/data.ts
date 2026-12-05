@@ -108,7 +108,7 @@ export const services: Service[] = [
     ],
     screenshots: [],
     faq: [{ question: 'Как работает бонус 500%?', answer: '200% за первый депозит, 150% за второй, 100% за третий, 50% за четвёртый. Максимум 50 000 ₽ на каждый.' }],
-    reviews: [{ author: 'Дмитрий С.', rating: 5, date: '2026-03-01', text: 'Бонус 500% — реально лучшее предложение на рынке.', avatar: 'ДС' }],
+    reviews: [],
     featured: true, popular: true, badge: 'Лучший бонус', accentColor: '#a855f7',
   },
   {

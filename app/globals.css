@@ -206,3 +206,17 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   background: var(--cta); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums;
 }
 .score-mid { background: #6b9a2a; }
+
+/* Текст служебных страниц */
+.info-prose { color: var(--ink-2); }
+.info-prose h2 { font-size: 1.25rem; margin: 2rem 0 .75rem; }
+.info-prose h3 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+.info-prose p { margin: 0 0 1em; }
+.info-prose ul, .info-prose ol { margin: 0 0 1em; padding-left: 1.25rem; }
+.info-prose ul { list-style: disc; }
+.info-prose ol { list-style: decimal; }
+.info-prose li { margin: .3em 0; }
+.info-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.info-prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.25em; font-size: .95em; }
+.info-prose th, .info-prose td { text-align: left; padding: .55em .75em; border-bottom: 1px solid var(--line); }
+.info-prose th { color: var(--muted); font-weight: 600; font-size: .85em; }

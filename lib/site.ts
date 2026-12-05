@@ -14,3 +14,6 @@ export function formatRuMonthYear(iso: string) {
   const d = new Date(iso + 'T12:00:00Z')
   return `${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`
 }
+
+// Почта для связи (страница /contacts). Пустая строка — блок с почтой не показывается.
+export const CONTACT_EMAIL = ''

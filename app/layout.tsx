@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     default: 'BetRank — Рейтинг лучших онлайн-казино 2026',
     template: '%s | BetRank',
   },
-  description: 'BetRank — независимый рейтинг онлайн-казино. Обзоры, бонусы, отзывы игроков. Найдите лучшее казино с бонусом на первый депозит.',
+  description: 'BetRank — независимый рейтинг онлайн-казино. Обзоры, бонусы и условия отыгрыша. Найдите лучшее казино с бонусом на первый депозит.',
   authors: [{ name: 'BetRank Team' }],
   creator: 'BetRank',
   openGraph: {
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'BetRank — Топ онлайн-казино',
-    description: 'Независимый рейтинг с реальными отзывами',
+    description: 'Сравнение бонусов, вейджеров и скорости выплат онлайн-казино',
     images: ['/og.jpg'],
   },
   robots: {

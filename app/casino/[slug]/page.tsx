@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { casinoCategories } from '@/lib/categories'
 import { services } from '@/lib/data'
 import { ServiceCard } from '@/components/cards/ServiceCard'
-import { EmailSubscribe } from '@/components/widgets/EmailSubscribe'
 import { ChevronRight, HelpCircle } from 'lucide-react'
 
 interface Props { params: { slug: string } }

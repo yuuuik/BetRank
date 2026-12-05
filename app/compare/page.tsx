@@ -9,8 +9,6 @@ import { Search, ArrowLeftRight, X, ChevronRight, Star, Check, Minus } from 'luc
 function CompareTable({ a, b }: { a: typeof services[0]; b: typeof services[0] }) {
   const rows = [
     { label: 'Рейтинг BetRank', va: `${a.rating} / 5`, vb: `${b.rating} / 5`, better: a.rating > b.rating ? 'a' : b.rating > a.rating ? 'b' : 'eq' },
-    { label: 'Пользовательский рейтинг', va: `${a.userRating} / 5`, vb: `${b.userRating} / 5`, better: a.userRating > b.userRating ? 'a' : b.userRating > a.userRating ? 'b' : 'eq' },
-    { label: 'Отзывов', va: a.reviewCount.toLocaleString('ru'), vb: b.reviewCount.toLocaleString('ru'), better: a.reviewCount > b.reviewCount ? 'a' : 'b' },
     { label: 'Год основания', va: String(a.founded), vb: String(b.founded), better: a.founded < b.founded ? 'a' : b.founded < a.founded ? 'b' : 'eq' },
     { label: 'Лицензия', va: a.license, vb: b.license, better: 'eq' },
     { label: 'Мин. депозит', va: `${a.minDeposit} ₽`, vb: `${b.minDeposit} ₽`, better: a.minDeposit < b.minDeposit ? 'a' : b.minDeposit < a.minDeposit ? 'b' : 'eq' },

@@ -69,9 +69,9 @@ const navLinks = [
   {
     label: 'Полезное',
     children: [
-      { href: '/reviews', icon: '', label: 'Обзоры',    sub: 'Честные отзывы',   color: '#f59e0b' },
+      { href: '/reviews', icon: '', label: 'Обзоры',    sub: 'Разборы казино',   color: '#f59e0b' },
       { href: '/news',    icon: '', label: 'Новости',   sub: 'Мир казино 2026',  color: '#38bdf8' },
-      { href: '/compare', icon: '', label: 'Сравнение', sub: '50+ критериев',    color: '#a855f7' },
+      { href: '/compare', icon: '', label: 'Сравнение', sub: 'Два казино бок о бок',    color: '#a855f7' },
       { href: '/faq',     icon: '', label: 'FAQ',        sub: 'Вопросы и ответы', color: '#4ade80' },
     ],
   },

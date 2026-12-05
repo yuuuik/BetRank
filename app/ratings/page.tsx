@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { services } from '@/lib/data'
 import { BrandLogo } from '@/components/ui/BrandLogo'
-import { ExternalLink, Star, Info, TrendingUp, TrendingDown, Minus, Smartphone, Zap, Coins } from 'lucide-react'
+import { ExternalLink, Star, Info, Smartphone, Zap, Coins } from 'lucide-react'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/ratings' },
@@ -10,30 +10,6 @@ export const metadata: Metadata = {
   description: 'Полный рейтинг онлайн-казино 2026. Сравнение по рейтингу, бонусам, лицензии, скорости выплат.',
 }
 
-const RATING_CHANGES: Record<string, number> = {
-  'joycasino':  +2,
-  'ramenbet':   +1,
-  'casino-x':   +1,
-  '1win':       +2,
-  'jozz':        0,
-  'booi':       +1,
-  'fugu':       +1,
-  'vavada':     +2,
-  'stake':       0,
-  'riobet':     -1,
-  'jet':        +1,
-  'rox':        -1,
-  'monro':       0,
-  'starda':     -1,
-  'martin':      0,
-}
-
-function getChange(slug: string): number {
-  if (slug in RATING_CHANGES) return RATING_CHANGES[slug]
-  let h = 0
-  for (let i = 0; i < slug.length; i++) { h = ((h << 5) - h) + slug.charCodeAt(i); h |= 0 }
-  return [-3,-2,-1,0,1,2,3][Math.abs(h) % 7]
-}
 
 export default function RatingsPage() {
   const ranked = [...services].sort((a, b) => b.rating - a.rating)
@@ -69,6 +45,7 @@ export default function RatingsPage() {
               <span className="text-accent">15%</span> · Мобильность{' '}
               <span className="text-accent">10%</span> · Поддержка{' '}
               <span className="text-accent">10%</span>
+              {' · '}<Link href="/methodology" className="underline underline-offset-2">Подробнее о методике</Link>
             </p>
           </div>
         </div>
@@ -96,7 +73,6 @@ export default function RatingsPage() {
       {/* Список карточек */}
       <div className="space-y-2">
         {ranked.map((service, i) => {
-          const change = getChange(service.slug)
           return (
             <div key={service.slug}
               className="glass rounded-2xl border border-line hover:border-line-strong transition-all p-4 md:p-5">
@@ -144,7 +120,6 @@ export default function RatingsPage() {
                     ))}
                     <span className="text-amber-700 font-700 text-sm ml-1">{service.rating}</span>
                   </div>
-                  <p className="text-subtle text-xs">{service.reviewCount.toLocaleString('ru')} отзывов</p>
                 </div>
 
                 {/* Бонус */}
@@ -191,18 +166,6 @@ export default function RatingsPage() {
                   )}
                 </div>
 
-                {/* Изменение позиции */}
-                <div className={`shrink-0 hidden md:flex flex-col items-center gap-0.5 w-10 ${
-                  change > 0 ? 'text-emerald-700' : change < 0 ? 'text-red-700' : 'text-subtle'
-                }`}>
-                  {change > 0
-                    ? <><TrendingUp size={14} /><span className="text-xs font-700">+{change}</span></>
-                    : change < 0
-                    ? <><TrendingDown size={14} /><span className="text-xs font-700">{change}</span></>
-                    : <><Minus size={14} /><span className="text-xs">—</span></>
-                  }
-                </div>
-
                 {/* Действие */}
                 <div className="shrink-0 flex flex-col sm:flex-row items-center gap-2">
                   <Link href={`/review/${service.slug}`} target="_blank"
@@ -219,14 +182,6 @@ export default function RatingsPage() {
             </div>
           )
         })}
-      </div>
-
-      {/* Легенда */}
-      <div className="mt-6 glass rounded-xl border border-line p-4 flex flex-wrap gap-4 text-xs text-muted">
-        <span className="flex items-center gap-1.5 ml-auto">
-          <TrendingUp size={12} className="text-emerald-700" /> Рост за месяц &nbsp;
-          <TrendingDown size={12} className="text-red-700" /> Снижение за месяц
-        </span>
       </div>
     </div>
   )

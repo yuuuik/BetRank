@@ -5,7 +5,6 @@ import { services, getBySlug } from '@/lib/data'
 import { comparePairs, comparePath } from '@/lib/compare'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { BrandLogo } from '@/components/ui/BrandLogo'
-import { EmailSubscribe } from '@/components/widgets/EmailSubscribe'
 import { ChevronRight, Check, X, Star, ExternalLink } from 'lucide-react'
 
 interface Props { params: { slugs: string } }

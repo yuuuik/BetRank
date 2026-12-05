@@ -22,6 +22,8 @@ const footerLinks = {
     { href: '/news', label: 'Новости' },
     { href: '/guides', label: 'Гайды' },
     { href: '/faq', label: 'FAQ' },
+    { href: '/about', label: 'О проекте' },
+    { href: '/methodology', label: 'Как мы оцениваем' },
     { href: '/sitemap', label: 'Карта сайта' },
   ],
 }
@@ -84,16 +86,18 @@ export function Footer() {
         <div className="flex items-start gap-3 p-4 rounded-md bg-paper border border-line mb-8">
           <AlertTriangle size={16} className="text-muted shrink-0 mt-0.5" />
           <p className="text-xs text-muted leading-relaxed">
-            <strong className="text-ink">Ответственная игра:</strong> Азартные игры могут вызывать зависимость. Играйте ответственно и только на деньги, которые можете позволить себе потерять. Материалы сайта предназначены только для лиц старше 18 лет.
+            <strong className="text-ink">Ответственная игра:</strong> Азартные игры могут вызывать зависимость. Играйте ответственно и только на деньги, которые можете позволить себе потерять. Материалы сайта предназначены только для лиц старше 18 лет.{' '}
+            <Link href="/responsible-gaming" className="underline underline-offset-2 hover:text-ink">Подробнее</Link>
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted">
           <p>© {new Date().getFullYear()} BetRank. Все права защищены.</p>
-          <div className="flex gap-4">
-            <Link href="/faq" className="hover:text-ink transition-colors">Политика конфиденциальности</Link>
-            <Link href="/faq" className="hover:text-ink transition-colors">Условия использования</Link>
-            <Link href="/faq" className="hover:text-ink transition-colors">Контакты</Link>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <Link href="/privacy" className="hover:text-ink transition-colors">Политика конфиденциальности</Link>
+            <Link href="/disclosure" className="hover:text-ink transition-colors">Партнёрские ссылки</Link>
+            <Link href="/responsible-gaming" className="hover:text-ink transition-colors">Ответственная игра</Link>
+            <Link href="/contacts" className="hover:text-ink transition-colors">Контакты</Link>
           </div>
         </div>
       </div>

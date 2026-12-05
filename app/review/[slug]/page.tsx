@@ -6,10 +6,8 @@ import Link from 'next/link'
 import { Star, Check, X, ExternalLink, ChevronRight, Shield, Calendar, CreditCard, Smartphone, Zap, Clock } from 'lucide-react'
 import { services, getBySlug } from '@/lib/data'
 import { BrandLogo } from '@/components/ui/BrandLogo'
-import { ViewCounter, LiveViewers } from '@/components/widgets/ViewCounter'
 import { NewsWidget } from '@/components/widgets/NewsWidget'
 import { TopWeekWidget } from '@/components/widgets/RatingChange'
-import { EmailSubscribe } from '@/components/widgets/EmailSubscribe'
 
 interface Props { params: { slug: string } }
 
@@ -102,7 +100,7 @@ export default function ReviewPage({ params }: Props) {
                 <div className="flex items-center gap-2">
                   <StarRating value={service.rating} size={18} />
                   <span className="text-ink font-700 text-lg" style={{fontFamily: 'var(--font-display)'}}>{service.rating}</span>
-                  <span className="text-muted text-sm">({service.reviewCount.toLocaleString()} отзывов)</span>
+                  <span className="text-muted text-sm">оценка редакции</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted">
                   <Shield size={14} className="text-green-700" />
@@ -365,12 +363,6 @@ export default function ReviewPage({ params }: Props) {
                     </div>
                   </div>
                 ))}
-              </div>
-
-              {/* Счётчик просмотров */}
-              <div className="service-card p-4 flex items-center justify-between">
-                <ViewCounter slug={service.slug} />
-                <LiveViewers slug={service.slug} />
               </div>
 
               {/* Топ недели */}
