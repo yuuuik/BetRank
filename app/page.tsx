@@ -4,7 +4,6 @@ import { RatingList } from '@/components/sections/RatingList'
 import { services } from '@/lib/data'
 import { games as allGames } from '@/lib/games'
 import { paymentMethods } from '@/lib/categories'
-import { promoCodes } from '@/lib/promos'
 import { SITE_URL, RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
 
 const year = RATING_UPDATED_AT.slice(0, 4)
@@ -39,9 +38,7 @@ function SideBlock({ title, href, children }: { title: string; href: string; chi
 
 export default function HomePage() {
   const ranked = [...services].sort((a, b) => b.rating - a.rating)
-  const promos = [...promoCodes]
-    .sort((a, b) => (ranked.findIndex(s => s.slug === a.serviceSlug)) - (ranked.findIndex(s => s.slug === b.serviceSlug)))
-    .slice(0, 6)
+  const bonusList = ranked.slice(0, 6)
   const popularGames = allGames.filter(g => g.popular).slice(0, 8)
 
   return (
@@ -102,16 +99,13 @@ export default function HomePage() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-20">
-          <SideBlock title="Промокоды" href="/promo">
+          <SideBlock title="Бонусы без промокода" href="/promo">
             <ul>
-              {promos.map(p => (
-                <li key={p.slug} className="border-b border-line last:border-b-0">
-                  <Link href={`/promo/${p.serviceSlug}`} className="block px-4 py-2.5 hover:bg-paper">
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-600 text-ink">{p.serviceName}</span>
-                      <code className="text-xs px-1.5 py-0.5 rounded bg-paper-2 text-ink-2">{p.code}</code>
-                    </span>
-                    <span className="block text-xs text-muted truncate">{p.amount}</span>
+              {bonusList.map(s => (
+                <li key={s.slug} className="border-b border-line last:border-b-0">
+                  <Link href={`/promo/${s.slug}`} className="block px-4 py-2.5 hover:bg-paper">
+                    <span className="block text-sm font-600 text-ink">{s.name}</span>
+                    <span className="block text-xs text-muted truncate">{s.mainBonus}</span>
                   </Link>
                 </li>
               ))}

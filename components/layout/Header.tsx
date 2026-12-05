@@ -164,7 +164,7 @@ export function Header() {
                               <BrandLogo website={svc!.website} name={svc!.name} logo={svc!.logo} logoUrl={svc!.logoUrl} accentColor={svc!.accentColor} size="sm" />
                               <div className="flex-1 min-w-0">
                                 <p className="text-ink-2 text-sm group-hover:text-ink transition-colors truncate">{promo.serviceName}</p>
-                                <p className="text-subtle text-xs truncate">{promo.amount}</p>
+                                <p className="text-subtle text-xs truncate">{svc!.mainBonus}</p>
                               </div>
                             </Link>
                           ))}

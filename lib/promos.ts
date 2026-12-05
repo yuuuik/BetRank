@@ -1,3 +1,5 @@
+// Список казино со страницами /promo/<slug>. Поля code/amount/exclusive на сайте НЕ показываются:
+// публичные коды не работают (проверено 2026-12-06). Бонусы на страницах берутся из lib/data.ts.
 export interface PromoCode {
   slug: string
   serviceSlug: string
