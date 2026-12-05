@@ -7,6 +7,7 @@ import { promoCodes } from '@/lib/promos'
 import { guides } from '@/app/guides/[slug]/page'
 import { SITE_URL, RATING_UPDATED_AT } from '@/lib/site'
 import { comparePairs } from '@/lib/compare'
+import { news } from '@/lib/news'
 
 type Freq = MetadataRoute.Sitemap[number]['changeFrequency']
 
@@ -29,7 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url('/providers', 'weekly', 0.6),
     url('/reviews', 'weekly', 0.7),
     url('/guides', 'weekly', 0.6),
-    url('/news', 'daily', 0.6),
+    { url: `${base}/news`, lastModified: new Date(news[0].date + 'T00:00:00Z'), changeFrequency: 'weekly' as const, priority: 0.6 },
+    ...news.map(n => ({ url: `${base}/news/${n.slug}`, lastModified: new Date(n.date + 'T00:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.5 })),
     url('/faq', 'monthly', 0.5),
     url('/compare', 'monthly', 0.5),
     url('/sitemap', 'monthly', 0.3),

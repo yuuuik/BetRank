@@ -5,6 +5,7 @@ import { services } from '@/lib/data'
 import { games as allGames } from '@/lib/games'
 import { paymentMethods } from '@/lib/categories'
 import { SITE_URL, RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
+import { NewsWidget } from '@/components/widgets/NewsWidget'
 
 const year = RATING_UPDATED_AT.slice(0, 4)
 
@@ -111,6 +112,8 @@ export default function HomePage() {
               ))}
             </ul>
           </SideBlock>
+
+          <NewsWidget />
 
           <SideBlock title="Казино по способу оплаты" href="/payment">
             <ul className="px-4 py-2">
