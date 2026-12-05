@@ -71,7 +71,7 @@ export function HotDealBanner({
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-600 px-2 py-0.5 rounded-full text-ink"
-              style={{ background: accentColor }}>🔥 Горячее</span>
+              style={{ background: accentColor }}>Горячее</span>
           </div>
           <h3 className="text-ink font-700 text-base mb-1" style={{ fontFamily: 'var(--font-display)' }}>{title}</h3>
           <p className="text-muted text-sm mb-2">{description}</p>

@@ -10,7 +10,7 @@ export const guides = [
     excerpt: 'Разбираем ключевые параметры при выборе казино: лицензия, репутация, выплаты, бонусы и ассортимент игр.',
     readTime: '8 мин',
     category: 'Казино',
-    emoji: '🎰',
+    emoji: '',
     content: `
 ## Почему важно правильно выбрать казино
 
@@ -68,7 +68,7 @@ export const guides = [
     excerpt: 'Что такое вейджер, как его рассчитать и как выбирать игры для выполнения условий бонуса.',
     readTime: '6 мин',
     category: 'Бонусы',
-    emoji: '💰',
+    emoji: '',
     content: `
 ## Что такое вейджер?
 
@@ -111,7 +111,7 @@ export const guides = [
     excerpt: 'Основы спортивных ставок: виды ставок, чтение коэффициентов, управление банкроллом.',
     readTime: '10 мин',
     category: 'Букмекеры',
-    emoji: '⚽',
+    emoji: '',
     content: `
 ## Как читать коэффициенты
 
@@ -204,7 +204,7 @@ export const guides = [
     excerpt: 'Стратегии управления банкроллом для казино и букмекеров. Как дольше играть и не проигрывать всё сразу.',
     readTime: '9 мин',
     category: 'Стратегии',
-    emoji: '📊',
+    emoji: '',
     content: `
 ## Что такое банкролл?
 
@@ -338,7 +338,6 @@ export default function GuidePage({ params }: PageProps) {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
-          <span className="text-4xl">{guide.emoji}</span>
           <span className="badge badge-featured">{guide.category}</span>
         </div>
         <h1 className="text-3xl md:text-4xl font-800 text-ink mb-4 leading-snug" style={{fontFamily: 'var(--font-display)', fontWeight:800}}>
@@ -408,7 +407,6 @@ export default function GuidePage({ params }: PageProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {guides.filter(g => g.slug !== guide.slug).slice(0, 4).map(g => (
             <Link key={g.slug} href={`/guides/${g.slug}`} className="service-card p-4 group flex items-start gap-3 hover:border-line-strong transition-all">
-              <span className="text-2xl">{g.emoji}</span>
               <div>
                 <p className="text-ink text-sm font-600 group-hover:text-accent transition-colors">{g.title}</p>
                 <p className="text-muted text-xs mt-1">{g.readTime} чтения</p>

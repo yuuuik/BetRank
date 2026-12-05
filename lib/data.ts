@@ -2,7 +2,7 @@ import { Service } from '@/types'
 
 export const services: Service[] = [
   {
-    slug: 'jozz', name: 'Jozz Casino', logo: '🃏',
+    slug: 'jozz', name: 'Jozz Casino', logoUrl: '/img/casinos/jozz.webp', logo: '🃏',
     tagline: '100% до 30 000 ₽ + 100 фриспинов за первый депозит',
     description: 'Jozz Casino — современное онлайн-казино с бонусом 100% до 30 000 ₽ + 100 фриспинов. Слоты, live-казино, быстрые выплаты.',
     fullDescription: `Jozz Casino работает по лицензии Curaçao. Приветственный бонус 100% до 30 000 ₽ + 100 фриспинов за первый депозит. Более 2000 слотов от Pragmatic Play, NetEnt, BGaming. Live-казино с реальными дилерами. Программа лояльности с наградами.`,
@@ -29,7 +29,7 @@ export const services: Service[] = [
     featured: false, popular: true, badge: undefined, accentColor: '#6366f1',
   },
   {
-    slug: 'booi', name: 'Booi Casino', logo: '🐯',
+    slug: 'booi', name: 'Booi Casino', logoUrl: '/img/casinos/booi.webp', logo: '🐯',
     tagline: '100 фриспинов без депозита + 100% на первый',
     description: 'Booi Casino — казино с бездепозитным бонусом 100 фриспинов за регистрацию и 100% до 30 000 ₽ на первый депозит.',
     fullDescription: `Booi Casino работает по лицензии Curaçao. Бездепозитный бонус 100 фриспинов просто за регистрацию. Плюс 100% до 30 000 ₽ за первый депозит. Слоты, live-казино, программа лояльности. Поддержка 24/7 на русском языке.`,
@@ -56,7 +56,7 @@ export const services: Service[] = [
     featured: false, popular: true, badge: 'Без депозита', accentColor: '#f59e0b',
   },
   {
-    slug: 'fugu', name: 'FUGU Casino', logo: '🐡', logoUrl: 'https://s3-eu-west-1.amazonaws.com/tpd/logos/69848d4c2706dd2e7b43d60f/0x0.png',
+    slug: 'fugu', name: 'FUGU Casino', logoUrl: '/img/casinos/fugu.webp', logo: '🐡',
     tagline: '200% до 50 000 ₽ + 200 фриспинов на первый депозит',
     description: 'FUGU Casino — динамичное онлайн-казино с щедрым бонусом 200% до 50 000 ₽ + 200 фриспинов. Слоты, live-казино, быстрые выплаты.',
     fullDescription: `FUGU Casino работает по лицензии Curaçao. Щедрый приветственный бонус 200% до 50 000 ₽ + 200 фриспинов за первый депозит. Тысячи слотов от ведущих провайдеров. Live-казино с реальными дилерами. Кэшбек до 20%, программа лояльности.`,
@@ -83,7 +83,7 @@ export const services: Service[] = [
     featured: false, popular: true, badge: 'ТОП', accentColor: '#f97316',
   },
   {
-    slug: '1win', name: '1Win', logo: '🏅',
+    slug: '1win', name: '1Win', logoUrl: '/img/casinos/1win.webp', logo: '🏅',
     tagline: 'Мегабонус 500% на первые 4 депозита',
     description: '1Win — 500% суммарно до 200 000 ₽ на первые 4 депозита. Казино + спорт, Авиатор, 1Win Games.',
     fullDescription: `1Win основан в 2016 году. Пакет на 4 депозита: 200%+150%+100%+50%, суммарно до 200 000 ₽ (до 50 000 ₽ на каждый). Казино с тысячами слотов, Авиатор, уникальные быстрые игры 1Win Games.`,
@@ -112,7 +112,7 @@ export const services: Service[] = [
     featured: true, popular: true, badge: 'Лучший бонус', accentColor: '#a855f7',
   },
   {
-    slug: 'vavada', name: 'Vavada', logo: '🌀',
+    slug: 'vavada', name: 'Vavada', logoUrl: '/img/casinos/vavada.webp', logo: '🌀',
     tagline: '100 фриспинов без депозита + бонус 100%',
     description: 'Vavada — казино с бездепозитным бонусом 100 фриспинов за регистрацию. Бонус 100% до 50 000 ₽ за первый депозит.',
     fullDescription: `Vavada работает с 2017 года по лицензии Curaçao. Уникальное предложение: 100 фриспинов без депозита просто за регистрацию. Плюс приветственный бонус 100% до 50 000 ₽ за первый депозит. Тысячи слотов, live-казино, программа лояльности с 12 уровнями.`,
@@ -139,7 +139,7 @@ export const services: Service[] = [
     featured: false, popular: true, badge: 'Без депозита', accentColor: '#7c3aed',
   },
   {
-    slug: 'ramenbet', name: 'RamenBet', logo: '🍜',
+    slug: 'ramenbet', name: 'RamenBet', logoUrl: '/img/casinos/ramenbet.webp', logo: '🍜',
     tagline: '150 фриспинов без депозита за регистрацию',
     description: 'RamenBet — необычное казино с азиатским стилем и бездепозитным бонусом 150 фриспинов. Огромный выбор слотов, кэшбек.',
     fullDescription: `RamenBet работает по лицензии Curaçao. Оригинальное казино с азиатской тематикой. Бездепозитный бонус 150 фриспинов за регистрацию. Бонус 100% до 50 000 ₽ за первый депозит. Кэшбек до 15%, программа лояльности.`,
@@ -168,7 +168,7 @@ export const services: Service[] = [
     featured: true, popular: true, badge: 'Без депозита', accentColor: '#dc2626',
   },
   {
-    slug: 'casino-x', name: 'Casino-X', logo: '✖️', logoUrl: '/logos/casino-x.png',
+    slug: 'casino-x', name: 'Casino-X', logoUrl: '/img/casinos/casino-x.webp', logo: '✖️',
     tagline: 'Пакет до 300 000 ₽ на 4 депозита',
     description: 'Casino-X — международное казино с пакетом до 300 000 ₽ на 4 депозита. Более 3000 слотов, live-казино, эксклюзивные игры.',
     fullDescription: `Casino-X работает с 2012 года по лицензии Curaçao. Приветственный пакет до 300 000 ₽ на первые 4 депозита. Более 3000 слотов от 60+ провайдеров. Live-казино с русскоязычными дилерами. Эксклюзивные игры и turbo-режим.`,
@@ -195,7 +195,7 @@ export const services: Service[] = [
     featured: true, popular: true, badge: 'ТОП', accentColor: '#1d4ed8',
   },
   {
-    slug: 'joycasino', name: 'Joy Casino', logo: '🎉',
+    slug: 'joycasino', name: 'Joy Casino', logoUrl: '/img/casinos/joycasino.webp', logo: '🎉',
     tagline: '100% до 50 000 ₽ + 100 фриспинов',
     description: 'Joy Casino — международное казино с бонусом 100% до 50 000 ₽ + 100 фриспинов. Live-казино, лотереи, программа лояльности.',
     fullDescription: `Joy Casino работает с 2014 года по лицензии Curaçao. Приветственный бонус 100% до 50 000 ₽ + 100 фриспинов. Тысячи слотов от NetEnt, Microgaming, Play'n GO. Live-казино с реальными дилерами, лотереи, виртуальный спорт.`,
@@ -222,7 +222,7 @@ export const services: Service[] = [
     featured: true, popular: true, badge: 'ТОП', accentColor: '#f43f5e',
   },
   {
-    slug: 'riobet', name: 'RioBet', logo: '🎰',
+    slug: 'riobet', name: 'RioBet', logoUrl: '/img/casinos/riobet.webp', logo: '🎰',
     tagline: '100% до 30 000 ₽ + 100 фриспинов за первый депозит',
     description: 'RioBet — надёжное онлайн-казино с бонусом 100% до 30 000 ₽ + 100 фриспинов. Слоты, live-казино, быстрые выплаты.',
     fullDescription: `RioBet работает по лицензии Curaçao. Приветственный бонус 100% до 30 000 ₽ + 100 фриспинов за первый депозит. Широкий выбор слотов от ведущих провайдеров. Live-казино с реальными дилерами. Кэшбек, программа лояльности.`,
@@ -249,7 +249,7 @@ export const services: Service[] = [
     featured: false, popular: true, badge: undefined, accentColor: '#e11d48',
   },
   {
-    slug: 'monro', name: 'MONRO Casino', logo: '🎬',
+    slug: 'monro', name: 'MONRO Casino', logoUrl: '/img/casinos/monro.webp', logo: '🎬',
     tagline: '100 фриспинов без депозита + 100% на первый',
     description: 'MONRO Casino — элегантное казино с кинематографическим стилем, 100 FS без депозита и 100% до 30 000 ₽.',
     fullDescription: `MONRO Casino работает по лицензии Curaçao. Элегантный кинематографический стиль. Бездепозитный бонус 100 фриспинов за регистрацию. Приветственный бонус 100% до 30 000 ₽. Слоты, live-казино, программа лояльности.`,
@@ -276,7 +276,7 @@ export const services: Service[] = [
     featured: false, popular: false, badge: undefined, accentColor: '#9333ea',
   },
   {
-    slug: 'starda', name: 'STARDA Casino', logo: '⭐',
+    slug: 'starda', name: 'STARDA Casino', logoUrl: '/img/casinos/starda.webp', logo: '⭐',
     tagline: '100 фриспинов без депозита + 100% на первый',
     description: 'STARDA Casino — звёздное казино с бездепозитным бонусом 100 фриспинов и 100% до 30 000 ₽ за первый депозит.',
     fullDescription: `STARDA Casino работает по лицензии Curaçao. Бездепозитный бонус 100 фриспинов за регистрацию. Приветственный бонус 100% до 30 000 ₽. Слоты, live-казино, краш-игры Aviator. Кэшбек до 10%.`,
@@ -304,7 +304,7 @@ export const services: Service[] = [
     featured: false, popular: false, badge: undefined, accentColor: '#f59e0b',
   },
   {
-    slug: 'jet', name: 'JET Casino', logo: '✈️',
+    slug: 'jet', name: 'JET Casino', logoUrl: '/img/casinos/jet.webp', logo: '✈️',
     tagline: '100 фриспинов без депозита + 150% на первый',
     description: 'JET Casino — стремительное казино с бездепозитным бонусом 100 фриспинов и 150% до 50 000 ₽ за первый депозит.',
     fullDescription: `JET Casino работает по лицензии Curaçao. Бездепозитный бонус 100 фриспинов за регистрацию. Приветственный бонус 150% до 50 000 ₽. Слоты от ведущих провайдеров, live-казино. Быстрые выплаты, программа лояльности.`,
@@ -360,7 +360,7 @@ export const services: Service[] = [
     featured: false, popular: true, badge: undefined, accentColor: '#78716c',
   },
   {
-    slug: 'martin', name: 'MARTIN Casino', logo: '🎩',
+    slug: 'martin', name: 'MARTIN Casino', logoUrl: '/img/casinos/martin.webp', logo: '🎩',
     tagline: '100 фриспинов без депозита + 150% на первый',
     description: 'MARTIN Casino — элегантное казино в стиле джентльмена, 100 FS без депозита и 150% до 50 000 ₽.',
     fullDescription: `MARTIN Casino работает по лицензии Curaçao. Элегантный стиль. Бездепозитный бонус 100 фриспинов за регистрацию. Приветственный бонус 150% до 50 000 ₽. Слоты, live-казино, краш-игры. Программа лояльности.`,
@@ -388,7 +388,7 @@ export const services: Service[] = [
     featured: false, popular: false, badge: undefined, accentColor: '#1e293b',
   },
   {
-    slug: 'stake', name: 'Stake', logo: '🎲',
+    slug: 'stake', name: 'Stake', logoUrl: '/img/casinos/stake.webp', logo: '🎲',
     tagline: 'Криптоказино №1 в мире — слоты, live, спорт',
     description: 'Stake — крупнейшее криптоказино в мире с мгновенными выплатами, 3000+ играми и встроенным букмекером.',
     fullDescription: `Stake — мировой лидер среди криптоказино с лицензией Curaçao. Более 3000 слотов от лучших провайдеров, расширенное live-казино с реальными дилерами, встроенный букмекер с Live-ставками. Мгновенные выплаты в криптовалюте. Уникальные оригинальные игры: Crash, Dice, Mines, Plinko. Программа VIP с персональным менеджером.`,

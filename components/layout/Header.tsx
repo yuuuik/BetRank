@@ -19,9 +19,9 @@ const navLinks = [
     allHref: '/bonuses',
     allLabel: 'Все бонусы',
     children: [
-      { href: '/bonuses/frispiny',    icon: '🎰', label: 'Фриспины',    sub: 'Бесплатные вращения', color: '#a855f7' },
-      { href: '/bonuses/na-depozit',  icon: '💰', label: 'На депозит',  sub: 'Приветственный бонус', color: '#22c55e' },
-      { href: '/bonuses/keshbek',     icon: '♻️', label: 'Кэшбек',      sub: 'Возврат проигрыша', color: '#f59e0b' },
+      { href: '/bonuses/frispiny',    icon: '', label: 'Фриспины',    sub: 'Бесплатные вращения', color: '#a855f7' },
+      { href: '/bonuses/na-depozit',  icon: '', label: 'На депозит',  sub: 'Приветственный бонус', color: '#22c55e' },
+      { href: '/bonuses/keshbek',     icon: '', label: 'Кэшбек',      sub: 'Возврат проигрыша', color: '#f59e0b' },
     ],
   },
   {
@@ -30,9 +30,9 @@ const navLinks = [
     allHref: '/games',
     allLabel: 'Все игры',
     children: [
-      { href: '/games/aviator',          icon: '✈️', label: 'Aviator',          sub: 'Краш · Spribe',          color: '#1a73e8' },
-      { href: '/games/gates-of-olympus', icon: '⚡', label: 'Gates of Olympus', sub: 'Слот · Pragmatic Play',  color: '#f59e0b' },
-      { href: '/games/crazy-time',       icon: '🎡', label: 'Crazy Time',       sub: 'Live · Evolution',       color: '#4ade80' },
+      { href: '/games/aviator',          icon: '', label: 'Aviator',          sub: 'Краш · Spribe',          color: '#1a73e8' },
+      { href: '/games/gates-of-olympus', icon: '', label: 'Gates of Olympus', sub: 'Слот · Pragmatic Play',  color: '#f59e0b' },
+      { href: '/games/crazy-time',       icon: '', label: 'Crazy Time',       sub: 'Live · Evolution',       color: '#4ade80' },
     ],
   },
   {
@@ -48,10 +48,10 @@ const navLinks = [
     allHref: '/promo',
     allLabel: 'Все промокоды',
     children: [
-      { href: '/promo/1win',      icon: '🏅', label: '1Win',         sub: 'до 200 000 ₽',        color: '#a855f7' },
-      { href: '/promo/vavada',    icon: '🌀', label: 'Vavada',       sub: '100 FS без депозита', color: '#7c3aed' },
-      { href: '/promo/ramenbet',  icon: '🍜', label: 'RamenBet',     sub: '150 FS без депозита', color: '#dc2626' },
-      { href: '/promo/joycasino', icon: '🎉', label: 'Joy Casino',   sub: '100% + 50 FS',        color: '#f43f5e' },
+      { href: '/promo/1win',      icon: '', label: '1Win',         sub: 'до 200 000 ₽',        color: '#a855f7' },
+      { href: '/promo/vavada',    icon: '', label: 'Vavada',       sub: '100 FS без депозита', color: '#7c3aed' },
+      { href: '/promo/ramenbet',  icon: '', label: 'RamenBet',     sub: '150 FS без депозита', color: '#dc2626' },
+      { href: '/promo/joycasino', icon: '', label: 'Joy Casino',   sub: '100% + 50 FS',        color: '#f43f5e' },
     ],
   },
   {
@@ -60,19 +60,19 @@ const navLinks = [
     allHref: '/payment',
     allLabel: 'Все способы',
     children: [
-      { href: '/payment/sbp',      icon: '📱', label: 'СБП',              sub: 'Мгновенно · 0%',       color: '#38bdf8' },
-      { href: '/payment/karta',    icon: '💳', label: 'Банковская карта', sub: 'Visa / МИР',            color: '#a855f7' },
+      { href: '/payment/sbp',      icon: '', label: 'СБП',              sub: 'Мгновенно · 0%',       color: '#38bdf8' },
+      { href: '/payment/karta',    icon: '', label: 'Банковская карта', sub: 'Visa / МИР',            color: '#a855f7' },
       { href: '/payment/kripto',   icon: '₿',  label: 'Криптовалюта',    sub: 'BTC, USDT, ETH',        color: '#f59e0b' },
-      { href: '/payment/yuimoney', icon: '💰', label: 'ЮMoney',          sub: 'Электронный кошелёк',   color: '#8b5cf6' },
+      { href: '/payment/yuimoney', icon: '', label: 'ЮMoney',          sub: 'Электронный кошелёк',   color: '#8b5cf6' },
     ],
   },
   {
     label: 'Полезное',
     children: [
-      { href: '/reviews', icon: '⭐', label: 'Обзоры',    sub: 'Честные отзывы',   color: '#f59e0b' },
-      { href: '/news',    icon: '📰', label: 'Новости',   sub: 'Мир казино 2026',  color: '#38bdf8' },
-      { href: '/compare', icon: '⚖️', label: 'Сравнение', sub: '50+ критериев',    color: '#a855f7' },
-      { href: '/faq',     icon: '❓', label: 'FAQ',        sub: 'Вопросы и ответы', color: '#4ade80' },
+      { href: '/reviews', icon: '', label: 'Обзоры',    sub: 'Честные отзывы',   color: '#f59e0b' },
+      { href: '/news',    icon: '', label: 'Новости',   sub: 'Мир казино 2026',  color: '#38bdf8' },
+      { href: '/compare', icon: '', label: 'Сравнение', sub: '50+ критериев',    color: '#a855f7' },
+      { href: '/faq',     icon: '', label: 'FAQ',        sub: 'Вопросы и ответы', color: '#4ade80' },
     ],
   },
 ]

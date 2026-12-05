@@ -64,7 +64,7 @@ export function SiteScreenshot({ website, refUrl, name, accentColor, mainBonus, 
         {/* Bonus block */}
         <div className="mt-5 p-3 rounded-xl flex items-center gap-3"
           style={{background:'rgba(0,0,0,0.3)', border:`1px solid ${accentColor}30`}}>
-          <span className="text-2xl shrink-0">🎁</span>
+          <span className="text-2xl shrink-0"></span>
           <div>
             <p className="text-xs text-muted mb-0.5">Приветственный бонус</p>
             <p className="font-700 text-sm" style={{color: accentColor, fontFamily: 'var(--font-display)', fontWeight:700}}>

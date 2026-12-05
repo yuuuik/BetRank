@@ -31,7 +31,6 @@ export default function PaymentPage() {
             <Link key={method.slug} href={`/payment/${method.slug}`}
               className="service-card p-6 group hover:scale-[1.01] transition-transform">
               <div className="flex items-start gap-4">
-                <div className="text-4xl shrink-0">{method.icon}</div>
                 <div className="flex-1 min-w-0">
                   <h2 className="text-ink font-700 text-xl mb-0.5" style={{ fontFamily: 'var(--font-display)' }}>
                     {method.name}

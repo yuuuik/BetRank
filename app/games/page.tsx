@@ -1,3 +1,4 @@
+import { GameLogo } from '@/components/ui/ProviderLogo'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { games } from '@/lib/games'
@@ -35,17 +36,7 @@ function GameCard({ game }: { game: typeof games[0] }) {
           NEW
         </span>
       )}
-      <div className="flex justify-center mb-2">
-        <div style={{
-          width: 56, height: 56, minWidth: 56, borderRadius: '14px', flexShrink: 0,
-          background: `linear-gradient(145deg, ${game.color}40, ${game.color}18)`,
-          border: `2px solid ${game.color}55`,
-          boxShadow: `0 3px 14px ${game.color}30`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-        }}>
-          <span style={{ fontSize: 27, lineHeight: 1 }}>{game.icon}</span>
-        </div>
-      </div>
+      <GameLogo slug={game.slug} providerSlug={game.providerSlug} name={game.name} color={game.color} variant="cover" className="mb-2" />
       <p className="text-ink text-xs font-600 group-hover:text-accent transition-colors truncate">{game.name}</p>
       <p className="text-muted text-xs mt-0.5 truncate">{game.provider}</p>
       <div className="flex items-center justify-center gap-1 mt-2">
@@ -127,13 +118,13 @@ export default function GamesPage() {
       <GameSection items={byType.crash} />
 
       <div className="flex items-center gap-2 mb-5">
-        <span className="text-lg">🎰</span>
+        <span className="text-lg"></span>
         <h2 className="section-title text-2xl text-ink">Слоты</h2>
       </div>
       <GameSection items={byType.slot} />
 
       <div className="flex items-center gap-2 mb-5">
-        <span className="text-lg">📡</span>
+        <span className="text-lg"></span>
         <h2 className="section-title text-2xl text-ink">Live казино</h2>
       </div>
       <GameSection items={byType.live} />

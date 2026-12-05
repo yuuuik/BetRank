@@ -25,7 +25,6 @@ export default function GuidesPage() {
         {guides.map(guide => (
           <Link key={guide.slug} href={`/guides/${guide.slug}`} className="service-card p-5 group block hover:border-line-strong transition-all">
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-2xl">{guide.emoji}</span>
               <span className="badge badge-featured">{guide.category}</span>
             </div>
             <h2 className="text-ink font-700 text-lg mb-2 leading-snug" style={{fontFamily: 'var(--font-display)', fontWeight:700}}>

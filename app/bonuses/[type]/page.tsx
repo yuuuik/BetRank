@@ -41,7 +41,6 @@ export default function BonusTypePage({ params }: Props) {
 
       <div className="relative overflow-hidden rounded-2xl p-8 mb-10 border"
         style={{ background: `linear-gradient(135deg, ${cat.color}12, ${cat.color}04)`, borderColor: `${cat.color}25` }}>
-        <div className="text-4xl mb-3">{cat.icon}</div>
         <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">{cat.h1}</h1>
         <p className="text-muted text-lg max-w-2xl">{cat.description}</p>
         <span className="inline-block mt-4 px-3 py-1 rounded-full text-sm font-500 border"
@@ -64,7 +63,7 @@ export default function BonusTypePage({ params }: Props) {
                 <p className="text-ink font-600 text-sm" style={{ fontFamily: 'var(--font-display)' }}>
                   {bonus.service.name}
                 </p>
-                <p className="text-xs text-muted">{bonus.service.rating} ★</p>
+                <p className="text-xs text-muted"></p>
               </div>
             </div>
             <div className="flex-1">
@@ -95,7 +94,7 @@ export default function BonusTypePage({ params }: Props) {
           {bonusCategories.filter(c => c.slug !== params.type).map(c => (
             <Link key={c.slug} href={`/bonuses/${c.slug}`}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm border border-line text-muted hover:text-ink hover:border-line-strong transition-all">
-              {c.icon} {c.h1}
+              {c.h1}
             </Link>
           ))}
         </div>

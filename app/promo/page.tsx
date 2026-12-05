@@ -48,7 +48,6 @@ export default function PromoIndexPage() {
       {/* Hero */}
       <div className="relative overflow-hidden rounded-2xl p-8 mb-10 border border-line"
         style={{ background: 'linear-gradient(135deg, #a855f715, #6366f108)' }}>
-        <div className="text-4xl mb-3">🎁</div>
         <h1 className="section-title text-3xl md:text-4xl text-ink mb-2">
           Промокоды казино 2026
         </h1>

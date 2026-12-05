@@ -205,7 +205,7 @@ function ServicePicker({
                     <p className="text-muted text-xs truncate">{s.mainBonus}</p>
                   </div>
                   <div className="flex flex-col items-end gap-0.5 shrink-0">
-                    <span className="text-amber-700 text-xs font-600">{s.rating} ★</span>
+                    <span className="text-amber-700 text-xs font-600"></span>
                     <span className={`text-xs px-1.5 py-0.5 rounded ${
                       s.type === 'casino' ? 'text-accent bg-accent-soft'
                       : s.type === 'betting' ? 'text-blue-700 bg-blue-50'
@@ -273,11 +273,11 @@ export default function ComparePage() {
                 <button key={`${slugA}-${slugB}`}
                   onClick={() => { setServiceA(a); setServiceB(b) }}
                   className="flex items-center gap-2 px-3 py-2 glass rounded-xl border border-line hover:border-line-strong text-sm text-ink-2 hover:text-ink transition-all">
-                  <span>{a.logo}</span>
+                  <img src={a.logoUrl} alt="" width={20} height={20} className="rounded" />
                   <span className="text-muted text-xs">{a.name}</span>
                   <ArrowLeftRight size={12} className="text-subtle" />
                   <span className="text-muted text-xs">{b.name}</span>
-                  <span>{b.logo}</span>
+                  <img src={b.logoUrl} alt="" width={20} height={20} className="rounded" />
                 </button>
               )
             })}
@@ -313,7 +313,6 @@ export default function ComparePage() {
         <CompareTable a={serviceA} b={serviceB} />
       ) : (
         <div className="glass rounded-2xl border border-line p-10 text-center">
-          <div className="text-5xl mb-4">⚖️</div>
           <p className="text-ink font-700 text-xl mb-2" style={{ fontFamily: 'var(--font-display)' }}>
             Выберите два сервиса для сравнения
           </p>

@@ -52,19 +52,17 @@ export default function GamePage({ params }: Props) {
       {/* Hero игры */}
       <div className="relative overflow-hidden rounded-2xl p-6 md:p-8 mb-10 border"
         style={{ background: `linear-gradient(135deg, ${game.color}15, ${game.color}05)`, borderColor: `${game.color}30` }}>
-        <div className="absolute top-0 right-0 text-9xl opacity-10 select-none pointer-events-none pr-6 pt-2">
-          {game.icon}
-        </div>
         <div className="relative flex flex-col md:flex-row items-start gap-6">
           {/* Иконка */}
-          <GameLogo
-            slug={game.slug}
-            providerSlug={game.providerSlug}
-            name={game.name}
-            fallbackIcon={game.icon}
-            color={game.color}
-            size="lg"
-          />
+          <div className="w-full md:w-72 shrink-0">
+            <GameLogo
+              slug={game.slug}
+              providerSlug={game.providerSlug}
+              name={game.name}
+              color={game.color}
+              variant="cover"
+            />
+          </div>
 
           {/* Название */}
           <div className="flex-1">

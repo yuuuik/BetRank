@@ -61,7 +61,7 @@ export function RatingChangeTable() {
                 accentColor={service.accentColor} size="sm" />
               <div className="flex-1 min-w-0">
                 <p className="text-ink text-sm font-600 truncate group-hover:text-accent transition-colors">{service.name}</p>
-                <p className="text-amber-700 text-xs">{service.rating} ★</p>
+                <p className="text-amber-700 text-xs"></p>
               </div>
               <div className={`flex items-center gap-0.5 text-xs font-700 shrink-0 min-w-[40px] justify-end ${
                 change > 0 ? 'text-emerald-700' : change < 0 ? 'text-red-700' : 'text-subtle'
@@ -85,12 +85,11 @@ export function TopWeekWidget() {
   const topServices = [...services]
     .sort((a, b) => b.userRating - a.userRating)
     .slice(0, 5)
-  const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣']
   return (
     <div className="glass rounded-2xl border border-line overflow-hidden">
       <div className="px-5 py-4 border-b border-line">
         <h3 className="text-ink font-700 text-base" style={{ fontFamily: 'var(--font-display)' }}>
-          🏆 Топ недели
+          Топ недели
         </h3>
         <p className="text-muted text-xs mt-0.5">По оценкам пользователей</p>
       </div>
@@ -98,7 +97,7 @@ export function TopWeekWidget() {
         {topServices.map((service, i) => (
           <Link key={service.slug} href={`/review/${service.slug}`} target="_blank"
             className="flex items-center gap-3 px-5 py-3 hover:bg-paper transition-colors group">
-            <span className="text-base w-6 text-center shrink-0">{medals[i]}</span>
+            <span className="text-base w-6 text-center shrink-0">{i + 1}</span>
             <BrandLogo website={service.website} name={service.name} logo={service.logo} logoUrl={service.logoUrl}
               accentColor={service.accentColor} size="sm" />
             <div className="flex-1 min-w-0">

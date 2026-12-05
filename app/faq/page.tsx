@@ -34,8 +34,7 @@ export default function FAQPage() {
       <div className="space-y-6">
         {faqData.map(category => (
           <div key={category.category} className="service-card p-6">
-            <h2 className="section-title text-xl text-ink mb-5 flex items-center gap-2">
-              <span>{category.emoji}</span> {category.category}
+            <h2 className="section-title text-xl text-ink mb-5">{category.category}
             </h2>
             {category.questions.map(item => (
               <FAQItem key={item.q} q={item.q} a={item.a} />

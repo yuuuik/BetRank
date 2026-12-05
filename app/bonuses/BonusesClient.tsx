@@ -78,7 +78,7 @@ export function BonusesClient({ allBonuses }: Props) {
               <BrandLogo website={bonus.service.website} name={bonus.service.name} logo={bonus.service.logo} logoUrl={bonus.service.logoUrl} accentColor={bonus.service.accentColor} size="sm" />
               <div>
                 <p className="text-ink font-600 text-sm" style={{ fontFamily: 'var(--font-display)' }}>{bonus.service.name}</p>
-                <p className="text-xs text-muted">{bonus.service.rating} ⭐</p>
+                <p className="text-xs text-muted"></p>
               </div>
             </div>
 

@@ -48,7 +48,6 @@ export default function PaymentMethodPage({ params }: Props) {
 
       <div className="relative overflow-hidden rounded-2xl p-8 mb-10 border"
         style={{ background: `linear-gradient(135deg, ${method.color}12, ${method.color}04)`, borderColor: `${method.color}25` }}>
-        <div className="text-4xl mb-3">{method.icon}</div>
         <h1 className="section-title text-3xl md:text-4xl text-ink mb-2">Казино с {method.name}</h1>
         <p className="text-muted text-sm mb-3">{method.fullName}</p>
         <p className="text-muted text-lg max-w-2xl">{method.description}</p>
@@ -111,7 +110,6 @@ export default function PaymentMethodPage({ params }: Props) {
           {paymentMethods.filter(m => m.slug !== params.method).map(m => (
             <Link key={m.slug} href={`/payment/${m.slug}`}
               className="service-card p-4 text-center hover:scale-105 transition-transform">
-              <div className="text-3xl mb-2">{m.icon}</div>
               <p className="text-ink text-sm font-600" style={{ fontFamily: 'var(--font-display)' }}>{m.name}</p>
               <p className="text-muted text-xs mt-0.5">{m.speed}</p>
             </Link>

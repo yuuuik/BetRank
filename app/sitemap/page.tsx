@@ -146,7 +146,6 @@ export default function SitemapPage() {
         {sections.map(section => (
           <div key={section.title} className="service-card p-5">
             <div className="flex items-center gap-2 mb-4">
-              <span className={section.color}>{section.icon}</span>
               <h2 className="text-ink font-700 text-base" style={{ fontFamily: 'var(--font-display)' }}>
                 {section.title}
               </h2>

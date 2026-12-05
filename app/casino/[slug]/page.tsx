@@ -51,11 +51,7 @@ export default function CasinoCategoryPage({ params }: Props) {
       {/* Hero */}
       <div className="relative overflow-hidden rounded-2xl p-8 mb-10 border"
         style={{ background: `linear-gradient(135deg, ${cat.color}12, ${cat.color}04)`, borderColor: `${cat.color}25` }}>
-        <div className="absolute top-0 right-0 text-8xl opacity-10 select-none pointer-events-none pr-6 pt-4">
-          {cat.icon}
-        </div>
         <div className="relative">
-          <div className="text-4xl mb-3">{cat.icon}</div>
           <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">{cat.h1}</h1>
           <p className="text-muted text-lg max-w-2xl">{cat.description}</p>
           <div className="flex items-center gap-3 mt-4">
@@ -82,7 +78,6 @@ export default function CasinoCategoryPage({ params }: Props) {
         </div>
       ) : (
         <div className="text-center py-16 text-muted">
-          <p className="text-4xl mb-3">🔍</p>
           <p>Казино по данному критерию не найдены</p>
           <Link href="/casino" className="text-accent hover:text-accent-dark text-sm mt-2 inline-block">
             Смотреть все казино →
@@ -116,7 +111,7 @@ export default function CasinoCategoryPage({ params }: Props) {
           {casinoCategories.filter(c => c.slug !== params.slug).map(c => (
             <Link key={c.slug} href={`/casino/${c.slug}`}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm border border-line text-muted hover:text-ink hover:border-line-strong transition-all">
-              {c.icon} {c.h1}
+              {c.h1}
             </Link>
           ))}
         </div>

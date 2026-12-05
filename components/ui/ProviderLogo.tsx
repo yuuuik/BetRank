@@ -1,44 +1,40 @@
-'use client'
-import { useState } from 'react'
+import { GAME_IMAGES, PROVIDER_IMAGES } from '@/lib/images'
 
-const PROVIDER_LOGO_URLS: Record<string, string> = {}
+type Size = 'xs' | 'sm' | 'md' | 'lg'
+
+// Картинки лежат в public/img/* (WebP), список — в lib/images.ts.
+// Если картинки нет, показываем инициалы, а не эмодзи.
+function initials(name: string) {
+  return name.replace(/[^A-Za-zА-Яа-я0-9 ]/g, ' ').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase()
+}
 
 // ─── ProviderLogo ───────────────────────────────────────────────────────────
 interface ProviderLogoProps {
   slug: string
   name: string
-  fallbackIcon: string
+  fallbackIcon?: string
   color: string
-  size?: 'xs' | 'sm' | 'md' | 'lg'
+  size?: Size
   icon?: string
 }
 
-export function ProviderLogo({ slug, name, fallbackIcon, icon, color, size = 'md' }: ProviderLogoProps) {
-  const emoji = icon ?? fallbackIcon
-  const logoUrl = PROVIDER_LOGO_URLS[slug] ?? null
-  const [failed, setFailed] = useState(false)
+const PROVIDER_PX: Record<Size, number> = { xs: 28, sm: 36, md: 48, lg: 64 }
 
-  const dims: Record<string, number> = { xs: 28, sm: 36, md: 48, lg: 64 }
-  const radii: Record<string, string> = { xs: '4px', sm: '6px', md: '6px', lg: '8px' }
-  const textSz: Record<string, number> = { xs: 9, sm: 11, md: 14, lg: 18 }
-  const box = dims[size]
-  const br  = radii[size]
-  const ts  = textSz[size]
-
+export function ProviderLogo({ slug, name, color, size = 'md' }: ProviderLogoProps) {
+  const px = PROVIDER_PX[size]
+  const hasImg = PROVIDER_IMAGES.has(slug)
   return (
-    <div style={{
-      width: box, height: box, minWidth: box, borderRadius: br, flexShrink: 0,
-      background: '#fff',
-      border: '1px solid var(--line)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
-    }}>
-      {logoUrl && !failed
-        ? <img src={logoUrl} alt={name} width={box - 6} height={box - 6}
-            style={{ objectFit: 'contain', padding: '3px' }}
-            onError={() => setFailed(true)} />
-        : <span style={{ fontSize: ts * 1.6, lineHeight: 1 }}>{emoji}</span>
-      }
-    </div>
+    <span
+      className="inline-flex items-center justify-center shrink-0 overflow-hidden bg-white border border-line"
+      style={{ width: px, height: px, minWidth: px, borderRadius: size === 'xs' ? 4 : 6 }}
+    >
+      {hasImg ? (
+        <img src={`/img/providers/${slug}.webp`} alt={`${name} логотип`} width={px} height={px}
+          loading="lazy" decoding="async" className="w-full h-full object-contain" />
+      ) : (
+        <span style={{ color, fontSize: px * 0.36, fontWeight: 700 }}>{initials(name)}</span>
+      )}
+    </span>
   )
 }
 
@@ -47,28 +43,46 @@ interface GameLogoProps {
   slug: string
   providerSlug: string
   name: string
-  fallbackIcon: string
+  fallbackIcon?: string
   color: string
-  size?: 'xs' | 'sm' | 'md' | 'lg'
+  size?: Size
+  /** cover — прямоугольная обложка 16:9 вместо квадратной иконки */
+  variant?: 'square' | 'cover'
+  className?: string
 }
 
-export function GameLogo({ fallbackIcon, color, size = 'md' }: GameLogoProps) {
-  const dims: Record<string, number> = { xs: 28, sm: 40, md: 56, lg: 80 }
-  const radii: Record<string, string> = { xs: '7px', sm: '10px', md: '14px', lg: '18px' }
-  const textSz: Record<string, number> = { xs: 9, sm: 12, md: 15, lg: 20 }
-  const box = dims[size]
-  const br  = radii[size]
-  const ts  = textSz[size]
+const GAME_PX: Record<Size, number> = { xs: 28, sm: 40, md: 56, lg: 80 }
 
+export function GameLogo({ slug, name, color, size = 'md', variant = 'square', className = '' }: GameLogoProps) {
+  const hasImg = GAME_IMAGES.has(slug)
+  const src = `/img/games/${slug}.webp`
+
+  if (variant === 'cover') {
+    return (
+      <span className={`block relative w-full aspect-[16/9] overflow-hidden rounded-md bg-paper-2 ${className}`}>
+        {hasImg ? (
+          <img src={src} alt={`${name} — слот`} width={400} height={225} loading="lazy" decoding="async"
+            className="absolute inset-0 w-full h-full object-cover" />
+        ) : (
+          <span className="absolute inset-0 flex items-center justify-center text-white font-700 text-lg px-3 text-center"
+            style={{ background: color }}>{name}</span>
+        )}
+      </span>
+    )
+  }
+
+  const px = GAME_PX[size]
   return (
-    <div style={{
-      width: box, height: box, minWidth: box, borderRadius: br, flexShrink: 0,
-      background: `linear-gradient(145deg, ${color}26, ${color}10)`,
-      border: `2px solid ${color}55`,
-      boxShadow: `0 3px 14px ${color}30`,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-    }}>
-      <span style={{ fontSize: ts * 1.8, lineHeight: 1 }}>{fallbackIcon}</span>
-    </div>
+    <span
+      className={`inline-flex items-center justify-center shrink-0 overflow-hidden bg-paper-2 ${className}`}
+      style={{ width: px, height: px, minWidth: px, borderRadius: size === 'xs' ? 4 : 6 }}
+    >
+      {hasImg ? (
+        <img src={src} alt={`${name} — слот`} width={px} height={px} loading="lazy" decoding="async"
+          className="w-full h-full object-cover" />
+      ) : (
+        <span className="text-white" style={{ background: color, fontSize: px * 0.34, fontWeight: 700 }}>{initials(name)}</span>
+      )}
+    </span>
   )
 }

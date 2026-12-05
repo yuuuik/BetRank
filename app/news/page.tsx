@@ -13,7 +13,7 @@ const news = [
     title: 'BGaming: Banana Party 2 официально вышел — обзор нового слота',
     excerpt: 'BGaming выпустил продолжение хитового слота Banana Party. Вторая часть получила механику Sticky Wilds и увеличенный потенциал до x10 000. Слот уже доступен в большинстве топовых казино рейтинга BetRank.',
     date: '2026-07-24',
-    emoji: '🍌',
+    emoji: '',
     slug: 'bgaming-banana-party-2-released',
     source: 'bgaming.com',
     sourceUrl: 'https://bgaming.com/games',
@@ -25,7 +25,7 @@ const news = [
     title: 'Pragmatic Play: летний турнир «Summer Drops» продлён до конца августа',
     excerpt: 'Pragmatic Play продлил масштабный летний турнир среди игроков топовых казино. Соревнование проходит на слотах Gates of Olympus, Sweet Bonanza и Starlight Princess. Призовой фонд 1 000 000 ₽ распределяется между топ-200 лидеров таблицы.',
     date: '2026-07-20',
-    emoji: '☀️',
+    emoji: '',
     slug: 'pragmatic-summer-drops-2026',
     source: 'pragmaticplay.com',
     sourceUrl: 'https://www.pragmaticplay.com/en/',
@@ -37,7 +37,7 @@ const news = [
     title: 'Evolution Gaming: live-шоу Crazy Coin Flip появилось в крупных казино',
     excerpt: 'Evolution Gaming выпустила новое live-шоу Crazy Coin Flip — гибрид флипа монеты и бонусных множителей. Игра уже доступна в казино Vavada, 1Win и Stake. RTP составляет 96,00%, максимальный множитель — x200.',
     date: '2026-07-16',
-    emoji: '🎡',
+    emoji: '',
     slug: 'evolution-crazy-coin-flip',
     source: 'evolution.com',
     sourceUrl: 'https://www.evolution.com/games/',
@@ -49,7 +49,7 @@ const news = [
     title: 'Vavada Casino: летний бонус 150% на первый депозит продлён на август',
     excerpt: 'Vavada продлило летнюю приветственную акцию — 150% на первый депозит и 200 фриспинов на Sweet Bonanza. Акция действует до 31 августа 2026. Минимальный депозит — 500 ₽, вейджер — x30.',
     date: '2026-07-12',
-    emoji: '🏅',
+    emoji: '',
     slug: 'vavada-summer-bonus-august',
     source: 'vavada.com',
     sourceUrl: 'https://vavada.com/bonuses/',
@@ -61,7 +61,7 @@ const news = [
     title: 'Hacksaw Gaming: Chaos Crew 3 официально вышел — обзор слота',
     excerpt: 'Hacksaw Gaming выпустил долгожданный Chaos Crew 3. Слот получил расширенное поле 6×5, новый механизм Wild Multiplier Respin и потенциал до x25 000. Уже доступен в большинстве топовых казино с Buy Bonus опцией.',
     date: '2026-07-08',
-    emoji: '🎰',
+    emoji: '',
     slug: 'hacksaw-chaos-crew-3-released',
     source: 'hacksawgaming.com',
     sourceUrl: 'https://www.hacksawgaming.com/games/',
@@ -73,7 +73,7 @@ const news = [
     title: 'Stake Casino: VIP-программа обновлена — кэшбек до 20% для топ-игроков',
     excerpt: 'Stake обновил систему VIP-привилегий. Программа теперь насчитывает 10 уровней с кэшбеком от 5% до 20% от проигрышей. Бронзовый уровень активируется с первого депозита — все ставки учитываются автоматически.',
     date: '2026-07-04',
-    emoji: '🎲',
+    emoji: '',
     slug: 'stake-vip-update-july',
     source: 'stake.com',
     sourceUrl: 'https://stake.com',
@@ -85,7 +85,7 @@ const news = [
     title: 'Spribe: Aviator достиг 13 млн активных игроков — новый рекорд',
     excerpt: 'Разработчик Spribe зафиксировал новый рекорд — краш-игра Aviator преодолела отметку 13 миллионов активных игроков. Это на 20% больше, чем в начале года. Игра доступна во всех топовых казино рейтинга BetRank.',
     date: '2026-06-29',
-    emoji: '✈️',
+    emoji: '',
     slug: 'aviator-13m-players',
     source: 'spribe.co',
     sourceUrl: 'https://spribe.co/games/aviator',
@@ -97,7 +97,7 @@ const news = [
     title: '1Win Casino: приветственный пакет увеличен до 100 000 ₽ + 200 фриспинов',
     excerpt: '1Win обновил приветственную акцию. Пакет включает бонус на 4 первых депозита с суммарным лимитом до 100 000 ₽ и 200 фриспинов на слотах Pragmatic Play. Вейджер снижен до x30.',
     date: '2026-06-24',
-    emoji: '🎉',
+    emoji: '',
     slug: '1win-welcome-package-2026',
     source: '1win.com',
     sourceUrl: 'https://1win.com/bonuses/',
@@ -128,7 +128,6 @@ export default function NewsPage() {
       <a href={featured.sourceUrl} target="_blank" rel="nofollow noopener noreferrer"
         className="block service-card p-6 mb-8 group cursor-pointer">
         <div className="flex items-center gap-2 mb-4 flex-wrap">
-          <span className="text-2xl">{featured.emoji}</span>
           <span className="text-xs px-2 py-0.5 rounded-full font-600"
             style={{ background: `${featured.tagColor}20`, color: featured.tagColor, border: `1px solid ${featured.tagColor}30` }}>
             {featured.tag}
@@ -160,7 +159,6 @@ export default function NewsPage() {
             className="service-card p-5 flex flex-col group cursor-pointer">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="text-xl">{item.emoji}</span>
                 <span className="text-xs px-2 py-0.5 rounded-full"
                   style={{ background: `${item.tagColor}15`, color: item.tagColor, border: `1px solid ${item.tagColor}25` }}>
                   {item.tag}

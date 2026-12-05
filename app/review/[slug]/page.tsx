@@ -207,7 +207,7 @@ export default function ReviewPage({ params }: Props) {
                       style={{background:`${service.accentColor}08`, border:`1px solid ${service.accentColor}20`}}>
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0"
                         style={{background:`${service.accentColor}15`}}>
-                        {bonus.type === 'freespins' ? '🎰' : bonus.type === 'cashback' ? '💰' : bonus.type === 'registration' ? '🎁' : '💎'}
+                        {bonus.type === 'freespins' ? '' : bonus.type === 'cashback' ? '' : bonus.type === 'registration' ? '' : ''}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2 flex-wrap">
@@ -218,9 +218,9 @@ export default function ReviewPage({ params }: Props) {
                           <span className="badge badge-featured shrink-0 text-xs">{bonusTypeLabel[bonus.type]}</span>
                         </div>
                         <div className="flex flex-wrap gap-3 mt-2 text-xs text-muted">
-                          <span>💰 <strong className="text-ink-2">{bonus.amount}</strong></span>
-                          <span>🔄 <strong className="text-ink-2">{bonus.wagering}</strong></span>
-                          {bonus.validDays > 0 && <span>📅 {bonus.validDays} дней</span>}
+                          <span><strong className="text-ink-2">{bonus.amount}</strong></span>
+                          <span><strong className="text-ink-2">{bonus.wagering}</strong></span>
+                          {bonus.validDays > 0 && <span>{bonus.validDays} дней</span>}
                         </div>
                       </div>
                     </div>
@@ -246,7 +246,7 @@ export default function ReviewPage({ params }: Props) {
                     <tbody>
                       {service.paymentMethods.map(pm => (
                         <tr key={pm.name} className="border-b border-line">
-                          <td className="py-3 text-sm text-ink">{pm.icon} {pm.name}</td>
+                          <td className="py-3 text-sm text-ink">{pm.name}</td>
                           <td className="py-3 text-sm text-ink-2">{pm.minDeposit} ₽</td>
                           <td className="py-3 text-sm text-ink-2">{pm.maxWithdrawal.toLocaleString()} ₽</td>
                           <td className="py-3 text-sm text-green-700">{pm.time}</td>
@@ -340,11 +340,11 @@ export default function ReviewPage({ params }: Props) {
 
                 <div className="mt-4 space-y-2 border-t border-line pt-4">
                   {[
-                    service.hasLiveBetting    && '⚡ Live-ставки',
-                    service.hasMobileApp      && '📱 Мобильное приложение',
-                    service.hasFastWithdrawal && '⚡ Быстрые выплаты',
-                    service.hasFreeSpins      && '🎰 Фриспины',
-                    service.hasCashback       && '💰 Кэшбек',
+                    service.hasLiveBetting    && 'Live-ставки',
+                    service.hasMobileApp      && 'Мобильное приложение',
+                    service.hasFastWithdrawal && 'Быстрые выплаты',
+                    service.hasFreeSpins      && 'Фриспины',
+                    service.hasCashback       && 'Кэшбек',
                   ].filter(Boolean).map(feature => (
                     <div key={feature as string} className="flex items-center gap-2 text-sm text-ink-2">
                       <Check size={13} className="text-green-700 shrink-0" /> {feature}

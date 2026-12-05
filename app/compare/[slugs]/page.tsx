@@ -46,7 +46,7 @@ export default function ComparePage({ params }: Props) {
     { label: 'Рейтинг BetRank', aVal: String(a.rating), bVal: String(b.rating), type: 'rating' },
     { label: 'Основной бонус', aVal: a.mainBonus, bVal: b.mainBonus, type: 'text' },
     { label: 'Мин. депозит', aVal: `${a.minDeposit} ₽`, bVal: `${b.minDeposit} ₽`, type: 'text' },
-    { label: 'Лицензия', aVal: a.license.includes('ФНС') ? '🇷🇺 ФНС России' : '🌐 Зарубежная', bVal: b.license.includes('ФНС') ? '🇷🇺 ФНС России' : '🌐 Зарубежная', type: 'text' },
+    { label: 'Лицензия', aVal: a.license.includes('ФНС') ? 'ФНС России' : 'Зарубежная', bVal: b.license.includes('ФНС') ? 'ФНС России' : 'Зарубежная', type: 'text' },
     { label: 'Год основания', aVal: String(a.founded), bVal: String(b.founded), type: 'text' },
     { label: 'Live-ставки', aVal: a.hasLiveBetting, bVal: b.hasLiveBetting, type: 'bool' },
     { label: 'Мобильное приложение', aVal: a.hasMobileApp, bVal: b.hasMobileApp, type: 'bool' },
@@ -160,7 +160,7 @@ export default function ComparePage({ params }: Props) {
           style={{ borderColor: `${winner.accentColor}30`, background: `${winner.accentColor}08` }}>
           <p className="text-muted text-sm mb-2">Наш выбор</p>
           <p className="text-ink font-700 text-xl mb-1" style={{ fontFamily: 'var(--font-display)' }}>
-            🏆 {winner.name}
+            {winner.name}
           </p>
           <p className="text-muted text-sm max-w-md mx-auto">{winner.tagline}</p>
           <Link href={`/review/${winner.slug}`} target="_blank" className="btn-neon text-sm mt-4 inline-flex">

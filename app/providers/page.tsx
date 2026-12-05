@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { providers } from '@/lib/providers'
 import { games } from '@/lib/games'
-import { ProviderLogo } from '@/components/ui/ProviderLogo'
+import { ProviderLogo, GameLogo } from '@/components/ui/ProviderLogo'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/providers' },
@@ -63,7 +63,7 @@ export default function ProvidersPage() {
               {provGames.length > 0 && (
                 <div className="flex items-center gap-1.5 mt-2 pt-3 border-t border-line">
                   {provGames.slice(0, 4).map(g => (
-                    <span key={g.slug} title={g.name} className="text-xl">{g.icon}</span>
+                    <GameLogo key={g.slug} slug={g.slug} providerSlug={g.providerSlug} name={g.name} color={g.color} size="sm" />
                   ))}
                   {provGames.length > 4 && (
                     <span className="text-xs text-muted ml-1">+{provGames.length - 4}</span>

@@ -39,7 +39,7 @@ export function NewsWidget() {
     <div className="glass rounded-2xl border border-line overflow-hidden">
       <div className="px-5 py-4 border-b border-line flex items-center justify-between">
         <h3 className="text-ink font-700 text-base" style={{ fontFamily: 'var(--font-display)' }}>
-          📰 Последние новости
+          Последние новости
         </h3>
         <Link href="/news" className="text-accent text-xs hover:text-accent-dark transition-colors">
           Все →

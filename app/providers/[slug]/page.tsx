@@ -60,9 +60,9 @@ export default function ProviderPage({ params }: Props) {
           <div className="flex-1">
             <h1 className="section-title text-3xl md:text-4xl text-ink mb-2">{provider.name}</h1>
             <div className="flex flex-wrap items-center gap-3 mb-3 text-sm text-muted">
-              <span>📍 {provider.country}</span>
-              <span>📅 Основан в {provider.founded}</span>
-              <span>🎮 {provider.gameCount}+ игр</span>
+              <span>{provider.country}</span>
+              <span>Основан в {provider.founded}</span>
+              <span>{provider.gameCount}+ игр</span>
             </div>
             <p className="text-muted text-lg max-w-2xl">{provider.description}</p>
             <div className="flex flex-wrap gap-2 mt-4">

@@ -35,8 +35,6 @@ function getChange(slug: string): number {
   return [-3,-2,-1,0,1,2,3][Math.abs(h) % 7]
 }
 
-const medals = ['🥇', '🥈', '🥉']
-
 export default function RatingsPage() {
   const ranked = [...services].sort((a, b) => b.rating - a.rating)
 
@@ -107,7 +105,7 @@ export default function RatingsPage() {
                 {/* Позиция */}
                 <div className="shrink-0 w-9 text-center">
                   {i < 3
-                    ? <span className="text-2xl">{medals[i]}</span>
+                    ? <span className="text-lg font-700 text-ink tabular-nums">{i + 1}</span>
                     : <span className="text-muted font-700 text-base" style={{ fontFamily: 'var(--font-display)' }}>
                         {i + 1}
                       </span>
@@ -164,7 +162,7 @@ export default function RatingsPage() {
                       ? 'bg-green-50 text-green-700 border border-green-200'
                       : 'bg-paper-2 text-muted border border-line'
                   }`}>
-                    {service.license.includes('ФНС') ? '🇷🇺 ФНС России' : '🌐 Зарубежная'}
+                    {service.license.includes('ФНС') ? 'ФНС России' : 'Зарубежная'}
                   </span>
                 </div>
 

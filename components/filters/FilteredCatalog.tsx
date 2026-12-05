@@ -136,7 +136,7 @@ export function FilteredCatalog({ services, title, showRanks, hideTypeFilter }: 
                 <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${
                   filters[key as keyof FilterState] ? 'bg-accent border-line' : 'border-line'
                 }`}>
-                  {filters[key as keyof FilterState] && <span className="text-ink text-xs">✓</span>}
+                  {filters[key as keyof FilterState] && <span className="text-ink text-xs"></span>}
                 </div>
                 {label}
               </button>
@@ -160,7 +160,6 @@ export function FilteredCatalog({ services, title, showRanks, hideTypeFilter }: 
       {/* Grid */}
       {filtered.length === 0 ? (
         <div className="text-center py-16 text-muted">
-          <p className="text-4xl mb-3">🔍</p>
           <p className="text-lg font-500">Ничего не найдено</p>
           <p className="text-sm mt-1">Попробуйте изменить параметры фильтрации</p>
         </div>
