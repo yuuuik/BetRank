@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -18,7 +19,22 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGameBySlug(params.slug)
   if (!game) return {}
-  return { title: `${game.name} — играть онлайн 2026`, description: game.metaDesc, alternates: { canonical: `/games/${params.slug}` } }
+  const description = game.metaDesc.length < 110
+    ? `${game.metaDesc} Правила, демо-режим и казино, где играть на деньги.`
+    : game.metaDesc
+  return {
+    // если у разных провайдеров игра с одинаковым названием — добавляем провайдера в title
+    title: games.filter(g => g.name === game.name).length > 1
+      ? `${game.name} (${game.provider}) — играть онлайн 2026`
+      : `${game.name} — играть онлайн 2026`,
+    description,
+    alternates: { canonical: `/games/${params.slug}` },
+    openGraph: {
+      type: 'article', locale: 'ru_RU', siteName: 'BetRank',
+      title: `${game.name} — играть онлайн`, description,
+      images: [{ url: `/img/games/${game.slug}.webp`, width: 400, height: 225, alt: game.name }],
+    },
+  }
 }
 
 const typeLabel: Record<string, string> = { slot: 'Слот', crash: 'Краш-игра', live: 'Live казино', card: 'Карточная', instant: 'Мгновенная' }
@@ -40,6 +56,7 @@ export default function GamePage({ params }: Props) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
+      <BreadcrumbJsonLd items={[{ name: 'Игры', path: '/games' }, { name: game.name, path: `/games/${game.slug}` }]} />
       {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
         <Link href="/" className="hover:text-ink">Главная</Link>
@@ -160,7 +177,7 @@ export default function GamePage({ params }: Props) {
                         className="text-xs py-2 px-3 rounded-xl border border-line text-muted hover:text-ink hover:border-line-strong transition-all hidden sm:block">
                         Обзор
                       </Link>
-                      <a href={casino.refUrl || casino.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+                      <a href={`/go/${casino.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
                         className="btn-neon text-xs py-2 px-3">
                         Играть <ExternalLink size={11} />
                       </a>

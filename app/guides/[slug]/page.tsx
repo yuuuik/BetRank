@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -321,6 +322,7 @@ export default function GuidePage({ params }: PageProps) {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
+      <BreadcrumbJsonLd items={[{ name: 'Гайды', path: '/guides' }, { name: guide.title, path: `/guides/${guide.slug}` }]} />
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-muted mb-6">
         <Link href="/" className="hover:text-ink">Главная</Link>

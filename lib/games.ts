@@ -51,7 +51,7 @@ const SPINOMENAL_CASINOS = ['joycasino', 'ramenbet', 'booi', 'fugu', 'monro']
 const THUNDERKICK_CASINOS = ['vavada', 'joycasino', 'jet', 'stake']
 const GAMOMAT_CASINOS = ['joycasino', 'casino-x', 'ramenbet', 'rox', 'martin']
 
-export const games: Game[] = [
+const gamesRaw: Game[] = [
   // ── PRAGMATIC PLAY ──
   {
     slug: 'gates-of-olympus',
@@ -4111,6 +4111,18 @@ export const games: Game[] = [
     faqs: [],
   },
 ]
+
+// Дубли одной и той же игры под разными слагами: старый слаг -> основной (301 в next.config.js)
+export const GAME_SLUG_ALIASES: Record<string, string> = {
+  'the-dog-house': 'dog-house',
+  'white-rabbit-megaways': 'white-rabbit',
+  'lucky-lady-s-charm': 'lucky-ladys-charm',
+}
+
+// Уникальные игры: без повторов слагов и без алиасов
+export const games: Game[] = gamesRaw.filter(
+  (g, i, arr) => !(g.slug in GAME_SLUG_ALIASES) && arr.findIndex(x => x.slug === g.slug) === i,
+)
 
 // Получить игру по слагу
 export function getGameBySlug(slug: string): Game | undefined {

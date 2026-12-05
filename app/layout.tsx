@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Golos_Text } from 'next/font/google'
 import './globals.css'
+import { SITE_URL } from '@/lib/site'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 
@@ -13,27 +14,28 @@ const sans = Golos_Text({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://betrank.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'BetRank — Рейтинг лучших онлайн-казино 2026',
     template: '%s | BetRank',
   },
   description: 'BetRank — независимый рейтинг онлайн-казино. Обзоры, бонусы, отзывы игроков. Найдите лучшее казино с бонусом на первый депозит.',
-  keywords: ['онлайн казино', 'бонусы казино', 'рейтинг казино', 'фриспины', 'кэшбек казино'],
   authors: [{ name: 'BetRank Team' }],
   creator: 'BetRank',
   openGraph: {
     type: 'website',
     locale: 'ru_RU',
-    url: 'https://betrank.vercel.app',
+    url: SITE_URL,
     siteName: 'BetRank',
     title: 'BetRank — Рейтинг лучших онлайн-казино',
     description: 'Независимый рейтинг онлайн-казино. Найдите лучшие бонусы и фриспины 2026.',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'BetRank — рейтинг онлайн-казино' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'BetRank — Топ онлайн-казино',
     description: 'Независимый рейтинг с реальными отзывами',
+    images: ['/og.jpg'],
   },
   robots: {
     index: true,
@@ -46,18 +48,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" className={sans.variable}>
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'BetRank',
-          url: 'https://betrank.vercel.app',
-          description: 'Рейтинг лучших онлайн-казино',
-          potentialAction: {
-            '@type': 'SearchAction',
-            target: 'https://betrank.vercel.app/reviews?q={search_term_string}',
-            'query-input': 'required name=search_term_string',
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'BetRank',
+            url: SITE_URL,
+            inLanguage: 'ru-RU',
+            description: 'Рейтинг лучших онлайн-казино',
           },
-        }) }} />
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'BetRank',
+            url: SITE_URL,
+            logo: `${SITE_URL}/logo.png`,
+          },
+        ]) }} />
       </head>
       <body>
         <Script id="yandex-metrika" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `

@@ -18,6 +18,10 @@ const nextConfig = {
     return [
       { source: '/betting', destination: '/casino', permanent: true },
       { source: '/betting/:slug', destination: '/casino', permanent: true },
+      // дубли игр под разными слагами
+      { source: '/games/the-dog-house', destination: '/games/dog-house', permanent: true },
+      { source: '/games/white-rabbit-megaways', destination: '/games/white-rabbit', permanent: true },
+      { source: '/games/lucky-lady-s-charm', destination: '/games/lucky-ladys-charm', permanent: true },
     ]
   },
   async headers() {

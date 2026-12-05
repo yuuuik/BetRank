@@ -6,6 +6,7 @@ import { providers } from '@/lib/providers'
 import { promoCodes } from '@/lib/promos'
 import { guides } from '@/app/guides/[slug]/page'
 import { SITE_URL, RATING_UPDATED_AT } from '@/lib/site'
+import { comparePairs } from '@/lib/compare'
 
 type Freq = MetadataRoute.Sitemap[number]['changeFrequency']
 
@@ -16,12 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const updated = new Date(RATING_UPDATED_AT + 'T00:00:00Z')
   const url = (path: string, changeFrequency: Freq, priority: number) =>
     ({ url: `${base}${path}`, lastModified: updated, changeFrequency, priority })
-
-  const top = services.slice(0, 8)
-  const comparePairs: string[] = []
-  for (let i = 0; i < top.length; i++)
-    for (let j = i + 1; j < top.length; j++)
-      comparePairs.push(`${top[i].slug}-vs-${top[j].slug}`)
 
   return [
     url('', 'daily', 1),

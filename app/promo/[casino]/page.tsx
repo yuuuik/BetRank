@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { promoCodes } from '@/lib/promos'
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!promo) return {}
   return {
     title: `Промокод ${promo.serviceName} 2026 — ${promo.title}`,
-    description: `Промокод ${promo.serviceName}: ${promo.title}. ${promo.description} Активируйте промокод ${promo.code} при регистрации.`,
+    description: `Промокод ${promo.serviceName} ${promo.code}: ${promo.title}. Вейджер ${promo.wagering}, как активировать при регистрации и условия отыгрыша.`,
     alternates: { canonical: `/promo/${params.casino}` },
   }
 }
@@ -25,6 +26,7 @@ export default function PromoPage({ params }: Props) {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: 'Промокоды', path: '/promo' }, { name: `Промокод ${promo.serviceName}`, path: `/promo/${promo.serviceSlug}` }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Offer',

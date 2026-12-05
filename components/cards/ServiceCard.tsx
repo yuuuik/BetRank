@@ -85,7 +85,7 @@ export function ServiceCard({ service, rank, paymentHighlight }: ServiceCardProp
       )}
 
       <div className="flex gap-2 mt-auto pt-5">
-        <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+        <a href={`/go/${service.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
           className="btn-neon flex-1 justify-center text-sm py-2.5">
           Получить бонус <ExternalLink size={14} />
         </a>

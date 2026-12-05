@@ -2,6 +2,8 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { services, getBySlug } from '@/lib/data'
+import { comparePairs, comparePath } from '@/lib/compare'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { EmailSubscribe } from '@/components/widgets/EmailSubscribe'
 import { ChevronRight, Check, X, Star, ExternalLink } from 'lucide-react'
@@ -10,14 +12,7 @@ interface Props { params: { slugs: string } }
 
 // Генерируем страницы сравнения для топовых пар
 export async function generateStaticParams() {
-  const top = services.slice(0, 8)
-  const pairs: { slugs: string }[] = []
-  for (let i = 0; i < top.length; i++) {
-    for (let j = i + 1; j < top.length; j++) {
-      pairs.push({ slugs: `${top[i].slug}-vs-${top[j].slug}` })
-    }
-  }
-  return pairs
+  return comparePairs.map(slugs => ({ slugs }))
 }
 
 // Только заранее сгенерированные пары — иначе любые случайные slug-комбинации
@@ -60,6 +55,7 @@ export default function ComparePage({ params }: Props) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
+      <BreadcrumbJsonLd items={[{ name: 'Сравнение', path: '/compare' }, { name: `${a.name} vs ${b.name}`, path: `/compare/${params.slugs}` }]} />
       <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
         <Link href="/" className="hover:text-ink">Главная</Link>
         <ChevronRight size={13} />
@@ -85,7 +81,7 @@ export default function ComparePage({ params }: Props) {
             ))}
           </div>
           <p className="text-amber-700 font-700 mt-1">{a.rating}</p>
-          <a href={a.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+          <a href={`/go/${a.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
             className="btn-neon text-xs py-2 px-4 mt-3 w-full justify-center">
             Играть <ExternalLink size={11} />
           </a>
@@ -112,7 +108,7 @@ export default function ComparePage({ params }: Props) {
             ))}
           </div>
           <p className="text-amber-700 font-700 mt-1">{b.rating}</p>
-          <a href={b.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+          <a href={`/go/${b.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
             className="btn-neon text-xs py-2 px-4 mt-3 w-full justify-center">
             Играть <ExternalLink size={11} />
           </a>
@@ -173,8 +169,8 @@ export default function ComparePage({ params }: Props) {
       <div>
         <h2 className="section-title text-xl text-ink mb-4">Другие сравнения</h2>
         <div className="flex flex-wrap gap-2">
-          {services.slice(0, 6).filter(s => s.slug !== slugA && s.slug !== slugB).map(s => (
-            <Link key={s.slug} href={`/compare/${slugA}-vs-${s.slug}`}
+          {services.filter(s => s.slug !== slugA && s.slug !== slugB && comparePath(slugA, s.slug)).slice(0, 6).map(s => (
+            <Link key={s.slug} href={comparePath(slugA, s.slug)!}
               className="px-3 py-2 rounded-xl text-sm border border-line text-muted hover:text-ink hover:border-line-strong transition-all">
               {a.name} vs {s.name}
             </Link>

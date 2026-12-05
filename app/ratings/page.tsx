@@ -209,7 +209,7 @@ export default function RatingsPage() {
                     className="hidden sm:inline-flex items-center gap-1 text-xs text-muted hover:text-accent-dark transition-colors py-2 px-3 rounded-xl border border-line hover:border-line-strong whitespace-nowrap">
                     Обзор
                   </Link>
-                  <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+                  <a href={`/go/${service.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
                     className="inline-flex items-center gap-1 btn-neon text-xs py-2 px-3 whitespace-nowrap">
                     Играть <ExternalLink size={11} />
                   </a>

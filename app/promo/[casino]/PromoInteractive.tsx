@@ -118,7 +118,7 @@ export function PromoInteractive({ casino }: { casino: string }) {
             </button>
           </div>
 
-          <a href={promo.refUrl || promo.serviceWebsite} target="_blank" rel="nofollow sponsored noopener noreferrer"
+          <a href={`/go/${promo.serviceSlug}?promo=1`} target="_blank" rel="nofollow sponsored noopener noreferrer"
             className="btn-neon w-full justify-center text-base py-3.5 font-700 mb-3">
             Получить бонус <ExternalLink size={16} />
           </a>

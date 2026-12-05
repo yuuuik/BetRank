@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -31,6 +32,7 @@ export default function BonusTypePage({ params }: Props) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
+      <BreadcrumbJsonLd items={[{ name: 'Бонусы', path: '/bonuses' }, { name: cat.h1, path: `/bonuses/${cat.slug}` }]} />
       <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
         <Link href="/" className="hover:text-ink">Главная</Link>
         <ChevronRight size={13} />
@@ -78,7 +80,7 @@ export default function BonusTypePage({ params }: Props) {
               <p className="font-800 text-lg" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, color: bonus.service.accentColor }}>
                 {bonus.amount}
               </p>
-              <a href={bonus.service.refUrl || bonus.service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+              <a href={`/go/${bonus.service.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
                 className="btn-neon text-xs py-2 px-4">
                 Получить <ExternalLink size={12} />
               </a>

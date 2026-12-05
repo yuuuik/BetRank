@@ -56,7 +56,7 @@ export function RatingList({ items }: { items: Service[] }) {
               <p className="hidden lg:block text-sm text-ink-2">{fastestPayout(s)}</p>
 
               <div className="col-span-3 lg:col-span-1 flex items-center gap-3">
-                <a href={s.refUrl || s.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+                <a href={`/go/${s.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
                   className="btn-neon flex-1 justify-center text-sm px-3 py-2">
                   Перейти
                 </a>

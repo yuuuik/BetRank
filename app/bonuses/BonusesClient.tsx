@@ -102,7 +102,7 @@ export function BonusesClient({ allBonuses }: Props) {
               <p className="font-800 text-lg" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, color: bonus.service.accentColor }}>
                 {bonus.amount}
               </p>
-              <a href={bonus.service.refUrl || bonus.service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+              <a href={`/go/${bonus.service.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
                 className="btn-neon text-xs py-2 px-4">
                 Получить <ExternalLink size={12} />
               </a>

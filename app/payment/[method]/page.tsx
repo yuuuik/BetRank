@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -27,6 +28,7 @@ export default function PaymentMethodPage({ params }: Props) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
+      <BreadcrumbJsonLd items={[{ name: 'Способы оплаты', path: '/payment' }, { name: method.name, path: `/payment/${method.slug}` }]} />
       {method.faqs && method.faqs.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',

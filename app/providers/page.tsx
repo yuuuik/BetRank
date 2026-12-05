@@ -6,7 +6,7 @@ import { ProviderLogo, GameLogo } from '@/components/ui/ProviderLogo'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/providers' },
-  title: 'Провайдеры игр казино 2026 — Pragmatic Play, Evolution, Spribe',
+  title: 'Провайдеры казино 2026: Pragmatic Play, Evolution, Spribe',
   description: 'Все провайдеры казино-игр: Pragmatic Play, Evolution Gaming, Spribe, NetEnt. Игры провайдеров и казино где играть.',
 }
 

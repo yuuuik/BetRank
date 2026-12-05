@@ -112,7 +112,6 @@ export default function SitemapPage() {
       links: [
         { href: '/faq', label: 'Часто задаваемые вопросы' },
         { href: '/promo', label: 'Промокоды' },
-        { href: '/betting', label: 'Букмекеры' },
       ],
     },
   ]

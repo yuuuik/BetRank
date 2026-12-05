@@ -1,3 +1,5 @@
+import { SITE_URL, RATING_UPDATED_AT } from '@/lib/site'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -49,6 +51,7 @@ export default function ReviewPage({ params }: Props) {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: 'Обзоры', path: '/reviews' }, { name: service.name, path: `/review/${service.slug}` }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Review',
@@ -59,21 +62,10 @@ export default function ReviewPage({ params }: Props) {
         },
         author: { '@type': 'Organization', name: 'BetRank' },
         reviewRating: { '@type': 'Rating', ratingValue: service.rating, bestRating: 5, worstRating: 1 },
-        aggregateRating: service.reviewCount > 0 ? {
-          '@type': 'AggregateRating',
-          ratingValue: service.userRating,
-          reviewCount: service.reviewCount,
-          bestRating: 5, worstRating: 1,
-        } : undefined,
-        ...(service.reviews.length > 0 ? {
-          review: service.reviews.map(r => ({
-            '@type': 'Review',
-            author: { '@type': 'Person', name: r.author },
-            datePublished: r.date,
-            reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-            reviewBody: r.text,
-          })),
-        } : {}),
+        datePublished: RATING_UPDATED_AT,
+        dateModified: RATING_UPDATED_AT,
+        url: `${SITE_URL}/review/${service.slug}`,
+        inLanguage: 'ru-RU',
       }) }} />
 
       {/* Breadcrumb */}
@@ -119,7 +111,7 @@ export default function ReviewPage({ params }: Props) {
               </div>
             </div>
             <div className="shrink-0 flex flex-col gap-2 w-full md:w-56">
-              <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+              <a href={`/go/${service.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
                 className="btn-neon justify-center px-6 py-3 text-base">
                 Играть в {service.name} <ExternalLink size={16} />
               </a>
@@ -332,7 +324,7 @@ export default function ReviewPage({ params }: Props) {
                   </p>
                 </div>
 
-                <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+                <a href={`/go/${service.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
                   className="btn-neon w-full justify-center mb-2 text-sm py-2.5">
                   Играть сейчас <ExternalLink size={14} />
                 </a>

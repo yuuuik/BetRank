@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -28,6 +29,7 @@ export default function CasinoCategoryPage({ params }: Props) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
+      <BreadcrumbJsonLd items={[{ name: 'Казино', path: '/casino' }, { name: cat.h1, path: `/casino/${cat.slug}` }]} />
       {cat.faqs.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',

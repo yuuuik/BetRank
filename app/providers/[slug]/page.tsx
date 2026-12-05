@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -19,7 +20,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!provider) return {}
   return {
     title: `${provider.name} — Игры и казино 2026`,
-    description: provider.metaDesc,
+    description: provider.metaDesc.length < 110
+      ? `${provider.metaDesc} Список слотов, RTP и казино, где играть.`
+      : provider.metaDesc,
     alternates: { canonical: `/providers/${params.slug}` },
   }
 }
@@ -37,6 +40,7 @@ export default function ProviderPage({ params }: Props) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
+      <BreadcrumbJsonLd items={[{ name: 'Провайдеры', path: '/providers' }, { name: provider.name, path: `/providers/${provider.slug}` }]} />
       {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
         <Link href="/" className="hover:text-ink">Главная</Link>
@@ -151,7 +155,7 @@ export default function ProviderPage({ params }: Props) {
                       className="hidden sm:block text-xs py-2 px-3 rounded-xl border border-line text-muted hover:text-ink hover:border-line-strong transition-all">
                       Обзор
                     </Link>
-                    <a href={casino.refUrl || casino.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
+                    <a href={`/go/${casino.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
                       className="btn-neon text-xs py-2 px-3">
                       Играть <ExternalLink size={11} />
                     </a>

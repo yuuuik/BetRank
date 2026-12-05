@@ -6,7 +6,7 @@ import { Zap, Flame, Sparkles } from 'lucide-react'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/games' },
-  title: 'Популярные игры казино 2026 — Aviator, Gates of Olympus, Crazy Time',
+  title: 'Игры казино 2026: Aviator, Gates of Olympus, Crazy Time',
   description: 'Все популярные игры казино: слоты, краш-игры, live казино. Где играть, RTP, стратегии.',
 }
 
