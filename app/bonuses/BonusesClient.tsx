@@ -53,8 +53,8 @@ export function BonusesClient({ allBonuses }: Props) {
                 }}>
                 <Icon size={18} style={{ color }} />
               </div>
-              <p className="text-white font-600 text-sm" style={{ fontFamily: 'Exo 2, sans-serif' }}>{label}</p>
-              <p className="text-slate-500 text-xs mt-0.5">{desc}</p>
+              <p className="text-ink font-600 text-sm" style={{ fontFamily: 'var(--font-display)' }}>{label}</p>
+              <p className="text-muted text-xs mt-0.5">{desc}</p>
             </button>
           )
         })}
@@ -62,12 +62,12 @@ export function BonusesClient({ allBonuses }: Props) {
 
       {/* All bonuses */}
       <div className="flex items-center justify-between mb-6">
-        <h2 className="section-title text-2xl text-white">
+        <h2 className="section-title text-2xl text-ink">
           {activeFilter
             ? bonusTypes.find(b => b.key === activeFilter)?.label
             : 'Все актуальные бонусы'}
         </h2>
-        <span className="text-slate-500 text-sm">{filtered.length} предложений</span>
+        <span className="text-muted text-sm">{filtered.length} предложений</span>
       </div>
 
       <div className="space-y-3">
@@ -77,21 +77,21 @@ export function BonusesClient({ allBonuses }: Props) {
             <div className="flex items-center gap-3 sm:w-40 shrink-0">
               <BrandLogo website={bonus.service.website} name={bonus.service.name} logo={bonus.service.logo} logoUrl={bonus.service.logoUrl} accentColor={bonus.service.accentColor} size="sm" />
               <div>
-                <p className="text-white font-600 text-sm" style={{ fontFamily: 'Exo 2, sans-serif' }}>{bonus.service.name}</p>
-                <p className="text-xs text-slate-500">{bonus.service.rating} ⭐</p>
+                <p className="text-ink font-600 text-sm" style={{ fontFamily: 'var(--font-display)' }}>{bonus.service.name}</p>
+                <p className="text-xs text-muted">{bonus.service.rating} ⭐</p>
               </div>
             </div>
 
             {/* Bonus info */}
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-1">
-                <p className="text-white font-600 text-sm">{bonus.title}</p>
+                <p className="text-ink font-600 text-sm">{bonus.title}</p>
                 <span className="badge" style={{ background: `${bonus.service.accentColor}15`, border: `1px solid ${bonus.service.accentColor}30`, color: bonus.service.accentColor }}>
                   {bonusTypes.find(b => b.key === bonus.type)?.label || bonus.type}
                 </span>
               </div>
-              <p className="text-slate-400 text-sm">{bonus.description}</p>
-              <div className="flex flex-wrap gap-3 mt-1 text-xs text-slate-500">
+              <p className="text-muted text-sm">{bonus.description}</p>
+              <div className="flex flex-wrap gap-3 mt-1 text-xs text-muted">
                 <span>Вейджер: {bonus.wagering}</span>
                 <span>Срок: {bonus.validDays} дн.</span>
               </div>
@@ -99,7 +99,7 @@ export function BonusesClient({ allBonuses }: Props) {
 
             {/* Amount + CTA */}
             <div className="flex items-center gap-3 sm:flex-col sm:items-end shrink-0">
-              <p className="font-800 text-lg" style={{ fontFamily: 'Exo 2, sans-serif', fontWeight: 800, color: bonus.service.accentColor }}>
+              <p className="font-800 text-lg" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, color: bonus.service.accentColor }}>
                 {bonus.amount}
               </p>
               <a href={bonus.service.refUrl || bonus.service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"

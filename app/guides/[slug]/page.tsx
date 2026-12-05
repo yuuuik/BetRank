@@ -309,6 +309,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${guide.title} — BetRank Гайды`,
     description: guide.excerpt,
+    alternates: { canonical: `/guides/${guide.slug}` },
   }
 }
 
@@ -321,16 +322,16 @@ export default function GuidePage({ params }: PageProps) {
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-slate-500 mb-6">
-        <Link href="/" className="hover:text-slate-300">Главная</Link>
+      <div className="flex items-center gap-2 text-sm text-muted mb-6">
+        <Link href="/" className="hover:text-ink">Главная</Link>
         <span>/</span>
-        <Link href="/guides" className="hover:text-slate-300">Гайды</Link>
+        <Link href="/guides" className="hover:text-ink">Гайды</Link>
         <span>/</span>
-        <span className="text-slate-300 truncate max-w-xs">{guide.title}</span>
+        <span className="text-ink-2 truncate max-w-xs">{guide.title}</span>
       </div>
 
       {/* Back */}
-      <Link href="/guides" className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300 transition-colors mb-8">
+      <Link href="/guides" className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent-dark transition-colors mb-8">
         <ArrowLeft size={15} /> Все гайды
       </Link>
 
@@ -340,10 +341,10 @@ export default function GuidePage({ params }: PageProps) {
           <span className="text-4xl">{guide.emoji}</span>
           <span className="badge badge-featured">{guide.category}</span>
         </div>
-        <h1 className="text-3xl md:text-4xl font-800 text-white mb-4 leading-snug" style={{fontFamily:'Exo 2, sans-serif', fontWeight:800}}>
+        <h1 className="text-3xl md:text-4xl font-800 text-ink mb-4 leading-snug" style={{fontFamily: 'var(--font-display)', fontWeight:800}}>
           {guide.title}
         </h1>
-        <div className="flex items-center gap-4 text-sm text-slate-500">
+        <div className="flex items-center gap-4 text-sm text-muted">
           <span className="flex items-center gap-1"><Clock size={13} /> {guide.readTime} чтения</span>
           <span className="flex items-center gap-1"><BookOpen size={13} /> Экспертный гайд</span>
         </div>
@@ -354,12 +355,12 @@ export default function GuidePage({ params }: PageProps) {
         <div className="prose-custom">
           {paragraphs.map((line, i) => {
             if (line.startsWith('## ')) return (
-              <h2 key={i} className="text-xl font-700 text-white mt-8 mb-3 first:mt-0" style={{fontFamily:'Exo 2, sans-serif', fontWeight:700}}>
+              <h2 key={i} className="text-xl font-700 text-ink mt-8 mb-3 first:mt-0" style={{fontFamily: 'var(--font-display)', fontWeight:700}}>
                 {line.replace('## ', '')}
               </h2>
             )
             if (line.startsWith('### ')) return (
-              <h3 key={i} className="text-lg font-600 text-purple-300 mt-6 mb-2" style={{fontFamily:'Exo 2, sans-serif'}}>
+              <h3 key={i} className="text-lg font-600 text-accent mt-6 mb-2" style={{fontFamily: 'var(--font-display)'}}>
                 {line.replace('### ', '')}
               </h3>
             )
@@ -367,33 +368,33 @@ export default function GuidePage({ params }: PageProps) {
               const match = line.match(/- \*\*(.+?)\*\*(.*)/)
               return match ? (
                 <div key={i} className="flex items-start gap-2 my-1.5">
-                  <span className="text-purple-400 mt-1 shrink-0">▸</span>
-                  <span className="text-slate-300 text-sm"><strong className="text-white">{match[1]}</strong>{match[2]}</span>
+                  <span className="text-accent mt-1 shrink-0">▸</span>
+                  <span className="text-ink-2 text-sm"><strong className="text-ink">{match[1]}</strong>{match[2]}</span>
                 </div>
               ) : null
             }
             if (line.startsWith('- ')) return (
               <div key={i} className="flex items-start gap-2 my-1.5">
-                <span className="text-purple-400 mt-1 shrink-0">▸</span>
-                <span className="text-slate-300 text-sm">{line.replace('- ', '')}</span>
+                <span className="text-accent mt-1 shrink-0">▸</span>
+                <span className="text-ink-2 text-sm">{line.replace('- ', '')}</span>
               </div>
             )
             if (line.match(/^\d+\. /)) {
               const num = line.match(/^(\d+)\. (.+)/)
               return num ? (
                 <div key={i} className="flex items-start gap-3 my-2">
-                  <span className="w-6 h-6 rounded-full bg-purple-900/50 border border-purple-700/40 text-purple-300 text-xs flex items-center justify-center shrink-0 mt-0.5">{num[1]}</span>
-                  <span className="text-slate-300 text-sm">{num[2]}</span>
+                  <span className="w-6 h-6 rounded-full bg-accent-soft border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">{num[1]}</span>
+                  <span className="text-ink-2 text-sm">{num[2]}</span>
                 </div>
               ) : null
             }
             if (line.startsWith('**')) {
-              const bold = line.replace(/\*\*(.+?)\*\*/g, '<strong class="text-white">$1</strong>')
-              return <p key={i} className="text-slate-300 text-sm my-2" dangerouslySetInnerHTML={{__html: bold}} />
+              const bold = line.replace(/\*\*(.+?)\*\*/g, '<strong class="text-ink">$1</strong>')
+              return <p key={i} className="text-ink-2 text-sm my-2" dangerouslySetInnerHTML={{__html: bold}} />
             }
             if (line.trim() === '') return <div key={i} className="h-2" />
             return (
-              <p key={i} className="text-slate-300 text-sm leading-relaxed my-2">
+              <p key={i} className="text-ink-2 text-sm leading-relaxed my-2">
                 {line.replace(/\*\*(.+?)\*\*/g, (_, m) => m)}
               </p>
             )
@@ -403,14 +404,14 @@ export default function GuidePage({ params }: PageProps) {
 
       {/* Other guides */}
       <div className="mt-10">
-        <h2 className="text-xl font-700 text-white mb-5" style={{fontFamily:'Exo 2, sans-serif'}}>Другие гайды</h2>
+        <h2 className="text-xl font-700 text-ink mb-5" style={{fontFamily: 'var(--font-display)'}}>Другие гайды</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {guides.filter(g => g.slug !== guide.slug).slice(0, 4).map(g => (
-            <Link key={g.slug} href={`/guides/${g.slug}`} className="service-card p-4 group flex items-start gap-3 hover:border-purple-500/30 transition-all">
+            <Link key={g.slug} href={`/guides/${g.slug}`} className="service-card p-4 group flex items-start gap-3 hover:border-line-strong transition-all">
               <span className="text-2xl">{g.emoji}</span>
               <div>
-                <p className="text-white text-sm font-600 group-hover:text-purple-300 transition-colors">{g.title}</p>
-                <p className="text-slate-500 text-xs mt-1">{g.readTime} чтения</p>
+                <p className="text-ink text-sm font-600 group-hover:text-accent transition-colors">{g.title}</p>
+                <p className="text-muted text-xs mt-1">{g.readTime} чтения</p>
               </div>
             </Link>
           ))}

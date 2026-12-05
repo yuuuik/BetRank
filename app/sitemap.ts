@@ -4,32 +4,48 @@ import { casinoCategories, bonusCategories, paymentMethods } from '@/lib/categor
 import { games } from '@/lib/games'
 import { providers } from '@/lib/providers'
 import { promoCodes } from '@/lib/promos'
+import { guides } from '@/app/guides/[slug]/page'
+import { SITE_URL, RATING_UPDATED_AT } from '@/lib/site'
+
+type Freq = MetadataRoute.Sitemap[number]['changeFrequency']
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://betrank.vercel.app'
-  const now = new Date()
+  const base = SITE_URL
+  // Реальная дата пересмотра контента, а не «сейчас» при каждой сборке:
+  // поисковики перестают доверять lastmod, который меняется всегда.
+  const updated = new Date(RATING_UPDATED_AT + 'T00:00:00Z')
+  const url = (path: string, changeFrequency: Freq, priority: number) =>
+    ({ url: `${base}${path}`, lastModified: updated, changeFrequency, priority })
+
+  const top = services.slice(0, 8)
+  const comparePairs: string[] = []
+  for (let i = 0; i < top.length; i++)
+    for (let j = i + 1; j < top.length; j++)
+      comparePairs.push(`${top[i].slug}-vs-${top[j].slug}`)
 
   return [
-    { url: base, lastModified: now, changeFrequency: 'daily', priority: 1 },
-    { url: `${base}/casino`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${base}/bonuses`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${base}/ratings`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-
-    { url: `${base}/games`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${base}/providers`, lastModified: now, changeFrequency: 'weekly', priority: 0.75 },
-    { url: `${base}/reviews`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${base}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${base}/news`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
-    { url: `${base}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${base}/promo`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${base}/compare`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${base}/sitemap`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
-    ...services.map(s => ({ url: `${base}/review/${s.slug}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 })),
-    ...casinoCategories.map(c => ({ url: `${base}/casino/${c.slug}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.75 })),
-...bonusCategories.map(c => ({ url: `${base}/bonuses/${c.slug}`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.7 })),
-    ...games.map(g => ({ url: `${base}/games/${g.slug}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 })),
-    ...providers.map(p => ({ url: `${base}/providers/${p.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.65 })),
-    ...paymentMethods.map(m => ({ url: `${base}/payment/${m.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 })),
-    ...promoCodes.map(p => ({ url: `${base}/promo/${p.serviceSlug}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 })),
+    url('', 'daily', 1),
+    url('/casino', 'daily', 0.9),
+    url('/bonuses', 'daily', 0.9),
+    url('/ratings', 'weekly', 0.8),
+    url('/promo', 'weekly', 0.8),
+    url('/payment', 'weekly', 0.75),
+    url('/games', 'weekly', 0.7),
+    url('/providers', 'weekly', 0.6),
+    url('/reviews', 'weekly', 0.7),
+    url('/guides', 'weekly', 0.6),
+    url('/news', 'daily', 0.6),
+    url('/faq', 'monthly', 0.5),
+    url('/compare', 'monthly', 0.5),
+    url('/sitemap', 'monthly', 0.3),
+    ...services.map(s => url(`/review/${s.slug}`, 'weekly', 0.8)),
+    ...promoCodes.map(p => url(`/promo/${p.serviceSlug}`, 'weekly', 0.75)),
+    ...casinoCategories.map(c => url(`/casino/${c.slug}`, 'weekly', 0.75)),
+    ...bonusCategories.map(c => url(`/bonuses/${c.slug}`, 'weekly', 0.7)),
+    ...paymentMethods.map(m => url(`/payment/${m.slug}`, 'monthly', 0.7)),
+    ...guides.map(g => url(`/guides/${g.slug}`, 'monthly', 0.6)),
+    ...games.map(g => url(`/games/${g.slug}`, 'monthly', 0.6)),
+    ...providers.map(p => url(`/providers/${p.slug}`, 'monthly', 0.5)),
+    ...comparePairs.map(p => url(`/compare/${p}`, 'monthly', 0.4)),
   ]
 }

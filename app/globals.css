@@ -2,112 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Редакционная тема BetRank.
+ * Имена классов (service-card, btn-neon, glass, ...) сохранены для совместимости
+ * со страницами, но визуально это спокойные «газетные» стили.
+ */
 :root {
-  --font-display: var(--font-exo2), 'Exo 2', sans-serif;
-  --font-body: var(--font-inter), 'Inter', sans-serif;
-  --bg-primary: #04061a;
-  --bg-secondary: #070b24;
-  --bg-card: #0d1240;
-  --accent-purple: #a855f7;
-  --accent-blue: #38bdf8;
-  --accent-pink: #e879f9;
-  --accent-green: #4ade80;
+  --font-display: var(--font-serif), Georgia, serif;
+  --font-body: var(--font-sans), system-ui, sans-serif;
+  --paper: #f7f5f0;
+  --paper-2: #efece4;
+  --surface: #ffffff;
+  --ink: #16150f;
+  --ink-2: #33312a;
+  --muted: #5e5a50;
+  --subtle: #8b867a;
+  --line: #e2ddd2;
+  --line-strong: #c9c2b3;
+  --accent: #a4231b;
+  --accent-dark: #7f1a14;
+  --accent-soft: #f6e7e3;
+  --gold: #a86a12;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
-  background-color: var(--bg-primary);
-  color: #e2e8f0;
+  background-color: var(--paper);
+  color: var(--ink-2);
   font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.4);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(168, 85, 247, 0.7);
-}
-
-/* Noise texture overlay */
-.noise-bg::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.4;
-}
-
-/* Glow orbs */
-.glow-orb {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(120px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Card styles */
-.service-card {
-  background: linear-gradient(135deg, rgba(13,18,64,0.9) 0%, rgba(7,11,36,0.95) 100%);
-  border: 1px solid rgba(168,85,247,0.12);
-  border-radius: 16px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-}
-
-.service-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(168,85,247,0.05) 0%, rgba(56,189,248,0.02) 100%);
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-
-.service-card:hover {
-  border-color: rgba(168,85,247,0.35);
-  box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 20px rgba(168,85,247,0.15);
-  transform: translateY(-2px);
-}
-
-.service-card:hover::before {
-  opacity: 1;
-}
-
-/* Neon button */
-.btn-neon {
-  background: linear-gradient(135deg, #7c3aed, #4f46e5);
-  border: 1px solid rgba(168,85,247,0.4);
-  color: white;
-  padding: 10px 24px;
-  border-radius: 10px;
+h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  transition: all 0.2s;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+::selection { background: var(--accent-soft); color: var(--accent-dark); }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Длинные тексты обзоров/гайдов */
+.prose-editorial p { margin: 0 0 1em; }
+.prose-editorial a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Карточка: белый лист с тонкой рамкой, без свечений */
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: border-color .15s ease;
   position: relative;
   overflow: hidden;
+}
+.service-card:hover { border-color: var(--line-strong); }
+
+/* Основная кнопка (историческое имя btn-neon) */
+.btn-neon {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  transition: background-color .15s ease;
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
@@ -115,181 +87,112 @@ body {
   align-items: center;
   gap: 6px;
 }
+.btn-neon:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
 
-.btn-neon::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(168,85,247,0.3), rgba(56,189,248,0.1));
-  opacity: 0;
-  transition: opacity 0.2s;
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color .15s ease, background-color .15s ease;
 }
+.btn-ghost:hover { border-color: var(--ink); background: var(--surface); }
 
-.btn-neon:hover {
-  box-shadow: 0 0 20px rgba(168,85,247,0.5), 0 0 40px rgba(168,85,247,0.2);
-  transform: translateY(-1px);
-  border-color: rgba(168,85,247,0.7);
-}
-
-.btn-neon:hover::before {
-  opacity: 1;
-}
-
-/* Glass morphism */
+/* Панель (историческое имя glass) */
 .glass {
-  background: rgba(13, 18, 64, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(168, 85, 247, 0.1);
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
 
-/* Stars rating */
-.stars {
-  color: #fbbf24;
-}
+.stars { color: var(--gold); }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #a855f7, #38bdf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+/* Раньше был градиент — теперь просто акцентный цвет */
+.gradient-text { color: var(--accent); }
+.gradient-text-gold { color: var(--gold); }
 
-.gradient-text-gold {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Badge */
+/* Метки */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 10px;
-  border-radius: 20px;
+  padding: 2px 8px;
+  border-radius: 3px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: .04em;
   text-transform: uppercase;
 }
+.badge-featured { background: var(--accent-soft); color: var(--accent-dark); }
+.badge-popular { background: #f5ecd9; color: #7a4d0c; }
 
-.badge-featured {
-  background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(56,189,248,0.1));
-  border: 1px solid rgba(168,85,247,0.4);
-  color: #c084fc;
-}
+/* Анимации оставлены минимальными */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fadeInUp .3s ease forwards; }
+.animate-pulse-ring { animation: none; }
 
-.badge-popular {
-  background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(245,158,11,0.1));
-  border: 1px solid rgba(251,191,36,0.4);
-  color: #fbbf24;
-}
+/* Полоса оценки */
+.rating-bar { height: 4px; border-radius: 2px; background: var(--paper-2); overflow: hidden; }
+.rating-bar-fill { height: 100%; border-radius: 2px; background: var(--ink); transition: width .6s ease; }
 
-/* Animations */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+/* Таблицы */
+.rankings-table { border-collapse: collapse; }
+.rankings-table th { font-family: var(--font-body); }
+.rankings-table tr:hover td { background: var(--paper); }
 
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(168,85,247,0.5); }
-  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(168,85,247,0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(168,85,247,0); }
-}
-
-.animate-fade-up {
-  animation: fadeInUp 0.5s ease forwards;
-}
-
-.animate-pulse-ring {
-  animation: pulse-ring 2s ease infinite;
-}
-
-/* Rating bar */
-.rating-bar {
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(255,255,255,0.1);
-  overflow: hidden;
-}
-
-.rating-bar-fill {
-  height: 100%;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #a855f7, #38bdf8);
-  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Table */
-.rankings-table tr:nth-child(even) {
-  background: rgba(168,85,247,0.03);
-}
-
-.rankings-table tr:hover {
-  background: rgba(168,85,247,0.07);
-}
-
-/* Neon input */
+/* Поле ввода */
 .neon-input {
-  background: rgba(13,18,64,0.8);
-  border: 1px solid rgba(168,85,247,0.2);
-  color: #e2e8f0;
-  border-radius: 10px;
-  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 9px 14px;
   font-family: var(--font-body);
-  transition: all 0.2s;
+  transition: border-color .15s ease;
   outline: none;
 }
+.neon-input::placeholder { color: var(--subtle); }
+.neon-input:focus { border-color: var(--ink); }
 
-.neon-input:focus {
-  border-color: rgba(168,85,247,0.6);
-  box-shadow: 0 0 0 3px rgba(168,85,247,0.1);
-}
-
-/* Checkbox filter */
+/* Фильтры-чипы */
 .filter-checkbox {
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(168,85,247,0.1);
-  background: rgba(13,18,64,0.5);
-  transition: all 0.2s;
+  padding: 7px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: border-color .15s ease, background-color .15s ease;
   font-size: 14px;
   user-select: none;
   white-space: nowrap;
 }
+.filter-checkbox:hover { border-color: var(--line-strong); }
+.filter-checkbox.active { border-color: var(--ink); background: var(--ink); color: #fff; }
 
-.filter-checkbox:hover {
-  border-color: rgba(168,85,247,0.35);
-  background: rgba(168,85,247,0.08);
-}
-
-.filter-checkbox.active {
-  border-color: rgba(168,85,247,0.5);
-  background: rgba(168,85,247,0.12);
-  color: #c084fc;
-}
-
-/* Section styles */
 .section-title {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
 }
 
-/* Divider */
-.neon-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(168,85,247,0.4), transparent);
+/* Разделитель — простая линия */
+.neon-divider { height: 1px; background: var(--line); }
+
+/* Рубрика над заголовком, как в журналах */
+.kicker {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }

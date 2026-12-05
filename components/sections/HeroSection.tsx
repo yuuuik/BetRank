@@ -1,67 +1,58 @@
 import Link from 'next/link'
-import { ArrowRight, Shield, Star, Users, TrendingUp } from 'lucide-react'
-
-const stats = [
-  { icon: Star, value: '50+', label: 'Обзоров' },
-  { icon: Users, value: '200K+', label: 'Читателей' },
-  { icon: Shield, value: '100%', label: 'Независимость' },
-  { icon: TrendingUp, value: '5 лет', label: 'Опыта' },
-]
+import { ArrowRight } from 'lucide-react'
+import { services } from '@/lib/data'
+import { BrandLogo } from '@/components/ui/BrandLogo'
+import { RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
 
 export function HeroSection() {
+  const top = [...services].sort((a, b) => b.rating - a.rating).slice(0, 5)
+  const year = RATING_UPDATED_AT.slice(0, 4)
+
   return (
-    <section className="relative overflow-hidden py-20 md:py-28">
-      {/* Decorative grid */}
-      <div className="absolute inset-0 opacity-5"
-        style={{ backgroundImage: 'linear-gradient(rgba(168,85,247,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.3) 1px, transparent 1px)', backgroundSize: '50px 50px' }} />
-
-      {/* Radial glow */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[600px] h-[600px] rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.6) 0%, rgba(56,189,248,0.3) 40%, transparent 70%)' }} />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 relative">
-        <div className="text-center max-w-4xl mx-auto">
-          {/* Tag */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-700/40 bg-purple-900/20 text-purple-300 text-sm font-500 mb-6">
-            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            Обновлено в {new Date().toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}
-          </div>
-
-          {/* Title */}
-          <h1 className="section-title text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight">
-            Рейтинг лучших{' '}
-            <span className="gradient-text">онлайн-казино</span>{' '}
-            2026
+    <section className="border-b border-line bg-surface">
+      <div className="max-w-7xl mx-auto px-4 py-10 md:py-14 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 [&>*]:min-w-0">
+        <div>
+          <p className="kicker mb-4">Рейтинг · {services.length} проверенных казино</p>
+          <h1 className="text-[2rem] md:text-[2.6rem] lg:text-[2.9rem] leading-[1.1] text-ink mb-5">
+            Рейтинг онлайн-казино {year}: где честно платят и какие бонусы реально отыграть
           </h1>
-
-          <p className="text-slate-400 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl mx-auto">
-            Независимые обзоры, сравнение бонусов и честные отзывы. Находите самые выгодные предложения среди проверенных платформ.
+          <p className="text-lg text-muted leading-relaxed max-w-xl mb-6">
+            Сравниваем казино по одним и тем же критериям: скорость выплат, реальный вейджер бонусов,
+            способы оплаты (СБП, МИР, крипта), лицензия и работа поддержки.
           </p>
-
-          {/* CTA */}
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Link href="/ratings" className="btn-neon text-base px-6 py-3">
-              Смотреть рейтинг <ArrowRight size={18} />
+          <p className="text-sm text-subtle mb-8">
+            Редакция BetRank · Обновлено {formatRuDate(RATING_UPDATED_AT)} ·{' '}
+            <Link href="/faq" className="underline underline-offset-2 hover:text-ink">Как мы оцениваем</Link>
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/ratings" className="btn-neon">
+              Полный рейтинг <ArrowRight size={16} />
             </Link>
-            <Link href="/bonuses"
-              className="flex items-center gap-2 text-base px-6 py-3 rounded-xl border border-purple-700/30 text-slate-300 hover:text-white hover:border-purple-500/50 hover:bg-purple-900/10 transition-all">
-              Лучшие бонусы ✨
+            <Link href="/bonuses" className="btn-ghost">
+              Бонусы месяца
             </Link>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-2xl mx-auto">
-            {stats.map(({ icon: Icon, value, label }) => (
-              <div key={label} className="text-center p-4 rounded-xl bg-white/3 border border-purple-900/20">
-                <Icon size={20} className="mx-auto mb-2 text-purple-400" />
-                <p className="text-2xl font-800 text-white" style={{fontFamily:'Exo 2, sans-serif'}}>{value}</p>
-                <p className="text-xs text-slate-500 mt-0.5">{label}</p>
-              </div>
-            ))}
           </div>
         </div>
+
+        <aside aria-label="Топ-5 казино" className="border border-line rounded-md">
+          <div className="flex items-baseline justify-between px-5 py-3 border-b border-line">
+            <h2 className="text-lg">Топ-5 этого месяца</h2>
+            <span className="text-xs text-subtle">оценка из 5</span>
+          </div>
+          <ol>
+            {top.map((s, i) => (
+              <li key={s.slug} className="flex items-center gap-4 px-5 py-3 border-b border-line last:border-b-0">
+                <span className="w-5 text-right font-display text-xl text-subtle tabular-nums">{i + 1}</span>
+                <BrandLogo website={s.website} name={s.name} logo={s.logo} logoUrl={s.logoUrl} accentColor={s.accentColor} size="sm" />
+                <div className="flex-1 min-w-0">
+                  <Link href={`/review/${s.slug}`} className="font-600 text-ink hover:text-accent">{s.name}</Link>
+                  <p className="text-xs text-muted truncate">{s.mainBonus}</p>
+                </div>
+                <span className="font-display text-lg text-ink tabular-nums">{s.rating.toFixed(1)}</span>
+              </li>
+            ))}
+          </ol>
+        </aside>
       </div>
     </section>
   )

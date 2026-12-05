@@ -38,42 +38,42 @@ export default function PaymentMethodPage({ params }: Props) {
         }) }} />
       )}
 
-      <div className="flex items-center gap-1.5 text-sm text-slate-500 mb-6 flex-wrap">
-        <Link href="/" className="hover:text-slate-300">Главная</Link>
+      <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
+        <Link href="/" className="hover:text-ink">Главная</Link>
         <ChevronRight size={13} />
-        <Link href="/payment" className="hover:text-slate-300">Способы оплаты</Link>
+        <Link href="/payment" className="hover:text-ink">Способы оплаты</Link>
         <ChevronRight size={13} />
-        <span className="text-slate-300">{method.name}</span>
+        <span className="text-ink-2">{method.name}</span>
       </div>
 
       <div className="relative overflow-hidden rounded-2xl p-8 mb-10 border"
         style={{ background: `linear-gradient(135deg, ${method.color}12, ${method.color}04)`, borderColor: `${method.color}25` }}>
         <div className="text-4xl mb-3">{method.icon}</div>
-        <h1 className="section-title text-3xl md:text-4xl text-white mb-2">Казино с {method.name}</h1>
-        <p className="text-slate-500 text-sm mb-3">{method.fullName}</p>
-        <p className="text-slate-400 text-lg max-w-2xl">{method.description}</p>
+        <h1 className="section-title text-3xl md:text-4xl text-ink mb-2">Казино с {method.name}</h1>
+        <p className="text-muted text-sm mb-3">{method.fullName}</p>
+        <p className="text-muted text-lg max-w-2xl">{method.description}</p>
 
         {/* Параметры метода */}
         <div className="flex flex-wrap gap-4 mt-6">
           <div className="flex items-center gap-2 text-sm">
             <DollarSign size={14} style={{ color: method.color }} />
-            <span className="text-slate-500">Мин. депозит:</span>
-            <span className="text-white font-600">{method.minDeposit}</span>
+            <span className="text-muted">Мин. депозит:</span>
+            <span className="text-ink font-600">{method.minDeposit}</span>
           </div>
           <div className="flex items-center gap-2 text-sm">
             <Clock size={14} style={{ color: method.color }} />
-            <span className="text-slate-500">Скорость:</span>
-            <span className="text-white font-600">{method.speed}</span>
+            <span className="text-muted">Скорость:</span>
+            <span className="text-ink font-600">{method.speed}</span>
           </div>
           <div className="flex items-center gap-2 text-sm">
             <CreditCard size={14} style={{ color: method.color }} />
-            <span className="text-slate-500">Комиссия:</span>
-            <span className="text-white font-600">{method.commission}</span>
+            <span className="text-muted">Комиссия:</span>
+            <span className="text-ink font-600">{method.commission}</span>
           </div>
         </div>
       </div>
 
-      <h2 className="section-title text-2xl text-white mb-6">
+      <h2 className="section-title text-2xl text-ink mb-6">
         {filtered.length > 0 ? `${filtered.length} казино с ${method.name}` : `Казино поддерживающие ${method.name}`}
       </h2>
 
@@ -83,21 +83,21 @@ export default function PaymentMethodPage({ params }: Props) {
         ))}
       </div>
 
-      <div className="glass rounded-2xl border border-purple-900/20 p-6 mb-10">
-        <p className="text-slate-400 text-sm leading-relaxed whitespace-pre-line">{method.seoText}</p>
+      <div className="glass rounded-2xl border border-line p-6 mb-10">
+        <p className="text-muted text-sm leading-relaxed whitespace-pre-line">{method.seoText}</p>
       </div>
 
       {/* FAQ */}
       {method.faqs && method.faqs.length > 0 && (
         <div className="mb-10">
-          <h2 className="section-title text-2xl text-white mb-5 flex items-center gap-2">
-            <HelpCircle size={20} className="text-purple-400" /> Частые вопросы
+          <h2 className="section-title text-2xl text-ink mb-5 flex items-center gap-2">
+            <HelpCircle size={20} className="text-accent" /> Частые вопросы
           </h2>
           <div className="space-y-3">
             {method.faqs.map((faq, i) => (
-              <div key={i} className="glass rounded-xl border border-purple-900/20 p-5">
-                <p className="text-white font-600 mb-2" style={{ fontFamily: 'Exo 2, sans-serif' }}>{faq.q}</p>
-                <p className="text-slate-400 text-sm leading-relaxed">{faq.a}</p>
+              <div key={i} className="glass rounded-xl border border-line p-5">
+                <p className="text-ink font-600 mb-2" style={{ fontFamily: 'var(--font-display)' }}>{faq.q}</p>
+                <p className="text-muted text-sm leading-relaxed">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -106,14 +106,14 @@ export default function PaymentMethodPage({ params }: Props) {
 
       {/* Другие методы */}
       <div className="mb-10">
-        <h2 className="section-title text-xl text-white mb-4">Другие способы оплаты</h2>
+        <h2 className="section-title text-xl text-ink mb-4">Другие способы оплаты</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {paymentMethods.filter(m => m.slug !== params.method).map(m => (
             <Link key={m.slug} href={`/payment/${m.slug}`}
               className="service-card p-4 text-center hover:scale-105 transition-transform">
               <div className="text-3xl mb-2">{m.icon}</div>
-              <p className="text-white text-sm font-600" style={{ fontFamily: 'Exo 2, sans-serif' }}>{m.name}</p>
-              <p className="text-slate-500 text-xs mt-0.5">{m.speed}</p>
+              <p className="text-ink text-sm font-600" style={{ fontFamily: 'var(--font-display)' }}>{m.name}</p>
+              <p className="text-muted text-xs mt-0.5">{m.speed}</p>
             </Link>
           ))}
         </div>

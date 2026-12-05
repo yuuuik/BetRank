@@ -16,13 +16,13 @@ export function EmailSubscribe({ compact = false }: { compact?: boolean }) {
   }
 
   if (compact) return (
-    <div className="glass rounded-xl border border-purple-900/20 p-4">
+    <div className="glass rounded-xl border border-line p-4">
       <div className="flex items-center gap-2 mb-3">
-        <Mail size={16} className="text-purple-400" />
-        <p className="text-white font-600 text-sm" style={{ fontFamily: 'Exo 2, sans-serif' }}>Новые бонусы на почту</p>
+        <Mail size={16} className="text-accent" />
+        <p className="text-ink font-600 text-sm" style={{ fontFamily: 'var(--font-display)' }}>Новые бонусы на почту</p>
       </div>
       {status === 'success' ? (
-        <div className="flex items-center gap-2 text-emerald-400 text-sm">
+        <div className="flex items-center gap-2 text-emerald-700 text-sm">
           <CheckCircle size={16} /> Вы подписаны!
         </div>
       ) : (
@@ -42,20 +42,20 @@ export function EmailSubscribe({ compact = false }: { compact?: boolean }) {
   return (
     <section className="py-12">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="relative overflow-hidden rounded-2xl p-8 md:p-12 text-center border border-purple-700/30"
+        <div className="relative overflow-hidden rounded-2xl p-8 md:p-12 text-center border border-line"
           style={{ background: 'linear-gradient(135deg, rgba(168,85,247,0.12) 0%, rgba(56,189,248,0.06) 100%)' }}>
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="w-96 h-96 rounded-full opacity-10"
               style={{ background: 'radial-gradient(circle, #a855f7 0%, transparent 70%)' }} />
           </div>
           <div className="relative">
-            <div className="w-16 h-16 rounded-2xl bg-purple-900/40 border border-purple-700/40 flex items-center justify-center mx-auto mb-4">
-              <Mail size={28} className="text-purple-400" />
+            <div className="w-16 h-16 rounded-2xl bg-accent-soft border border-line flex items-center justify-center mx-auto mb-4">
+              <Mail size={28} className="text-accent" />
             </div>
-            <h2 className="section-title text-2xl md:text-3xl text-white mb-3">Получайте лучшие бонусы первыми</h2>
-            <p className="text-slate-400 mb-6 max-w-md mx-auto">Подпишитесь на еженедельную подборку: новые промокоды, эксклюзивные фрибеты и актуальные обзоры.</p>
+            <h2 className="section-title text-2xl md:text-3xl text-ink mb-3">Получайте лучшие бонусы первыми</h2>
+            <p className="text-muted mb-6 max-w-md mx-auto">Подпишитесь на еженедельную подборку: новые промокоды, эксклюзивные фрибеты и актуальные обзоры.</p>
             {status === 'success' ? (
-              <div className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-emerald-900/30 border border-emerald-700/40 text-emerald-400">
+              <div className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700">
                 <CheckCircle size={20} />
                 <span className="font-600">Вы подписаны! Первое письмо придёт в пятницу</span>
               </div>
@@ -70,7 +70,7 @@ export function EmailSubscribe({ compact = false }: { compact?: boolean }) {
                 </button>
               </form>
             )}
-            <p className="text-slate-600 text-xs mt-3">Без спама. Только лучшие предложения. Отписаться можно в любой момент.</p>
+            <p className="text-subtle text-xs mt-3">Без спама. Только лучшие предложения. Отписаться можно в любой момент.</p>
           </div>
         </div>
       </div>

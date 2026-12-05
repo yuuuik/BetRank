@@ -55,12 +55,12 @@ export function PromoInteractive({ casino }: { casino: string }) {
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
       {/* Breadcrumbs */}
-      <div className="flex items-center gap-1.5 text-sm text-slate-500 mb-6 flex-wrap">
-        <Link href="/" className="hover:text-slate-300">Главная</Link>
+      <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
+        <Link href="/" className="hover:text-ink">Главная</Link>
         <ChevronRight size={13} />
-        <Link href="/promo" className="hover:text-slate-300">Промокоды</Link>
+        <Link href="/promo" className="hover:text-ink">Промокоды</Link>
         <ChevronRight size={13} />
-        <span className="text-slate-300">{promo.serviceName}</span>
+        <span className="text-ink-2">{promo.serviceName}</span>
       </div>
 
       {/* Hero */}
@@ -81,34 +81,34 @@ export function PromoInteractive({ casino }: { casino: string }) {
                 {typeLabel}
               </span>
               {promo.exclusive && (
-                <span className="text-xs px-2.5 py-1 rounded-full bg-amber-900/30 text-amber-300 border border-amber-700/30 font-600">
+                <span className="text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-600">
                   Эксклюзив BetRank
                 </span>
               )}
               {promo.verified && (
-                <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-green-900/30 text-green-400 border border-green-700/30">
+                <span className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200">
                   <Shield size={10} /> Проверен
                 </span>
               )}
             </div>
-            <h1 className="text-2xl md:text-3xl font-800 text-white mb-1" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+            <h1 className="text-2xl md:text-3xl font-800 text-ink mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               Промокод {promo.serviceName} 2026
             </h1>
-            <p className="text-slate-400 text-lg mb-2">{promo.title}</p>
-            <p className="text-slate-500 text-sm">{promo.description}</p>
+            <p className="text-muted text-lg mb-2">{promo.title}</p>
+            <p className="text-muted text-sm">{promo.description}</p>
           </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
         {/* Promo code box */}
-        <div className="md:col-span-3 glass rounded-2xl border border-purple-900/20 p-6">
-          <p className="text-slate-500 text-sm mb-3 flex items-center gap-2">
+        <div className="md:col-span-3 glass rounded-2xl border border-line p-6">
+          <p className="text-muted text-sm mb-3 flex items-center gap-2">
             <Gift size={14} /> Ваш промокод
           </p>
           <div className="flex gap-3 mb-5">
             <div className="flex-1 flex items-center justify-center rounded-xl border-2 border-dashed px-4 py-3 text-xl font-800 tracking-widest select-all"
-              style={{ borderColor: `${typeColor}50`, color: typeColor, background: `${typeColor}10`, fontFamily: 'Exo 2, sans-serif' }}>
+              style={{ borderColor: `${typeColor}50`, color: typeColor, background: `${typeColor}10`, fontFamily: 'var(--font-display)' }}>
               {promo.code}
             </div>
             <button onClick={handleCopy}
@@ -122,37 +122,37 @@ export function PromoInteractive({ casino }: { casino: string }) {
             className="btn-neon w-full justify-center text-base py-3.5 font-700 mb-3">
             Получить бонус <ExternalLink size={16} />
           </a>
-          <p className="text-center text-xs text-slate-600">
+          <p className="text-center text-xs text-subtle">
             Нажимая кнопку, вы переходите на официальный сайт {promo.serviceName}
           </p>
         </div>
 
         {/* Details */}
-        <div className="md:col-span-2 glass rounded-2xl border border-purple-900/20 p-6 flex flex-col gap-4">
-          <p className="text-slate-400 text-sm font-600 uppercase tracking-wider">Параметры бонуса</p>
+        <div className="md:col-span-2 glass rounded-2xl border border-line p-6 flex flex-col gap-4">
+          <p className="text-muted text-sm font-600 uppercase tracking-wider">Параметры бонуса</p>
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 text-sm">Сумма</span>
-              <span className="text-white font-700 text-sm" style={{ fontFamily: 'Exo 2, sans-serif' }}>{promo.amount}</span>
+              <span className="text-muted text-sm">Сумма</span>
+              <span className="text-ink font-700 text-sm" style={{ fontFamily: 'var(--font-display)' }}>{promo.amount}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 text-sm">Вейджер</span>
-              <span className="text-white font-700 text-sm" style={{ fontFamily: 'Exo 2, sans-serif' }}>{promo.wagering}</span>
+              <span className="text-muted text-sm">Вейджер</span>
+              <span className="text-ink font-700 text-sm" style={{ fontFamily: 'var(--font-display)' }}>{promo.wagering}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 text-sm">Тип</span>
+              <span className="text-muted text-sm">Тип</span>
               <span className="text-sm font-600" style={{ color: typeColor }}>{typeLabel}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 text-sm">Действует до</span>
-              <span className="text-white text-sm flex items-center gap-1">
-                <Clock size={12} className="text-slate-500" />
+              <span className="text-muted text-sm">Действует до</span>
+              <span className="text-ink text-sm flex items-center gap-1">
+                <Clock size={12} className="text-muted" />
                 {new Date(promo.validUntil).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-500 text-sm">Рейтинг</span>
-              <span className="flex items-center gap-1 text-amber-400 text-sm font-600">
+              <span className="text-muted text-sm">Рейтинг</span>
+              <span className="flex items-center gap-1 text-amber-700 text-sm font-600">
                 <Star size={12} className="fill-amber-400" /> 4.8
               </span>
             </div>
@@ -161,33 +161,33 @@ export function PromoInteractive({ casino }: { casino: string }) {
       </div>
 
       {/* Steps */}
-      <div className="glass rounded-2xl border border-purple-900/20 p-6 mb-8">
-        <h2 className="text-white font-700 text-lg mb-5" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+      <div className="glass rounded-2xl border border-line p-6 mb-8">
+        <h2 className="text-ink font-700 text-lg mb-5" style={{ fontFamily: 'var(--font-display)' }}>
           Как активировать промокод {promo.serviceName}
         </h2>
         <div className="flex flex-col gap-4">
           {steps.map((step, i) => (
             <div key={i} className="flex items-start gap-4">
               <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-700 shrink-0 mt-0.5"
-                style={{ background: `${typeColor}20`, color: typeColor, border: `1px solid ${typeColor}30`, fontFamily: 'Exo 2, sans-serif' }}>
+                style={{ background: `${typeColor}20`, color: typeColor, border: `1px solid ${typeColor}30`, fontFamily: 'var(--font-display)' }}>
                 {i + 1}
               </div>
-              <p className="text-slate-300 text-sm leading-relaxed">{step}</p>
+              <p className="text-ink-2 text-sm leading-relaxed">{step}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Disclaimer */}
-      <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-800/30 border border-slate-700/30 mb-8">
-        <AlertCircle size={16} className="text-slate-500 shrink-0 mt-0.5" />
-        <p className="text-slate-500 text-xs leading-relaxed">
+      <div className="flex items-start gap-3 p-4 rounded-xl bg-paper-2 border border-line mb-8">
+        <AlertCircle size={16} className="text-muted shrink-0 mt-0.5" />
+        <p className="text-muted text-xs leading-relaxed">
           Промокоды предоставлены в ознакомительных целях. Условия бонусов могут меняться — проверяйте актуальную информацию на официальном сайте казино. Играйте ответственно.
         </p>
       </div>
 
       {/* Other promos */}
-      <h2 className="text-white font-700 text-xl mb-4" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+      <h2 className="text-ink font-700 text-xl mb-4" style={{ fontFamily: 'var(--font-display)' }}>
         Другие промокоды казино
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -196,10 +196,10 @@ export function PromoInteractive({ casino }: { casino: string }) {
             className="service-card p-4 flex items-center gap-3 hover:scale-[1.01] transition-transform group">
             {(() => { const ps = services.find(s => s.slug === p.serviceSlug); return ps ? <BrandLogo website={ps.website} name={ps.name} logo={ps.logo} logoUrl={ps.logoUrl} accentColor={ps.accentColor} size="sm" /> : <span className="text-2xl shrink-0">{p.serviceLogo}</span> })()}
             <div className="flex-1 min-w-0">
-              <p className="text-white text-sm font-600 truncate" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+              <p className="text-ink text-sm font-600 truncate" style={{ fontFamily: 'var(--font-display)' }}>
                 Промокод {p.serviceName}
               </p>
-              <p className="text-slate-500 text-xs truncate">{p.amount}</p>
+              <p className="text-muted text-xs truncate">{p.amount}</p>
             </div>
             <span className="text-xs px-2 py-1 rounded-full shrink-0 font-600"
               style={{ background: `${typeColors[p.type] || '#a855f7'}20`, color: typeColors[p.type] || '#a855f7' }}>

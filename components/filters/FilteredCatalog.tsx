@@ -78,7 +78,7 @@ export function FilteredCatalog({ services, title, showRanks, hideTypeFilter }: 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         {/* Search */}
         <div className="relative flex-1">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
             type="text"
             placeholder="Поиск по названию или описанию..."
@@ -99,7 +99,7 @@ export function FilteredCatalog({ services, title, showRanks, hideTypeFilter }: 
             <option value="bonus">По бонусу</option>
             <option value="name">По названию</option>
           </select>
-          <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+          <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none" />
         </div>
 
 
@@ -107,24 +107,24 @@ export function FilteredCatalog({ services, title, showRanks, hideTypeFilter }: 
         <button onClick={() => setFiltersOpen(!filtersOpen)}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm transition-all border ${
             filtersOpen || activeFilterCount > 0
-              ? 'border-purple-500/50 bg-purple-900/20 text-purple-300'
-              : 'border-purple-900/30 text-slate-400 hover:text-white hover:bg-white/5'
+              ? 'border-line bg-accent-soft text-accent'
+              : 'border-line text-muted hover:text-ink hover:bg-paper'
           }`}>
           <SlidersHorizontal size={15} />
           Фильтры
           {activeFilterCount > 0 && (
-            <span className="w-5 h-5 rounded-full bg-purple-600 text-white text-xs flex items-center justify-center">{activeFilterCount}</span>
+            <span className="w-5 h-5 rounded-full bg-accent text-ink text-xs flex items-center justify-center">{activeFilterCount}</span>
           )}
         </button>
       </div>
 
       {/* Filter chips */}
       {filtersOpen && (
-        <div className="glass rounded-xl p-4 mb-6 border border-purple-900/20">
+        <div className="glass rounded-xl p-4 mb-6 border border-line">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-sm font-600 text-slate-300" style={{fontFamily:'Exo 2, sans-serif'}}>Фильтры</p>
+            <p className="text-sm font-600 text-ink-2" style={{fontFamily: 'var(--font-display)'}}>Фильтры</p>
             {activeFilterCount > 0 && (
-              <button onClick={() => setFilters(defaultFilters)} className="flex items-center gap-1 text-xs text-slate-500 hover:text-red-400 transition-colors">
+              <button onClick={() => setFilters(defaultFilters)} className="flex items-center gap-1 text-xs text-muted hover:text-red-700 transition-colors">
                 <X size={12} /> Сбросить все
               </button>
             )}
@@ -134,9 +134,9 @@ export function FilteredCatalog({ services, title, showRanks, hideTypeFilter }: 
               <button key={key} onClick={() => toggle(key as keyof FilterState)}
                 className={`filter-checkbox ${filters[key as keyof FilterState] ? 'active' : ''}`}>
                 <div className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${
-                  filters[key as keyof FilterState] ? 'bg-purple-600 border-purple-500' : 'border-slate-600'
+                  filters[key as keyof FilterState] ? 'bg-accent border-line' : 'border-line'
                 }`}>
-                  {filters[key as keyof FilterState] && <span className="text-white text-xs">✓</span>}
+                  {filters[key as keyof FilterState] && <span className="text-ink text-xs">✓</span>}
                 </div>
                 {label}
               </button>
@@ -147,11 +147,11 @@ export function FilteredCatalog({ services, title, showRanks, hideTypeFilter }: 
 
       {/* Results count */}
       <div className="flex items-center justify-between mb-4">
-        <p className="text-sm text-slate-500">
-          Найдено: <span className="text-white font-600">{filtered.length}</span> сервисов
+        <p className="text-sm text-muted">
+          Найдено: <span className="text-ink font-600">{filtered.length}</span> сервисов
         </p>
         {activeFilterCount > 0 && (
-          <button onClick={() => setFilters(defaultFilters)} className="text-xs text-purple-400 hover:text-purple-300 transition-colors">
+          <button onClick={() => setFilters(defaultFilters)} className="text-xs text-accent hover:text-accent-dark transition-colors">
             Сбросить фильтры
           </button>
         )}
@@ -159,7 +159,7 @@ export function FilteredCatalog({ services, title, showRanks, hideTypeFilter }: 
 
       {/* Grid */}
       {filtered.length === 0 ? (
-        <div className="text-center py-16 text-slate-500">
+        <div className="text-center py-16 text-muted">
           <p className="text-4xl mb-3">🔍</p>
           <p className="text-lg font-500">Ничего не найдено</p>
           <p className="text-sm mt-1">Попробуйте изменить параметры фильтрации</p>
@@ -176,7 +176,7 @@ export function FilteredCatalog({ services, title, showRanks, hideTypeFilter }: 
       {page < totalPages && (
         <div className="text-center mt-8">
           <button onClick={() => setPage(p => p + 1)}
-            className="px-8 py-3 rounded-xl border border-purple-700/40 text-slate-300 hover:text-white hover:border-purple-500/60 hover:bg-purple-900/10 transition-all text-sm font-500">
+            className="px-8 py-3 rounded-xl border border-line text-ink-2 hover:text-ink hover:border-line-strong hover:bg-paper transition-all text-sm font-500">
             Показать ещё ({filtered.length - paginated.length})
           </button>
         </div>

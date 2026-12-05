@@ -25,7 +25,7 @@ export function ViewCounter({ slug }: { slug: string }) {
   if (!views) return null
 
   return (
-    <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+    <span className="inline-flex items-center gap-1 text-xs text-muted">
       <Eye size={11} />
       {views.toLocaleString('ru')} просмотров
     </span>
@@ -59,7 +59,7 @@ export function LiveViewers({ slug }: { slug: string }) {
   if (!count) return null
 
   return (
-    <span className="inline-flex items-center gap-1 text-xs text-emerald-400/80">
+    <span className="inline-flex items-center gap-1 text-xs text-emerald-700">
       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
       {count} сейчас смотрят
     </span>

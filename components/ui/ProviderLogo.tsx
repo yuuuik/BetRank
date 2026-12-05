@@ -19,7 +19,7 @@ export function ProviderLogo({ slug, name, fallbackIcon, icon, color, size = 'md
   const [failed, setFailed] = useState(false)
 
   const dims: Record<string, number> = { xs: 28, sm: 36, md: 48, lg: 64 }
-  const radii: Record<string, string> = { xs: '7px', sm: '9px', md: '12px', lg: '16px' }
+  const radii: Record<string, string> = { xs: '4px', sm: '6px', md: '6px', lg: '8px' }
   const textSz: Record<string, number> = { xs: 9, sm: 11, md: 14, lg: 18 }
   const box = dims[size]
   const br  = radii[size]
@@ -28,8 +28,8 @@ export function ProviderLogo({ slug, name, fallbackIcon, icon, color, size = 'md
   return (
     <div style={{
       width: box, height: box, minWidth: box, borderRadius: br, flexShrink: 0,
-      background: `linear-gradient(135deg, ${color}30, ${color}15)`,
-      border: `1.5px solid ${color}40`,
+      background: '#fff',
+      border: '1px solid var(--line)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
     }}>
       {logoUrl && !failed
@@ -63,7 +63,7 @@ export function GameLogo({ fallbackIcon, color, size = 'md' }: GameLogoProps) {
   return (
     <div style={{
       width: box, height: box, minWidth: box, borderRadius: br, flexShrink: 0,
-      background: `linear-gradient(145deg, ${color}40, ${color}18)`,
+      background: `linear-gradient(145deg, ${color}26, ${color}10)`,
       border: `2px solid ${color}55`,
       boxShadow: `0 3px 14px ${color}30`,
       display: 'flex', alignItems: 'center', justifyContent: 'center',

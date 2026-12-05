@@ -31,8 +31,8 @@ function StarRating({ value, size = 16 }: { value: number; size?: number }) {
     <div className="flex">
       {Array.from({ length: 5 }, (_, i) => (
         <Star key={i} size={size} className={
-          i < Math.floor(value) ? 'text-amber-400 fill-amber-400' :
-          i < value ? 'text-amber-400/50 fill-amber-400/50' : 'text-slate-700'
+          i < Math.floor(value) ? 'text-amber-700 fill-amber-400' :
+          i < value ? 'text-amber-700 fill-amber-400/50' : 'text-subtle'
         } />
       ))}
     </div>
@@ -79,12 +79,12 @@ export default function ReviewPage({ params }: Props) {
 
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 py-4">
-        <div className="flex items-center gap-2 text-sm text-slate-500 flex-wrap">
-          <Link href="/" className="hover:text-slate-300">Главная</Link>
+        <div className="flex items-center gap-2 text-sm text-muted flex-wrap">
+          <Link href="/" className="hover:text-ink">Главная</Link>
           <ChevronRight size={14} />
-          <Link href="/reviews" className="hover:text-slate-300">Обзоры</Link>
+          <Link href="/reviews" className="hover:text-ink">Обзоры</Link>
           <ChevronRight size={14} />
-          <span className="text-slate-300">{service.name}</span>
+          <span className="text-ink-2">{service.name}</span>
         </div>
       </div>
 
@@ -103,18 +103,18 @@ export default function ReviewPage({ params }: Props) {
             />
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-3 mb-2">
-                <h1 className="section-title text-3xl md:text-4xl text-white">{service.name}</h1>
+                <h1 className="section-title text-3xl md:text-4xl text-ink">{service.name}</h1>
                 {service.badge && <span className="badge badge-featured">{service.badge}</span>}
               </div>
-              <p className="text-slate-400 text-lg mb-3">{service.tagline}</p>
+              <p className="text-muted text-lg mb-3">{service.tagline}</p>
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">
                   <StarRating value={service.rating} size={18} />
-                  <span className="text-white font-700 text-lg" style={{fontFamily:'Exo 2, sans-serif'}}>{service.rating}</span>
-                  <span className="text-slate-500 text-sm">({service.reviewCount.toLocaleString()} отзывов)</span>
+                  <span className="text-ink font-700 text-lg" style={{fontFamily: 'var(--font-display)'}}>{service.rating}</span>
+                  <span className="text-muted text-sm">({service.reviewCount.toLocaleString()} отзывов)</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-slate-400">
-                  <Shield size={14} className="text-green-400" />
+                <div className="flex items-center gap-2 text-sm text-muted">
+                  <Shield size={14} className="text-green-700" />
                   <span className="truncate max-w-xs">{service.license}</span>
                 </div>
               </div>
@@ -124,7 +124,7 @@ export default function ReviewPage({ params }: Props) {
                 className="btn-neon justify-center px-6 py-3 text-base">
                 Играть в {service.name} <ExternalLink size={16} />
               </a>
-              <p className="text-center text-xs text-slate-500">
+              <p className="text-center text-xs text-muted">
                 Бонус: <span style={{color:service.accentColor}} className="font-600">{service.mainBonus}</span>
               </p>
             </div>
@@ -150,10 +150,10 @@ export default function ReviewPage({ params }: Props) {
                 { icon: Shield,     label: 'Лицензия',       value: service.license.split(' ')[0] },
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="glass rounded-xl p-3 flex items-center gap-3">
-                  <Icon size={16} className="text-purple-400 shrink-0" />
+                  <Icon size={16} className="text-accent shrink-0" />
                   <div className="min-w-0">
-                    <p className="text-xs text-slate-500 truncate">{label}</p>
-                    <p className="text-sm text-white font-500 truncate">{value}</p>
+                    <p className="text-xs text-muted truncate">{label}</p>
+                    <p className="text-sm text-ink font-500 truncate">{value}</p>
                   </div>
                 </div>
               ))}
@@ -172,40 +172,40 @@ export default function ReviewPage({ params }: Props) {
 
             {/* Full description */}
             <div className="service-card p-6">
-              <h2 className="section-title text-xl text-white mb-4">Обзор {service.name}</h2>
+              <h2 className="section-title text-xl text-ink mb-4">Обзор {service.name}</h2>
               {service.fullDescription.split('\n\n').map((para, i) => (
-                <p key={i} className="text-slate-400 leading-relaxed mb-4 last:mb-0">{para}</p>
+                <p key={i} className="text-muted leading-relaxed mb-4 last:mb-0">{para}</p>
               ))}
             </div>
 
             {/* Pros & Cons */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="service-card p-5">
-                <h3 className="text-green-400 font-700 mb-4 flex items-center gap-2" style={{fontFamily:'Exo 2, sans-serif'}}>
-                  <span className="w-6 h-6 rounded-full bg-green-400/15 flex items-center justify-center">
-                    <Check size={14} className="text-green-400" />
+                <h3 className="text-green-700 font-700 mb-4 flex items-center gap-2" style={{fontFamily: 'var(--font-display)'}}>
+                  <span className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center">
+                    <Check size={14} className="text-green-700" />
                   </span>
                   Преимущества
                 </h3>
                 <ul className="space-y-2">
                   {service.pros.map(pro => (
-                    <li key={pro} className="flex items-start gap-2 text-sm text-slate-300">
-                      <Check size={14} className="text-green-400 mt-0.5 shrink-0" /> {pro}
+                    <li key={pro} className="flex items-start gap-2 text-sm text-ink-2">
+                      <Check size={14} className="text-green-700 mt-0.5 shrink-0" /> {pro}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="service-card p-5">
-                <h3 className="text-red-400 font-700 mb-4 flex items-center gap-2" style={{fontFamily:'Exo 2, sans-serif'}}>
-                  <span className="w-6 h-6 rounded-full bg-red-400/15 flex items-center justify-center">
-                    <X size={14} className="text-red-400" />
+                <h3 className="text-red-700 font-700 mb-4 flex items-center gap-2" style={{fontFamily: 'var(--font-display)'}}>
+                  <span className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center">
+                    <X size={14} className="text-red-700" />
                   </span>
                   Недостатки
                 </h3>
                 <ul className="space-y-2">
                   {service.cons.map(con => (
-                    <li key={con} className="flex items-start gap-2 text-sm text-slate-300">
-                      <X size={14} className="text-red-400 mt-0.5 shrink-0" /> {con}
+                    <li key={con} className="flex items-start gap-2 text-sm text-ink-2">
+                      <X size={14} className="text-red-700 mt-0.5 shrink-0" /> {con}
                     </li>
                   ))}
                 </ul>
@@ -215,7 +215,7 @@ export default function ReviewPage({ params }: Props) {
             {/* Bonuses */}
             {service.bonuses.length > 0 && (
               <div className="service-card p-6">
-                <h2 className="section-title text-xl text-white mb-5">Бонусы и акции</h2>
+                <h2 className="section-title text-xl text-ink mb-5">Бонусы и акции</h2>
                 <div className="space-y-3">
                   {service.bonuses.map(bonus => (
                     <div key={bonus.title} className="flex items-start gap-4 p-4 rounded-xl"
@@ -227,14 +227,14 @@ export default function ReviewPage({ params }: Props) {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2 flex-wrap">
                           <div>
-                            <p className="text-white font-600 text-sm" style={{fontFamily:'Exo 2, sans-serif'}}>{bonus.title}</p>
-                            <p className="text-slate-400 text-xs mt-0.5">{bonus.description}</p>
+                            <p className="text-ink font-600 text-sm" style={{fontFamily: 'var(--font-display)'}}>{bonus.title}</p>
+                            <p className="text-muted text-xs mt-0.5">{bonus.description}</p>
                           </div>
                           <span className="badge badge-featured shrink-0 text-xs">{bonusTypeLabel[bonus.type]}</span>
                         </div>
-                        <div className="flex flex-wrap gap-3 mt-2 text-xs text-slate-500">
-                          <span>💰 <strong className="text-slate-300">{bonus.amount}</strong></span>
-                          <span>🔄 <strong className="text-slate-300">{bonus.wagering}</strong></span>
+                        <div className="flex flex-wrap gap-3 mt-2 text-xs text-muted">
+                          <span>💰 <strong className="text-ink-2">{bonus.amount}</strong></span>
+                          <span>🔄 <strong className="text-ink-2">{bonus.wagering}</strong></span>
                           {bonus.validDays > 0 && <span>📅 {bonus.validDays} дней</span>}
                         </div>
                       </div>
@@ -247,24 +247,24 @@ export default function ReviewPage({ params }: Props) {
             {/* Payment methods */}
             {service.paymentMethods.length > 0 && (
               <div className="service-card p-6">
-                <h2 className="section-title text-xl text-white mb-5">Способы оплаты</h2>
+                <h2 className="section-title text-xl text-ink mb-5">Способы оплаты</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[400px]">
                     <thead>
-                      <tr className="border-b border-purple-900/20">
-                        <th className="pb-3 text-left text-xs text-slate-500 font-500">Метод</th>
-                        <th className="pb-3 text-left text-xs text-slate-500 font-500">Мин. депозит</th>
-                        <th className="pb-3 text-left text-xs text-slate-500 font-500">Макс. вывод</th>
-                        <th className="pb-3 text-left text-xs text-slate-500 font-500">Время</th>
+                      <tr className="border-b border-line">
+                        <th className="pb-3 text-left text-xs text-muted font-500">Метод</th>
+                        <th className="pb-3 text-left text-xs text-muted font-500">Мин. депозит</th>
+                        <th className="pb-3 text-left text-xs text-muted font-500">Макс. вывод</th>
+                        <th className="pb-3 text-left text-xs text-muted font-500">Время</th>
                       </tr>
                     </thead>
                     <tbody>
                       {service.paymentMethods.map(pm => (
-                        <tr key={pm.name} className="border-b border-purple-900/10">
-                          <td className="py-3 text-sm text-white">{pm.icon} {pm.name}</td>
-                          <td className="py-3 text-sm text-slate-300">{pm.minDeposit} ₽</td>
-                          <td className="py-3 text-sm text-slate-300">{pm.maxWithdrawal.toLocaleString()} ₽</td>
-                          <td className="py-3 text-sm text-green-400">{pm.time}</td>
+                        <tr key={pm.name} className="border-b border-line">
+                          <td className="py-3 text-sm text-ink">{pm.icon} {pm.name}</td>
+                          <td className="py-3 text-sm text-ink-2">{pm.minDeposit} ₽</td>
+                          <td className="py-3 text-sm text-ink-2">{pm.maxWithdrawal.toLocaleString()} ₽</td>
+                          <td className="py-3 text-sm text-green-700">{pm.time}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -276,12 +276,12 @@ export default function ReviewPage({ params }: Props) {
             {/* FAQ */}
             {service.faq.length > 0 && (
               <div className="service-card p-6">
-                <h2 className="section-title text-xl text-white mb-5">Частые вопросы о {service.name}</h2>
+                <h2 className="section-title text-xl text-ink mb-5">Частые вопросы о {service.name}</h2>
                 <div className="space-y-4">
                   {service.faq.map((item, i) => (
-                    <div key={i} className="border-b border-purple-900/20 pb-4 last:border-0 last:pb-0">
-                      <h3 className="text-white font-600 text-sm mb-2">{item.question}</h3>
-                      <p className="text-slate-400 text-sm leading-relaxed">{item.answer}</p>
+                    <div key={i} className="border-b border-line pb-4 last:border-0 last:pb-0">
+                      <h3 className="text-ink font-600 text-sm mb-2">{item.question}</h3>
+                      <p className="text-muted text-sm leading-relaxed">{item.answer}</p>
                     </div>
                   ))}
                 </div>
@@ -291,23 +291,23 @@ export default function ReviewPage({ params }: Props) {
             {/* Reviews */}
             {service.reviews.length > 0 && (
               <div className="service-card p-6">
-                <h2 className="section-title text-xl text-white mb-5">Отзывы игроков</h2>
+                <h2 className="section-title text-xl text-ink mb-5">Отзывы игроков</h2>
                 <div className="space-y-4">
                   {service.reviews.map((review, i) => (
-                    <div key={i} className="p-4 rounded-xl border border-purple-900/15" style={{background:'rgba(255,255,255,0.02)'}}>
+                    <div key={i} className="p-4 rounded-xl border border-line" style={{background:'rgba(255,255,255,0.02)'}}>
                       <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-purple-800/40 border border-purple-700/30 flex items-center justify-center text-sm font-600 text-purple-200">
+                          <div className="w-9 h-9 rounded-full bg-accent-soft border border-line flex items-center justify-center text-sm font-600 text-accent">
                             {review.avatar}
                           </div>
                           <div>
-                            <p className="text-white font-500 text-sm">{review.author}</p>
-                            <p className="text-slate-500 text-xs">{new Date(review.date).toLocaleDateString('ru-RU')}</p>
+                            <p className="text-ink font-500 text-sm">{review.author}</p>
+                            <p className="text-muted text-xs">{new Date(review.date).toLocaleDateString('ru-RU')}</p>
                           </div>
                         </div>
                         <StarRating value={review.rating} size={13} />
                       </div>
-                      <p className="text-slate-400 text-sm leading-relaxed">{review.text}</p>
+                      <p className="text-muted text-sm leading-relaxed">{review.text}</p>
                     </div>
                   ))}
                 </div>
@@ -331,18 +331,18 @@ export default function ReviewPage({ params }: Props) {
                       size="md"
                     />
                   </div>
-                  <h3 className="text-white font-700 text-lg mb-1" style={{fontFamily:'Exo 2, sans-serif'}}>{service.name}</h3>
+                  <h3 className="text-ink font-700 text-lg mb-1" style={{fontFamily: 'var(--font-display)'}}>{service.name}</h3>
                   <div className="flex items-center justify-center gap-2 mb-1">
                     <StarRating value={service.rating} size={14} />
-                    <span className="text-amber-400 font-600">{service.rating}</span>
+                    <span className="text-amber-700 font-600">{service.rating}</span>
                   </div>
                 </div>
 
                 <div className="p-3 rounded-xl mb-4"
                   style={{background:`${service.accentColor}10`, border:`1px solid ${service.accentColor}25`}}>
-                  <p className="text-xs text-slate-400 text-center mb-1">Бонус для новых игроков</p>
+                  <p className="text-xs text-muted text-center mb-1">Бонус для новых игроков</p>
                   <p className="text-center font-800 text-base leading-snug"
-                    style={{fontFamily:'Exo 2, sans-serif', fontWeight:800, color:service.accentColor}}>
+                    style={{fontFamily: 'var(--font-display)', fontWeight:800, color:service.accentColor}}>
                     {service.mainBonus}
                   </p>
                 </div>
@@ -351,9 +351,9 @@ export default function ReviewPage({ params }: Props) {
                   className="btn-neon w-full justify-center mb-2 text-sm py-2.5">
                   Играть сейчас <ExternalLink size={14} />
                 </a>
-                <p className="text-center text-xs text-slate-500">Минимальный депозит: {service.minDeposit} ₽</p>
+                <p className="text-center text-xs text-muted">Минимальный депозит: {service.minDeposit} ₽</p>
 
-                <div className="mt-4 space-y-2 border-t border-purple-900/20 pt-4">
+                <div className="mt-4 space-y-2 border-t border-line pt-4">
                   {[
                     service.hasLiveBetting    && '⚡ Live-ставки',
                     service.hasMobileApp      && '📱 Мобильное приложение',
@@ -361,8 +361,8 @@ export default function ReviewPage({ params }: Props) {
                     service.hasFreeSpins      && '🎰 Фриспины',
                     service.hasCashback       && '💰 Кэшбек',
                   ].filter(Boolean).map(feature => (
-                    <div key={feature as string} className="flex items-center gap-2 text-sm text-slate-300">
-                      <Check size={13} className="text-green-400 shrink-0" /> {feature}
+                    <div key={feature as string} className="flex items-center gap-2 text-sm text-ink-2">
+                      <Check size={13} className="text-green-700 shrink-0" /> {feature}
                     </div>
                   ))}
                 </div>
@@ -370,7 +370,7 @@ export default function ReviewPage({ params }: Props) {
 
               {/* Rating breakdown */}
               <div className="service-card p-5">
-                <h3 className="text-white font-700 mb-4" style={{fontFamily:'Exo 2, sans-serif'}}>Детальная оценка</h3>
+                <h3 className="text-ink font-700 mb-4" style={{fontFamily: 'var(--font-display)'}}>Детальная оценка</h3>
                 {[
                   { label: 'Надёжность', value: +(service.rating * 0.95).toFixed(1) },
                   { label: 'Бонусы',     value: +(service.rating * 0.90).toFixed(1) },
@@ -380,8 +380,8 @@ export default function ReviewPage({ params }: Props) {
                 ].map(({ label, value }) => (
                   <div key={label} className="mb-3 last:mb-0">
                     <div className="flex justify-between text-xs mb-1">
-                      <span className="text-slate-400">{label}</span>
-                      <span className="text-white font-500">{value}</span>
+                      <span className="text-muted">{label}</span>
+                      <span className="text-ink font-500">{value}</span>
                     </div>
                     <div className="rating-bar">
                       <div className="rating-bar-fill" style={{width:`${(value/5)*100}%`}} />

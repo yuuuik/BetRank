@@ -27,7 +27,7 @@ export function CountdownTimer({ targetDate, label = 'Предложение и�
   }, [targetDate])
 
   if (expired) return (
-    <div className="text-xs text-red-400 flex items-center gap-1">
+    <div className="text-xs text-red-700 flex items-center gap-1">
       <Clock size={11} /> Предложение завершено
     </div>
   )
@@ -37,15 +37,15 @@ export function CountdownTimer({ targetDate, label = 'Предложение и�
   return (
     <div className="flex items-center gap-2">
       <Clock size={12} style={{ color: accentColor }} />
-      <span className="text-xs text-slate-400">{label}</span>
+      <span className="text-xs text-muted">{label}</span>
       <div className="flex items-center gap-1 font-mono">
         {[pad(timeLeft.h), pad(timeLeft.m), pad(timeLeft.s)].map((val, i) => (
           <span key={i} className="flex items-center gap-1">
-            <span className="px-1.5 py-0.5 rounded text-xs font-700 text-white"
+            <span className="px-1.5 py-0.5 rounded text-xs font-700 text-ink"
               style={{ background: `${accentColor}25`, border: `1px solid ${accentColor}40`, fontFamily: 'monospace' }}>
               {val}
             </span>
-            {i < 2 && <span className="text-slate-500 text-xs">:</span>}
+            {i < 2 && <span className="text-muted text-xs">:</span>}
           </span>
         ))}
       </div>
@@ -70,11 +70,11 @@ export function HotDealBanner({
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 relative">
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-600 px-2 py-0.5 rounded-full text-white"
+            <span className="text-xs font-600 px-2 py-0.5 rounded-full text-ink"
               style={{ background: accentColor }}>🔥 Горячее</span>
           </div>
-          <h3 className="text-white font-700 text-base mb-1" style={{ fontFamily: 'Exo 2, sans-serif' }}>{title}</h3>
-          <p className="text-slate-400 text-sm mb-2">{description}</p>
+          <h3 className="text-ink font-700 text-base mb-1" style={{ fontFamily: 'var(--font-display)' }}>{title}</h3>
+          <p className="text-muted text-sm mb-2">{description}</p>
           <CountdownTimer targetDate={expiresAt} accentColor={accentColor} />
         </div>
         <a href={ctaHref} target="_blank" rel="nofollow sponsored noopener noreferrer"

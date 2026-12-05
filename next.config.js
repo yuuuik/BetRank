@@ -13,6 +13,13 @@ const nextConfig = {
       { protocol: 'https', hostname: 'mc.yandex.ru' },
     ],
   },
+  async redirects() {
+    // Раздел букмекеров убран — постоянный 301/308 редирект, чтобы вес страниц перешёл на /casino
+    return [
+      { source: '/betting', destination: '/casino', permanent: true },
+      { source: '/betting/:slug', destination: '/casino', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

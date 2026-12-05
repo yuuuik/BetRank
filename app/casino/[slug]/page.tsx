@@ -1,3 +1,4 @@
+import { RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -39,12 +40,12 @@ export default function CasinoCategoryPage({ params }: Props) {
       )}
 
       {/* Breadcrumb */}
-      <div className="flex items-center gap-1.5 text-sm text-slate-500 mb-6 flex-wrap">
-        <Link href="/" className="hover:text-slate-300">Главная</Link>
+      <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
+        <Link href="/" className="hover:text-ink">Главная</Link>
         <ChevronRight size={13} />
-        <Link href="/casino" className="hover:text-slate-300">Казино</Link>
+        <Link href="/casino" className="hover:text-ink">Казино</Link>
         <ChevronRight size={13} />
-        <span className="text-slate-300">{cat.h1}</span>
+        <span className="text-ink-2">{cat.h1}</span>
       </div>
 
       {/* Hero */}
@@ -55,21 +56,21 @@ export default function CasinoCategoryPage({ params }: Props) {
         </div>
         <div className="relative">
           <div className="text-4xl mb-3">{cat.icon}</div>
-          <h1 className="section-title text-3xl md:text-4xl text-white mb-3">{cat.h1}</h1>
-          <p className="text-slate-400 text-lg max-w-2xl">{cat.description}</p>
+          <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">{cat.h1}</h1>
+          <p className="text-muted text-lg max-w-2xl">{cat.description}</p>
           <div className="flex items-center gap-3 mt-4">
             <span className="px-3 py-1 rounded-full text-sm font-500 border"
               style={{ background: `${cat.color}15`, borderColor: `${cat.color}30`, color: cat.color }}>
               {filtered.length} казино в рейтинге
             </span>
-            <span className="text-slate-500 text-sm">Обновлено в {new Date().toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}</span>
+            <span className="text-muted text-sm">Обновлено {formatRuDate(RATING_UPDATED_AT)}</span>
           </div>
         </div>
       </div>
 
       {/* SEO текст */}
-      <div className="glass rounded-2xl border border-purple-900/20 p-6 mb-10">
-        <p className="text-slate-400 text-sm leading-relaxed whitespace-pre-line">{cat.seoText}</p>
+      <div className="glass rounded-2xl border border-line p-6 mb-10">
+        <p className="text-muted text-sm leading-relaxed whitespace-pre-line">{cat.seoText}</p>
       </div>
 
       {/* Список */}
@@ -80,10 +81,10 @@ export default function CasinoCategoryPage({ params }: Props) {
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 text-slate-500">
+        <div className="text-center py-16 text-muted">
           <p className="text-4xl mb-3">🔍</p>
           <p>Казино по данному критерию не найдены</p>
-          <Link href="/casino" className="text-purple-400 hover:text-purple-300 text-sm mt-2 inline-block">
+          <Link href="/casino" className="text-accent hover:text-accent-dark text-sm mt-2 inline-block">
             Смотреть все казино →
           </Link>
         </div>
@@ -92,16 +93,16 @@ export default function CasinoCategoryPage({ params }: Props) {
       {/* FAQ */}
       {cat.faqs.length > 0 && (
         <div className="mb-12">
-          <h2 className="section-title text-2xl text-white mb-6 flex items-center gap-2">
-            <HelpCircle size={22} className="text-purple-400" /> Частые вопросы
+          <h2 className="section-title text-2xl text-ink mb-6 flex items-center gap-2">
+            <HelpCircle size={22} className="text-accent" /> Частые вопросы
           </h2>
           <div className="space-y-3">
             {cat.faqs.map((faq, i) => (
-              <div key={i} className="glass rounded-xl border border-purple-900/20 p-5">
-                <p className="text-white font-600 mb-2" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+              <div key={i} className="glass rounded-xl border border-line p-5">
+                <p className="text-ink font-600 mb-2" style={{ fontFamily: 'var(--font-display)' }}>
                   {faq.q}
                 </p>
-                <p className="text-slate-400 text-sm leading-relaxed">{faq.a}</p>
+                <p className="text-muted text-sm leading-relaxed">{faq.a}</p>
               </div>
             ))}
           </div>
@@ -110,11 +111,11 @@ export default function CasinoCategoryPage({ params }: Props) {
 
       {/* Другие категории */}
       <div className="mb-10">
-        <h2 className="section-title text-xl text-white mb-4">Другие категории казино</h2>
+        <h2 className="section-title text-xl text-ink mb-4">Другие категории казино</h2>
         <div className="flex flex-wrap gap-2">
           {casinoCategories.filter(c => c.slug !== params.slug).map(c => (
             <Link key={c.slug} href={`/casino/${c.slug}`}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm border border-purple-900/20 text-slate-400 hover:text-white hover:border-purple-700/40 transition-all">
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm border border-line text-muted hover:text-ink hover:border-line-strong transition-all">
               {c.icon} {c.h1}
             </Link>
           ))}

@@ -17,21 +17,21 @@ export function SiteScreenshot({ website, refUrl, name, accentColor, mainBonus, 
   return (
     <div className="service-card overflow-hidden">
       {/* Browser chrome */}
-      <div className="flex items-center gap-1.5 px-3 py-2.5 border-b border-white/5"
+      <div className="flex items-center gap-1.5 px-3 py-2.5 border-b border-line"
         style={{background:'rgba(255,255,255,0.04)'}}>
-        <span className="w-3 h-3 rounded-full bg-red-500/70" />
-        <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
-        <span className="w-3 h-3 rounded-full bg-green-500/70" />
+        <span className="w-3 h-3 rounded-full bg-red-100" />
+        <span className="w-3 h-3 rounded-full bg-yellow-100" />
+        <span className="w-3 h-3 rounded-full bg-green-100" />
         <div className="flex-1 mx-3 px-3 py-1 rounded-md flex items-center gap-2"
           style={{background:'rgba(255,255,255,0.06)'}}>
-          <Shield size={11} className="text-green-400 shrink-0" />
-          <span className="text-slate-400 text-xs truncate">{website}</span>
+          <Shield size={11} className="text-green-700 shrink-0" />
+          <span className="text-muted text-xs truncate">{website}</span>
         </div>
       </div>
 
       {/* Site preview card */}
       <div className="relative p-6 min-h-[180px] flex flex-col justify-between overflow-hidden"
-        style={{background:`linear-gradient(135deg, ${accentColor}18 0%, rgba(7,11,36,0.95) 60%)`}}>
+        style={{background:`linear-gradient(135deg, ${accentColor}18 0%, #efece4 60%)`}}>
 
         {/* Background glow */}
         <div className="absolute top-0 right-0 w-48 h-48 rounded-full opacity-20 pointer-events-none"
@@ -42,21 +42,21 @@ export function SiteScreenshot({ website, refUrl, name, accentColor, mainBonus, 
           <div>
             <div className="flex items-center gap-2 mb-1">
               <Globe size={14} style={{color: accentColor}} />
-              <span className="text-xs text-slate-400">{domain}</span>
+              <span className="text-xs text-muted">{domain}</span>
             </div>
-            <h3 className="text-white font-800 text-2xl mb-1" style={{fontFamily:'Exo 2, sans-serif', fontWeight:800}}>
+            <h3 className="text-ink font-800 text-2xl mb-1" style={{fontFamily: 'var(--font-display)', fontWeight:800}}>
               {name}
             </h3>
             <div className="flex items-center gap-1.5">
               {Array.from({length:5},(_,i)=>(
-                <Star key={i} size={13} className={i < Math.floor(rating) ? 'text-amber-400 fill-amber-400' : 'text-slate-600'} />
+                <Star key={i} size={13} className={i < Math.floor(rating) ? 'text-amber-700 fill-amber-400' : 'text-subtle'} />
               ))}
-              <span className="text-amber-400 text-sm font-600 ml-1">{rating}</span>
+              <span className="text-amber-700 text-sm font-600 ml-1">{rating}</span>
             </div>
           </div>
           <a href={refUrl || website} target="_blank" rel="nofollow sponsored noopener noreferrer"
-            className="shrink-0 flex items-center gap-1.5 text-xs px-4 py-2 rounded-xl font-600 text-white transition-opacity hover:opacity-80"
-            style={{background: accentColor, fontFamily:'Exo 2, sans-serif'}}>
+            className="shrink-0 flex items-center gap-1.5 text-xs px-4 py-2 rounded-xl font-600 text-ink transition-opacity hover:opacity-80"
+            style={{background: accentColor, fontFamily: 'var(--font-display)'}}>
             Открыть <ExternalLink size={12} />
           </a>
         </div>
@@ -66,8 +66,8 @@ export function SiteScreenshot({ website, refUrl, name, accentColor, mainBonus, 
           style={{background:'rgba(0,0,0,0.3)', border:`1px solid ${accentColor}30`}}>
           <span className="text-2xl shrink-0">🎁</span>
           <div>
-            <p className="text-xs text-slate-500 mb-0.5">Приветственный бонус</p>
-            <p className="font-700 text-sm" style={{color: accentColor, fontFamily:'Exo 2, sans-serif', fontWeight:700}}>
+            <p className="text-xs text-muted mb-0.5">Приветственный бонус</p>
+            <p className="font-700 text-sm" style={{color: accentColor, fontFamily: 'var(--font-display)', fontWeight:700}}>
               {mainBonus}
             </p>
           </div>
@@ -75,8 +75,8 @@ export function SiteScreenshot({ website, refUrl, name, accentColor, mainBonus, 
 
         {/* License */}
         <div className="mt-3 flex items-center gap-2">
-          <Shield size={12} className="text-green-400 shrink-0" />
-          <span className="text-xs text-slate-500">{license}</span>
+          <Shield size={12} className="text-green-700 shrink-0" />
+          <span className="text-xs text-muted">{license}</span>
         </div>
       </div>
     </div>

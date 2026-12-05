@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Clock, ExternalLink } from 'lucide-react'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/news' },
   title: 'Новости онлайн-казино 2026 — Последние события',
   description: 'Актуальные новости мира онлайн-казино: новые игры, бонусы, акции, обновления платформ.',
 }
@@ -112,15 +113,15 @@ export default function NewsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
-      <div className="flex items-center gap-2 text-sm text-slate-500 mb-6">
-        <Link href="/" className="hover:text-slate-300">Главная</Link>
+      <div className="flex items-center gap-2 text-sm text-muted mb-6">
+        <Link href="/" className="hover:text-ink">Главная</Link>
         <span>/</span>
-        <span className="text-slate-300">Новости</span>
+        <span className="text-ink-2">Новости</span>
       </div>
 
       <div className="mb-8">
-        <h1 className="section-title text-3xl md:text-4xl text-white mb-3">Новости</h1>
-        <p className="text-slate-400 text-lg">Актуальные события в мире онлайн-казино</p>
+        <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Новости</h1>
+        <p className="text-muted text-lg">Актуальные события в мире онлайн-казино</p>
       </div>
 
       {/* Главная новость */}
@@ -133,20 +134,20 @@ export default function NewsPage() {
             {featured.tag}
           </span>
           <span className="badge badge-featured ml-1">Главное</span>
-          <span className="text-xs text-slate-500 ml-auto flex items-center gap-1">
+          <span className="text-xs text-muted ml-auto flex items-center gap-1">
             <Clock size={11} />
             {new Date(featured.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}
           </span>
         </div>
-        <h2 className="section-title text-xl md:text-2xl text-white mb-3 group-hover:text-purple-300 transition-colors">
+        <h2 className="section-title text-xl md:text-2xl text-ink mb-3 group-hover:text-accent transition-colors">
           {featured.title}
         </h2>
-        <p className="text-slate-400 leading-relaxed mb-4">{featured.excerpt}</p>
+        <p className="text-muted leading-relaxed mb-4">{featured.excerpt}</p>
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <span className="text-xs text-slate-500">
-            Источник: <span className="text-slate-400 font-500">{featured.source}</span>
+          <span className="text-xs text-muted">
+            Источник: <span className="text-muted font-500">{featured.source}</span>
           </span>
-          <span className="flex items-center gap-1.5 text-purple-400 text-sm font-600 group-hover:text-white transition-colors px-3 py-1.5 rounded-xl border border-purple-700/40 group-hover:bg-purple-700/20">
+          <span className="flex items-center gap-1.5 text-accent text-sm font-600 group-hover:text-ink transition-colors px-3 py-1.5 rounded-xl border border-line group-hover:bg-paper">
             Читать на сайте <ExternalLink size={13} />
           </span>
         </div>
@@ -165,21 +166,21 @@ export default function NewsPage() {
                   {item.tag}
                 </span>
               </div>
-              <span className="text-xs text-slate-600 flex items-center gap-1">
+              <span className="text-xs text-subtle flex items-center gap-1">
                 <Clock size={10} />
                 {new Date(item.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })}
               </span>
             </div>
 
-            <h3 className="text-white font-600 text-sm leading-snug mb-2 group-hover:text-purple-300 transition-colors flex-1"
-              style={{ fontFamily: 'Exo 2, sans-serif' }}>
+            <h3 className="text-ink font-600 text-sm leading-snug mb-2 group-hover:text-accent transition-colors flex-1"
+              style={{ fontFamily: 'var(--font-display)' }}>
               {item.title}
             </h3>
-            <p className="text-slate-500 text-xs leading-relaxed mb-4 line-clamp-3">{item.excerpt}</p>
+            <p className="text-muted text-xs leading-relaxed mb-4 line-clamp-3">{item.excerpt}</p>
 
-            <div className="flex items-center justify-between mt-auto pt-3 border-t border-purple-900/20">
-              <span className="text-xs text-slate-600">{item.source}</span>
-              <span className="flex items-center gap-1 text-purple-400 text-xs font-600 group-hover:text-white transition-colors px-2 py-1 rounded-lg border border-purple-800/30 group-hover:border-purple-500/50 group-hover:bg-purple-700/20">
+            <div className="flex items-center justify-between mt-auto pt-3 border-t border-line">
+              <span className="text-xs text-subtle">{item.source}</span>
+              <span className="flex items-center gap-1 text-accent text-xs font-600 group-hover:text-ink transition-colors px-2 py-1 rounded-lg border border-line group-hover:border-line-strong group-hover:bg-paper">
                 Читать <ExternalLink size={10} />
               </span>
             </div>
@@ -188,7 +189,7 @@ export default function NewsPage() {
       </div>
 
       {/* Дисклеймер */}
-      <p className="mt-8 text-xs text-slate-600 text-center">
+      <p className="mt-8 text-xs text-subtle text-center">
         Новости содержат ссылки на официальные сайты источников. Нажмите «Читать» чтобы перейти на страницу оригинала.
       </p>
     </div>

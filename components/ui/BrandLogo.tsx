@@ -59,7 +59,7 @@ export function BrandLogo({ website, name, logo, logoUrl, accentColor, size = 'm
 
   const sizeClass = size === 'sm' ? 'w-11 h-11' : size === 'lg' ? 'w-20 h-20' : 'w-14 h-14'
   const imgSize   = size === 'sm' ? 36 : size === 'lg' ? 64 : 44
-  const radius    = size === 'lg' ? 'rounded-2xl' : 'rounded-xl'
+  const radius    = 'rounded-md'
   const border    = size === 'lg' ? 2 : 1
 
   // Если передан logoUrl — используем его напрямую, без кэша и проб
@@ -88,8 +88,8 @@ export function BrandLogo({ website, name, logo, logoUrl, accentColor, size = 'm
     <div
       className={`${sizeClass} ${radius} flex items-center justify-center overflow-hidden shrink-0`}
       style={{
-        background: `linear-gradient(135deg, ${accentColor}22, ${accentColor}10)`,
-        border: `${border}px solid ${accentColor}30`,
+        background: '#fff',
+        border: `${border}px solid var(--line)`,
       }}
     >
       {resolvedUrl && !failed ? (
@@ -112,7 +112,7 @@ export function BrandLogo({ website, name, logo, logoUrl, accentColor, size = 'm
           style={{
             fontSize: size === 'lg' ? 22 : size === 'sm' ? 14 : 17,
             color: accentColor,
-            fontFamily: 'Exo 2, sans-serif',
+            fontFamily: 'var(--font-display)',
           }}
         >
           {name.replace(/\s*(casino|казино)\s*/gi, ' ').replace(/[^a-zA-ZА-Яа-я0-9]/g, ' ').trim().replace(/\s+/g, '').slice(0, 4).toUpperCase()}

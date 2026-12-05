@@ -7,6 +7,7 @@ import { providers } from '@/lib/providers'
 import { Map, Gamepad2, Gift, Star, Sword, Cpu, CreditCard, BookOpen, Newspaper, HelpCircle, Trophy, Home, FileText } from 'lucide-react'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/sitemap' },
   title: 'Карта сайта BetRank',
   description: 'Карта сайта BetRank — все разделы и страницы. Казино, бонусы, обзоры, игры, провайдеры, способы оплаты.',
 }
@@ -23,7 +24,7 @@ export default function SitemapPage() {
     {
       title: 'Главная',
       icon: <Home size={18} />,
-      color: 'text-slate-400',
+      color: 'text-muted',
       links: [
         { href: '/', label: 'Главная страница' },
         { href: '/ratings', label: 'Полный рейтинг казино' },
@@ -32,7 +33,7 @@ export default function SitemapPage() {
     {
       title: 'Казино',
       icon: <Gamepad2 size={18} />,
-      color: 'text-purple-400',
+      color: 'text-accent',
       links: [
         { href: '/casino', label: 'Все онлайн-казино' },
         ...casinoCategories.map(c => ({ href: `/casino/${c.slug}`, label: c.h1 })),
@@ -41,7 +42,7 @@ export default function SitemapPage() {
     {
       title: 'Бонусы',
       icon: <Gift size={18} />,
-      color: 'text-amber-400',
+      color: 'text-amber-700',
       links: [
         { href: '/bonuses', label: 'Все бонусы' },
         ...bonusCategories.map(c => ({ href: `/bonuses/${c.slug}`, label: c.h1 })),
@@ -50,7 +51,7 @@ export default function SitemapPage() {
     {
       title: 'Обзоры казино',
       icon: <Star size={18} />,
-      color: 'text-yellow-400',
+      color: 'text-yellow-700',
       links: [
         { href: '/reviews', label: 'Все обзоры казино' },
         ...services.map(s => ({ href: `/review/${s.slug}`, label: s.name })),
@@ -59,7 +60,7 @@ export default function SitemapPage() {
     {
       title: 'Игры',
       icon: <Sword size={18} />,
-      color: 'text-emerald-400',
+      color: 'text-emerald-700',
       links: [
         { href: '/games', label: 'Все игры' },
         ...games.map(g => ({ href: `/games/${g.slug}`, label: g.name })),
@@ -68,7 +69,7 @@ export default function SitemapPage() {
     {
       title: 'Провайдеры игр',
       icon: <Cpu size={18} />,
-      color: 'text-blue-400',
+      color: 'text-blue-700',
       links: [
         { href: '/providers', label: 'Все провайдеры' },
         ...providers.map(p => ({ href: `/providers/${p.slug}`, label: p.name })),
@@ -77,13 +78,13 @@ export default function SitemapPage() {
     {
       title: 'Способы оплаты',
       icon: <CreditCard size={18} />,
-      color: 'text-cyan-400',
+      color: 'text-cyan-700',
       links: paymentMethods.map(m => ({ href: `/payment/${m.slug}`, label: m.fullName })),
     },
     {
       title: 'Гайды',
       icon: <BookOpen size={18} />,
-      color: 'text-indigo-400',
+      color: 'text-accent',
       links: [
         { href: '/guides', label: 'Все гайды' },
       ],
@@ -91,7 +92,7 @@ export default function SitemapPage() {
     {
       title: 'Новости',
       icon: <Newspaper size={18} />,
-      color: 'text-pink-400',
+      color: 'text-pink-700',
       links: [
         { href: '/news', label: 'Новости казино' },
       ],
@@ -99,7 +100,7 @@ export default function SitemapPage() {
     {
       title: 'Сравнение',
       icon: <Trophy size={18} />,
-      color: 'text-orange-400',
+      color: 'text-orange-700',
       links: [
         { href: '/compare', label: 'Сравнение казино' },
       ],
@@ -107,7 +108,7 @@ export default function SitemapPage() {
     {
       title: 'Дополнительно',
       icon: <FileText size={18} />,
-      color: 'text-slate-400',
+      color: 'text-muted',
       links: [
         { href: '/faq', label: 'Часто задаваемые вопросы' },
         { href: '/promo', label: 'Промокоды' },
@@ -121,22 +122,22 @@ export default function SitemapPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-slate-500 mb-8">
-        <Link href="/" className="hover:text-slate-300 transition-colors">Главная</Link>
+      <div className="flex items-center gap-2 text-sm text-muted mb-8">
+        <Link href="/" className="hover:text-ink transition-colors">Главная</Link>
         <span>/</span>
-        <span className="text-slate-300">Карта сайта</span>
+        <span className="text-ink-2">Карта сайта</span>
       </div>
 
       {/* Header */}
       <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-purple-900/40 border border-purple-700/30 flex items-center justify-center">
-          <Map size={20} className="text-purple-400" />
+        <div className="w-10 h-10 rounded-xl bg-accent-soft border border-line flex items-center justify-center">
+          <Map size={20} className="text-accent" />
         </div>
-        <h1 className="text-3xl font-bold text-white" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+        <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: 'var(--font-display)' }}>
           Карта сайта
         </h1>
       </div>
-      <p className="text-slate-400 mb-10 ml-[52px]">
+      <p className="text-muted mb-10 ml-[52px]">
         {totalLinks} страниц — все разделы и материалы BetRank
       </p>
 
@@ -146,10 +147,10 @@ export default function SitemapPage() {
           <div key={section.title} className="service-card p-5">
             <div className="flex items-center gap-2 mb-4">
               <span className={section.color}>{section.icon}</span>
-              <h2 className="text-white font-700 text-base" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+              <h2 className="text-ink font-700 text-base" style={{ fontFamily: 'var(--font-display)' }}>
                 {section.title}
               </h2>
-              <span className="ml-auto text-xs text-slate-600 bg-slate-800/60 px-2 py-0.5 rounded-full">
+              <span className="ml-auto text-xs text-subtle bg-paper-2 px-2 py-0.5 rounded-full">
                 {section.links.length}
               </span>
             </div>
@@ -158,9 +159,9 @@ export default function SitemapPage() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-1.5 group"
+                    className="text-sm text-muted hover:text-accent-dark transition-colors flex items-center gap-1.5 group"
                   >
-                    <span className="w-1 h-1 rounded-full bg-slate-700 group-hover:bg-purple-500 transition-colors shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-paper-2 group-hover:bg-accent transition-colors shrink-0" />
                     {link.label}
                   </Link>
                 </li>

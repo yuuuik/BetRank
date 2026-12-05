@@ -5,6 +5,7 @@ import { BrandLogo } from '@/components/ui/BrandLogo'
 import { ExternalLink, Star, Info, TrendingUp, TrendingDown, Minus, Smartphone, Zap, Coins } from 'lucide-react'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/ratings' },
   title: 'Рейтинг онлайн-казино 2026 — Полное сравнение',
   description: 'Полный рейтинг онлайн-казино 2026. Сравнение по рейтингу, бонусам, лицензии, скорости выплат.',
 }
@@ -42,34 +43,34 @@ export default function RatingsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-slate-500 mb-6">
-        <Link href="/" className="hover:text-slate-300">Главная</Link>
+      <div className="flex items-center gap-2 text-sm text-muted mb-6">
+        <Link href="/" className="hover:text-ink">Главная</Link>
         <span>/</span>
-        <span className="text-slate-300">Рейтинг</span>
+        <span className="text-ink-2">Рейтинг</span>
       </div>
 
       <div className="mb-8">
-        <h1 className="section-title text-3xl md:text-4xl text-white mb-3">Полный рейтинг 2026</h1>
-        <p className="text-slate-400 text-lg max-w-2xl">
+        <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Полный рейтинг 2026</h1>
+        <p className="text-muted text-lg max-w-2xl">
           Детальное сравнение всех казино по ключевым параметрам
         </p>
       </div>
 
       {/* Методология */}
-      <div className="glass rounded-2xl border border-purple-900/20 p-5 mb-8">
+      <div className="glass rounded-2xl border border-line p-5 mb-8">
         <div className="flex items-start gap-3">
-          <Info size={18} className="text-purple-400 shrink-0 mt-0.5" />
+          <Info size={18} className="text-accent shrink-0 mt-0.5" />
           <div>
-            <p className="text-white font-600 text-sm mb-1" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+            <p className="text-ink font-600 text-sm mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               Как считается рейтинг
             </p>
-            <p className="text-slate-400 text-xs leading-relaxed">
-              Лицензия и надёжность <span className="text-purple-300">25%</span> · Бонусы{' '}
-              <span className="text-purple-300">20%</span> · Выплаты{' '}
-              <span className="text-purple-300">20%</span> · Игровой ассортимент{' '}
-              <span className="text-purple-300">15%</span> · Мобильность{' '}
-              <span className="text-purple-300">10%</span> · Поддержка{' '}
-              <span className="text-purple-300">10%</span>
+            <p className="text-muted text-xs leading-relaxed">
+              Лицензия и надёжность <span className="text-accent">25%</span> · Бонусы{' '}
+              <span className="text-accent">20%</span> · Выплаты{' '}
+              <span className="text-accent">20%</span> · Игровой ассортимент{' '}
+              <span className="text-accent">15%</span> · Мобильность{' '}
+              <span className="text-accent">10%</span> · Поддержка{' '}
+              <span className="text-accent">10%</span>
             </p>
           </div>
         </div>
@@ -86,8 +87,8 @@ export default function RatingsPage() {
           <Link key={label} href={href}
             className={`px-4 py-2 rounded-xl text-sm font-500 border transition-all ${
               active
-                ? 'bg-purple-700/40 border-purple-500/50 text-white'
-                : 'border-purple-900/30 text-slate-400 hover:text-white hover:bg-white/5'
+                ? 'bg-accent-soft border-line text-ink'
+                : 'border-line text-muted hover:text-ink hover:bg-paper'
             }`}>
             {label}
           </Link>
@@ -100,14 +101,14 @@ export default function RatingsPage() {
           const change = getChange(service.slug)
           return (
             <div key={service.slug}
-              className="glass rounded-2xl border border-purple-900/20 hover:border-purple-700/40 transition-all p-4 md:p-5">
+              className="glass rounded-2xl border border-line hover:border-line-strong transition-all p-4 md:p-5">
               <div className="flex items-center gap-3 md:gap-4">
 
                 {/* Позиция */}
                 <div className="shrink-0 w-9 text-center">
                   {i < 3
                     ? <span className="text-2xl">{medals[i]}</span>
-                    : <span className="text-slate-500 font-700 text-base" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+                    : <span className="text-muted font-700 text-base" style={{ fontFamily: 'var(--font-display)' }}>
                         {i + 1}
                       </span>
                   }
@@ -122,17 +123,17 @@ export default function RatingsPage() {
                 {/* Название + тип + описание */}
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                    <span className="text-white font-700 text-base" style={{ fontFamily: 'Exo 2, sans-serif' }}>
+                    <span className="text-ink font-700 text-base" style={{ fontFamily: 'var(--font-display)' }}>
                       {service.name}
                     </span>
                     {service.badge && (
                       <span className="badge badge-featured text-xs">{service.badge}</span>
                     )}
-                    <span className="text-xs px-2 py-0.5 rounded-full font-500 border bg-purple-900/30 text-purple-300 border-purple-700/30">
+                    <span className="text-xs px-2 py-0.5 rounded-full font-500 border bg-accent-soft text-accent border-line">
                       Казино
                     </span>
                   </div>
-                  <p className="text-slate-500 text-xs truncate hidden sm:block">{service.tagline}</p>
+                  <p className="text-muted text-xs truncate hidden sm:block">{service.tagline}</p>
                 </div>
 
                 {/* Рейтинг */}
@@ -140,17 +141,17 @@ export default function RatingsPage() {
                   <div className="flex items-center gap-1 mb-0.5">
                     {Array.from({ length: 5 }).map((_, j) => (
                       <Star key={j} size={11} className={
-                        j < Math.floor(service.rating) ? 'text-amber-400 fill-amber-400' : 'text-slate-700'
+                        j < Math.floor(service.rating) ? 'text-amber-700 fill-amber-400' : 'text-subtle'
                       } />
                     ))}
-                    <span className="text-amber-400 font-700 text-sm ml-1">{service.rating}</span>
+                    <span className="text-amber-700 font-700 text-sm ml-1">{service.rating}</span>
                   </div>
-                  <p className="text-slate-600 text-xs">{service.reviewCount.toLocaleString('ru')} отзывов</p>
+                  <p className="text-subtle text-xs">{service.reviewCount.toLocaleString('ru')} отзывов</p>
                 </div>
 
                 {/* Бонус */}
                 <div className="shrink-0 hidden md:block max-w-36">
-                  <p className="text-xs text-slate-500 mb-0.5">Бонус</p>
+                  <p className="text-xs text-muted mb-0.5">Бонус</p>
                   <p className="font-600 text-sm leading-snug" style={{ color: service.accentColor }}>
                     {service.mainBonus}
                   </p>
@@ -160,8 +161,8 @@ export default function RatingsPage() {
                 <div className="shrink-0 hidden lg:block">
                   <span className={`text-xs px-2 py-1 rounded-lg ${
                     service.license.includes('ФНС')
-                      ? 'bg-green-900/30 text-green-300 border border-green-700/30'
-                      : 'bg-slate-800/60 text-slate-400 border border-slate-700/40'
+                      ? 'bg-green-50 text-green-700 border border-green-200'
+                      : 'bg-paper-2 text-muted border border-line'
                   }`}>
                     {service.license.includes('ФНС') ? '🇷🇺 ФНС России' : '🌐 Зарубежная'}
                   </span>
@@ -169,24 +170,24 @@ export default function RatingsPage() {
 
                 {/* Мин. депозит */}
                 <div className="shrink-0 hidden lg:block text-center">
-                  <p className="text-xs text-slate-500 mb-0.5">Мин. депозит</p>
-                  <p className="text-white text-sm font-600">{service.minDeposit} ₽</p>
+                  <p className="text-xs text-muted mb-0.5">Мин. депозит</p>
+                  <p className="text-ink text-sm font-600">{service.minDeposit} ₽</p>
                 </div>
 
                 {/* Особенности */}
                 <div className="shrink-0 hidden xl:flex flex-col gap-1 w-28">
                   {service.hasMobileApp && (
-                    <span className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-400 border border-slate-700/40">
+                    <span className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded bg-paper-2 text-muted border border-line">
                       <Smartphone size={10} /> App
                     </span>
                   )}
                   {service.hasFastWithdrawal && (
-                    <span className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded bg-yellow-900/20 text-yellow-400/80 border border-yellow-800/30">
+                    <span className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded bg-yellow-50 text-yellow-700 border border-yellow-200">
                       <Zap size={10} /> Быстрый вывод
                     </span>
                   )}
                   {service.hasCashback && (
-                    <span className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded bg-emerald-900/20 text-emerald-400/80 border border-emerald-800/30">
+                    <span className="flex items-center gap-1 text-xs px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
                       <Coins size={10} /> Кэшбек
                     </span>
                   )}
@@ -194,7 +195,7 @@ export default function RatingsPage() {
 
                 {/* Изменение позиции */}
                 <div className={`shrink-0 hidden md:flex flex-col items-center gap-0.5 w-10 ${
-                  change > 0 ? 'text-emerald-400' : change < 0 ? 'text-red-400' : 'text-slate-600'
+                  change > 0 ? 'text-emerald-700' : change < 0 ? 'text-red-700' : 'text-subtle'
                 }`}>
                   {change > 0
                     ? <><TrendingUp size={14} /><span className="text-xs font-700">+{change}</span></>
@@ -207,7 +208,7 @@ export default function RatingsPage() {
                 {/* Действие */}
                 <div className="shrink-0 flex flex-col sm:flex-row items-center gap-2">
                   <Link href={`/review/${service.slug}`} target="_blank"
-                    className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-400 hover:text-purple-300 transition-colors py-2 px-3 rounded-xl border border-slate-700/40 hover:border-purple-700/40 whitespace-nowrap">
+                    className="hidden sm:inline-flex items-center gap-1 text-xs text-muted hover:text-accent-dark transition-colors py-2 px-3 rounded-xl border border-line hover:border-line-strong whitespace-nowrap">
                     Обзор
                   </Link>
                   <a href={service.refUrl || service.website} target="_blank" rel="nofollow sponsored noopener noreferrer"
@@ -223,10 +224,10 @@ export default function RatingsPage() {
       </div>
 
       {/* Легенда */}
-      <div className="mt-6 glass rounded-xl border border-purple-900/20 p-4 flex flex-wrap gap-4 text-xs text-slate-500">
+      <div className="mt-6 glass rounded-xl border border-line p-4 flex flex-wrap gap-4 text-xs text-muted">
         <span className="flex items-center gap-1.5 ml-auto">
-          <TrendingUp size={12} className="text-emerald-400" /> Рост за месяц &nbsp;
-          <TrendingDown size={12} className="text-red-400" /> Снижение за месяц
+          <TrendingUp size={12} className="text-emerald-700" /> Рост за месяц &nbsp;
+          <TrendingDown size={12} className="text-red-700" /> Снижение за месяц
         </span>
       </div>
     </div>

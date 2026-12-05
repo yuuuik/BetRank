@@ -23,7 +23,7 @@ export function ShowMoreButton({ targetId, total, initial }: ShowMoreButtonProps
       <button
         data-show-more
         onClick={toggle}
-        className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-600 text-purple-300 border border-purple-700/40 hover:border-purple-500/60 hover:text-purple-200 hover:bg-purple-900/20 transition-all"
+        className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-600 text-accent border border-line hover:border-line-strong hover:text-accent-dark hover:bg-paper transition-all"
       >
         Показать ещё {rest} ↓
       </button>
