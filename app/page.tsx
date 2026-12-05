@@ -119,7 +119,7 @@ export default function HomePage() {
             <ul className="px-4 py-2">
               {paymentMethods.map(m => (
                 <li key={m.slug}>
-                  <Link href={`/payment/${m.slug}`} className="block py-1.5 text-sm text-accent hover:underline">{m.name.charAt(0).toUpperCase() + m.name.slice(1)}</Link>
+                  <Link href={`/payment/${m.slug}`} className="block py-1.5 text-sm text-accent hover:underline">{m.name}</Link>
                 </li>
               ))}
             </ul>

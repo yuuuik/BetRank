@@ -79,7 +79,7 @@ export default function SitemapPage() {
       title: 'Способы оплаты',
       icon: <CreditCard size={18} />,
       color: 'text-cyan-700',
-      links: paymentMethods.map(m => ({ href: `/payment/${m.slug}`, label: m.fullName })),
+      links: paymentMethods.map(m => ({ href: `/payment/${m.slug}`, label: `Казино с ${m.withName}` })),
     },
     {
       title: 'Гайды',

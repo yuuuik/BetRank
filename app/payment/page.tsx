@@ -1,68 +1,52 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { paymentMethods } from '@/lib/categories'
-import { services } from '@/lib/data'
-import { ChevronRight, Clock, CreditCard, DollarSign } from 'lucide-react'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
+import { paymentMethods, paymentStats } from '@/lib/payments'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/payment' },
   title: 'Способы оплаты в казино 2026 — пополнение и вывод',
-  description: 'Сравнение способов оплаты в онлайн-казино: СБП, банковская карта, криптовалюта, ЮMoney. Скорость, комиссии, лимиты.',
+  description: 'Сравнение способов оплаты в онлайн-казино для игроков из России: СБП, карта МИР, криптовалюта, ЮMoney. Минимальный депозит, сроки вывода, число казино.',
 }
 
 export default function PaymentPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
+    <div className="max-w-5xl mx-auto px-4 py-8 lg:py-10">
+      <BreadcrumbJsonLd items={[{ name: 'Способы оплаты', path: '/payment' }]} />
+      <nav aria-label="Хлебные крошки" className="text-sm text-muted mb-5">
         <Link href="/" className="hover:text-ink">Главная</Link>
-        <ChevronRight size={13} />
+        <span className="mx-2">/</span>
         <span className="text-ink-2">Способы оплаты</span>
-      </div>
+      </nav>
 
-      <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Способы оплаты в казино</h1>
-      <p className="text-muted text-lg mb-10 max-w-2xl">
-        Выберите удобный способ пополнения и вывода — СБП, карта, крипта или электронный кошелёк.
+      <h1 className="text-2xl md:text-[2rem] mb-2">Способы оплаты в казино</h1>
+      <p className="text-muted max-w-3xl mb-8">
+        Какими способами игроки из России могут пополнить счёт и вывести выигрыш. Цифры посчитаны по казино из нашего рейтинга.
+        Карты Visa и Mastercard российских банков в зарубежных казино не работают — для карт это фактически только МИР.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-5">
-        {paymentMethods.map(method => {
-          const count = services.filter(method.filter).length
+      <div className="grid sm:grid-cols-2 gap-4">
+        {paymentMethods.map(m => {
+          const st = paymentStats(m)
           return (
-            <Link key={method.slug} href={`/payment/${method.slug}`}
-              className="service-card p-6 group hover:scale-[1.01] transition-transform">
-              <div className="flex items-start gap-4">
-                <div className="flex-1 min-w-0">
-                  <h2 className="text-ink font-700 text-xl mb-0.5" style={{ fontFamily: 'var(--font-display)' }}>
-                    {method.name}
-                  </h2>
-                  <p className="text-muted text-sm mb-3">{method.fullName}</p>
-                  <p className="text-muted text-sm leading-relaxed mb-4">{method.description}</p>
-
-                  <div className="flex flex-wrap gap-3 text-sm">
-                    <div className="flex items-center gap-1.5">
-                      <DollarSign size={13} style={{ color: method.color }} />
-                      <span className="text-muted">от</span>
-                      <span className="text-ink font-600">{method.minDeposit}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <Clock size={13} style={{ color: method.color }} />
-                      <span className="text-ink font-600">{method.speed}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <CreditCard size={13} style={{ color: method.color }} />
-                      <span className="text-ink font-600">{method.commission}</span>
-                    </div>
-                  </div>
+            <Link key={m.slug} href={`/payment/${m.slug}`} className="service-card p-5 flex flex-col group">
+              <h2 className="text-xl mb-0.5 group-hover:text-accent">{m.name}</h2>
+              <p className="text-xs text-subtle mb-3">{m.fullName}</p>
+              <p className="text-sm text-muted mb-4">{m.description}</p>
+              <dl className="grid grid-cols-3 gap-3 text-sm mt-auto pt-4 border-t border-line">
+                <div>
+                  <dt className="text-xs text-subtle">Казино</dt>
+                  <dd className="text-ink font-600">{st.count}</dd>
                 </div>
-              </div>
-
-              <div className="flex items-center justify-between mt-5 pt-4 border-t border-line">
-                <span className="text-muted text-sm">{count} казино</span>
-                <span className="text-sm font-600 group-hover:translate-x-1 transition-transform"
-                  style={{ color: method.color }}>
-                  Смотреть →
-                </span>
-              </div>
+                <div>
+                  <dt className="text-xs text-subtle">Депозит от</dt>
+                  <dd className="text-ink font-600">{st.minDeposit} ₽</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-subtle">Вывод</dt>
+                  <dd className="text-ink font-600">{st.payout}</dd>
+                </div>
+              </dl>
             </Link>
           )
         })}

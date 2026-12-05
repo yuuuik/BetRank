@@ -21,7 +21,7 @@ export const services: Service[] = [
     pros: ['100% + 100 фриспинов', 'Быстрые выплаты', 'Кэшбек до 10%', '2000+ слотов'],
     cons: ['Зарубежная лицензия', 'Нет букмекера'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'USDT', icon: '💱', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 150000, time: '1-2 часа' },
     ],
@@ -48,7 +48,7 @@ export const services: Service[] = [
     pros: ['100 FS без депозита', 'Бонус 100%', 'Поддержка на русском', 'Быстрые выплаты'],
     cons: ['Зарубежная лицензия', 'Нет букмекера'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'Bitcoin', icon: '₿', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 150000, time: '1-2 часа' },
     ],
@@ -75,7 +75,7 @@ export const services: Service[] = [
     pros: ['200% + 200 фриспинов', 'Кэшбек до 20%', 'Быстрые выплаты', 'Live-казино'],
     cons: ['Зарубежная лицензия', 'Нет букмекера'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'USDT', icon: '💱', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 150000, time: '1-2 часа' },
     ],
@@ -101,7 +101,7 @@ export const services: Service[] = [
     pros: ['500% до 200 000 ₽ — лучший на рынке', 'Авиатор и 1Win Games', 'Депозит от 100 ₽'],
     cons: ['Вейджер кф от 3.0', 'Зарубежная лицензия'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'USDT', icon: '💱', minDeposit: 100, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 100000, time: '2-4 часа' },
       { name: 'ЮMoney', icon: '💰', minDeposit: 100, maxWithdrawal: 100000, time: '1-24 часа' },
@@ -131,7 +131,7 @@ export const services: Service[] = [
     pros: ['100 FS без депозита', 'Бонус 100%', '12 уровней лояльности', 'Тысячи слотов'],
     cons: ['Зарубежная лицензия', 'Нет букмекера', 'Вейджер x60 на бездеп'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'Bitcoin', icon: '₿', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'ЮMoney', icon: '💰', minDeposit: 100, maxWithdrawal: 100000, time: '1-24 часа' },
     ],
@@ -159,7 +159,7 @@ export const services: Service[] = [
     pros: ['150 FS без депозита', 'Оригинальный дизайн', 'Кэшбек до 15%', 'Быстрые выплаты'],
     cons: ['Зарубежная лицензия', 'Нет букмекера'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'USDT', icon: '💱', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 150000, time: '1-2 часа' },
       { name: 'ЮMoney', icon: '💰', minDeposit: 100, maxWithdrawal: 100000, time: '1-24 часа' },
@@ -187,7 +187,7 @@ export const services: Service[] = [
     pros: ['До 300 000 ₽ пакет', '3000+ слотов', 'Русскоязычные дилеры'],
     cons: ['Зарубежная лицензия', 'Нет букмекера'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'Bitcoin', icon: '₿', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'ЮMoney', icon: '💰', minDeposit: 100, maxWithdrawal: 100000, time: '1-24 часа' },
     ],
@@ -214,7 +214,7 @@ export const services: Service[] = [
     pros: ['Бонус до 50 000 ₽', 'Тысячи слотов', 'Live-казино', 'Работает с 2014'],
     cons: ['Зарубежная лицензия', 'Нет букмекера', 'Вейджер x45'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'USDT', icon: '💱', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'ЮMoney', icon: '💰', minDeposit: 100, maxWithdrawal: 100000, time: '1-24 часа' },
     ],
@@ -241,7 +241,7 @@ export const services: Service[] = [
     pros: ['100% + 100 фриспинов', 'Кэшбек до 15%', 'Быстрые выплаты', 'Live-казино'],
     cons: ['Зарубежная лицензия', 'Нет букмекера'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'USDT', icon: '💱', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 150000, time: '1-2 часа' },
     ],
@@ -269,7 +269,7 @@ export const services: Service[] = [
     pros: ['100 FS без депозита', 'Элегантный дизайн', 'Live-казино', 'Быстрые выплаты'],
     cons: ['Зарубежная лицензия', 'Молодая платформа'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'USDT', icon: '💱', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
     ],
     screenshots: [], faq: [], reviews: [],
@@ -296,7 +296,7 @@ export const services: Service[] = [
     pros: ['100 FS без депозита', 'Aviator', 'Кэшбек до 10%', 'Быстрые выплаты'],
     cons: ['Зарубежная лицензия', 'Нет букмекера'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'Bitcoin', icon: '₿', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 150000, time: '1-2 часа' },
     ],
@@ -324,7 +324,7 @@ export const services: Service[] = [
     pros: ['100 FS без депозита', '150% бонус', 'Быстрые выплаты', 'Кэшбек'],
     cons: ['Зарубежная лицензия', 'Молодая платформа'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'USDT', icon: '💱', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 150000, time: '1-2 часа' },
     ],
@@ -352,7 +352,7 @@ export const services: Service[] = [
     pros: ['100 FS без депозита', '150% бонус', 'Aviator', 'Программа лояльности'],
     cons: ['Зарубежная лицензия', 'Нет букмекера'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'USDT', icon: '💱', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 150000, time: '1-2 часа' },
     ],
@@ -380,7 +380,7 @@ export const services: Service[] = [
     pros: ['100 FS без депозита', '150% бонус', 'Элегантный дизайн', 'Быстрые выплаты'],
     cons: ['Зарубежная лицензия', 'Молодая платформа'],
     paymentMethods: [
-      { name: 'Visa/Mastercard', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
+      { name: 'Карта МИР', icon: '💳', minDeposit: 500, maxWithdrawal: 200000, time: '1-3 дня' },
       { name: 'Bitcoin', icon: '₿', minDeposit: 500, maxWithdrawal: 500000, time: '1-3 часа' },
       { name: 'СБП', icon: '🏦', minDeposit: 300, maxWithdrawal: 150000, time: '1-2 часа' },
     ],
@@ -405,9 +405,9 @@ export const services: Service[] = [
     pros: ['Мгновенные крипто-выплаты', 'Оригинальные игры', 'VIP-программа', 'Признанный мировой бренд'],
     cons: ['Только крипта', 'Нет приветственного бонуса'],
     paymentMethods: [
-      { name: 'Bitcoin', icon: '₿', minDeposit: 100, maxWithdrawal: 10000000, time: 'мгновенно' },
-      { name: 'Ethereum', icon: '⟠', minDeposit: 100, maxWithdrawal: 10000000, time: 'мгновенно' },
-      { name: 'USDT', icon: '💱', minDeposit: 100, maxWithdrawal: 10000000, time: 'мгновенно' },
+      { name: 'Bitcoin', icon: '₿', minDeposit: 100, maxWithdrawal: 10000000, time: '10-60 мин' },
+      { name: 'Ethereum', icon: '⟠', minDeposit: 100, maxWithdrawal: 10000000, time: '10-60 мин' },
+      { name: 'USDT', icon: '💱', minDeposit: 100, maxWithdrawal: 10000000, time: '10-60 мин' },
     ],
     screenshots: [], faq: [], reviews: [],
     featured: true, popular: true, badge: 'ТОП', accentColor: '#00d4a8',

@@ -1,123 +1,148 @@
-import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
-import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { paymentMethods } from '@/lib/categories'
-import { services } from '@/lib/data'
-import { ServiceCard } from '@/components/cards/ServiceCard'
-import { ChevronRight, Clock, CreditCard, DollarSign, HelpCircle } from 'lucide-react'
+import { notFound } from 'next/navigation'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
+import { BrandLogo } from '@/components/ui/BrandLogo'
+import { paymentMethods, getPaymentMethod, casinosFor, methodOf, paymentStats } from '@/lib/payments'
+import { RATING_UPDATED_AT } from '@/lib/site'
 
 interface Props { params: { method: string } }
 
-export async function generateStaticParams() {
+const year = RATING_UPDATED_AT.slice(0, 4)
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
   return paymentMethods.map(m => ({ method: m.slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const method = paymentMethods.find(m => m.slug === params.method)
-  if (!method) return {}
-  return { title: `Казино с ${method.name} 2026`, description: method.metaDesc, alternates: { canonical: `/payment/${params.method}` } }
+export function generateMetadata({ params }: Props): Metadata {
+  const m = getPaymentMethod(params.method)
+  if (!m) return {}
+  return {
+    title: `Казино с ${m.withName} ${year}: депозит и вывод`,
+    description: m.metaDesc,
+    alternates: { canonical: `/payment/${m.slug}` },
+  }
 }
 
 export default function PaymentMethodPage({ params }: Props) {
-  const method = paymentMethods.find(m => m.slug === params.method)
-  if (!method) notFound()
-
-  const filtered = services.filter(method.filter)
+  const m = getPaymentMethod(params.method)
+  if (!m) notFound()
+  const casinos = casinosFor(m)
+  const stats = paymentStats(m)
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      <BreadcrumbJsonLd items={[{ name: 'Способы оплаты', path: '/payment' }, { name: method.name, path: `/payment/${method.slug}` }]} />
-      {method.faqs && method.faqs.length > 0 && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: method.faqs.map(f => ({
-            '@type': 'Question', name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        }) }} />
-      )}
+    <div className="max-w-5xl mx-auto px-4 py-8 lg:py-10">
+      <BreadcrumbJsonLd items={[{ name: 'Способы оплаты', path: '/payment' }, { name: m.name, path: `/payment/${m.slug}` }]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: m.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }) }} />
 
-      <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
+      <nav aria-label="Хлебные крошки" className="text-sm text-muted mb-5">
         <Link href="/" className="hover:text-ink">Главная</Link>
-        <ChevronRight size={13} />
+        <span className="mx-2">/</span>
         <Link href="/payment" className="hover:text-ink">Способы оплаты</Link>
-        <ChevronRight size={13} />
-        <span className="text-ink-2">{method.name}</span>
-      </div>
+        <span className="mx-2">/</span>
+        <span className="text-ink-2">{m.name}</span>
+      </nav>
 
-      <div className="relative overflow-hidden rounded-2xl p-8 mb-10 border"
-        style={{ background: `linear-gradient(135deg, ${method.color}12, ${method.color}04)`, borderColor: `${method.color}25` }}>
-        <h1 className="section-title text-3xl md:text-4xl text-ink mb-2">Казино с {method.name}</h1>
-        <p className="text-muted text-sm mb-3">{method.fullName}</p>
-        <p className="text-muted text-lg max-w-2xl">{method.description}</p>
+      <h1 className="text-2xl md:text-[2rem] mb-2">Казино с {m.withName}</h1>
+      <p className="text-muted max-w-3xl mb-5">{m.description}</p>
 
-        {/* Параметры метода */}
-        <div className="flex flex-wrap gap-4 mt-6">
-          <div className="flex items-center gap-2 text-sm">
-            <DollarSign size={14} style={{ color: method.color }} />
-            <span className="text-muted">Мин. депозит:</span>
-            <span className="text-ink font-600">{method.minDeposit}</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <Clock size={14} style={{ color: method.color }} />
-            <span className="text-muted">Скорость:</span>
-            <span className="text-ink font-600">{method.speed}</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <CreditCard size={14} style={{ color: method.color }} />
-            <span className="text-muted">Комиссия:</span>
-            <span className="text-ink font-600">{method.commission}</span>
-          </div>
+      <dl className="bg-surface border border-line rounded-lg grid grid-cols-3 text-sm mb-8">
+        <div className="px-4 py-3 border-r border-line">
+          <dt className="text-xs text-subtle">Казино в рейтинге</dt>
+          <dd className="text-ink font-600">{stats.count}</dd>
         </div>
-      </div>
-
-      <h2 className="section-title text-2xl text-ink mb-6">
-        {filtered.length > 0 ? `${filtered.length} казино с ${method.name}` : `Казино поддерживающие ${method.name}`}
-      </h2>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-12">
-        {(filtered.length > 0 ? filtered : services.sort((a,b) => b.rating - a.rating).slice(0, 6)).map((service, i) => (
-          <ServiceCard key={service.slug} service={service} rank={i + 1} paymentHighlight={{ icon: method.icon, name: method.name, speed: method.speed, commission: method.commission }} />
-        ))}
-      </div>
-
-      <div className="glass rounded-2xl border border-line p-6 mb-10">
-        <p className="text-muted text-sm leading-relaxed whitespace-pre-line">{method.seoText}</p>
-      </div>
-
-      {/* FAQ */}
-      {method.faqs && method.faqs.length > 0 && (
-        <div className="mb-10">
-          <h2 className="section-title text-2xl text-ink mb-5 flex items-center gap-2">
-            <HelpCircle size={20} className="text-accent" /> Частые вопросы
-          </h2>
-          <div className="space-y-3">
-            {method.faqs.map((faq, i) => (
-              <div key={i} className="glass rounded-xl border border-line p-5">
-                <p className="text-ink font-600 mb-2" style={{ fontFamily: 'var(--font-display)' }}>{faq.q}</p>
-                <p className="text-muted text-sm leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
+        <div className="px-4 py-3 border-r border-line">
+          <dt className="text-xs text-subtle">Депозит от</dt>
+          <dd className="text-ink font-600">{stats.minDeposit} ₽</dd>
         </div>
-      )}
+        <div className="px-4 py-3">
+          <dt className="text-xs text-subtle">Срок вывода</dt>
+          <dd className="text-ink font-600">{stats.payout}</dd>
+        </div>
+      </dl>
 
-      {/* Другие методы */}
-      <div className="mb-10">
-        <h2 className="section-title text-xl text-ink mb-4">Другие способы оплаты</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {paymentMethods.filter(m => m.slug !== params.method).map(m => (
-            <Link key={m.slug} href={`/payment/${m.slug}`}
-              className="service-card p-4 text-center hover:scale-105 transition-transform">
-              <p className="text-ink text-sm font-600" style={{ fontFamily: 'var(--font-display)' }}>{m.name}</p>
-              <p className="text-muted text-xs mt-0.5">{m.speed}</p>
-            </Link>
+      <h2 className="text-xl mb-3">Казино с {m.withName}: лимиты и сроки</h2>
+      <div className="bg-surface border border-line rounded-lg overflow-x-auto mb-3">
+        <table className="w-full text-sm min-w-[560px]">
+          <thead>
+            <tr className="text-left text-xs text-subtle border-b border-line">
+              <th className="px-4 py-2.5 font-500">Казино</th>
+              <th className="px-4 py-2.5 font-500">Депозит от</th>
+              <th className="px-4 py-2.5 font-500">Вывод до</th>
+              <th className="px-4 py-2.5 font-500">Срок вывода</th>
+              <th className="px-4 py-2.5" />
+            </tr>
+          </thead>
+          <tbody>
+            {casinos.map(s => {
+              const p = methodOf(s, m)!
+              return (
+                <tr key={s.slug} className="border-b border-line last:border-b-0">
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-3">
+                      <BrandLogo website={s.website} name={s.name} logo={s.logo} logoUrl={s.logoUrl} accentColor={s.accentColor} size="sm" />
+                      <div>
+                        <Link href={`/review/${s.slug}`} className="font-600 text-ink hover:text-accent">{s.name}</Link>
+                        <span className="block text-xs text-subtle">оценка {s.rating.toFixed(1)}</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 text-ink-2 tabular-nums">{p.minDeposit} ₽</td>
+                  <td className="px-4 py-3 text-ink-2 tabular-nums">{p.maxWithdrawal.toLocaleString('ru-RU')} ₽</td>
+                  <td className="px-4 py-3 text-ink-2">{p.time}</td>
+                  <td className="px-4 py-3 text-right">
+                    <a href={`/go/${s.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
+                      className="btn-neon text-xs px-3 py-1.5">Перейти</a>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-subtle mb-10">
+        Лимиты и сроки — по данным касс казино; набор способов оплаты в кассе может меняться, проверяйте его перед депозитом.
+      </p>
+
+      <section className="info-prose max-w-3xl mb-10">
+        <h2>Как работает оплата {m.withName}</h2>
+        {m.seoText.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
+        {m.slug === 'sbp' || m.slug === 'karta' ? (
+          <p>Подробнее о проверках переводов — в новости <Link href="/news/cb-antidrop-perevody">«ЦБ разрабатывает „Антидроп“»</Link>.</p>
+        ) : null}
+      </section>
+
+      <section className="max-w-3xl mb-10">
+        <h2 className="text-xl mb-3">Частые вопросы</h2>
+        <div className="space-y-4">
+          {m.faqs.map(f => (
+            <div key={f.q}>
+              <h3 className="text-base mb-1">{f.q}</h3>
+              <p className="text-sm text-muted">{f.a}</p>
+            </div>
           ))}
         </div>
-      </div>
+      </section>
 
+      <section>
+        <h2 className="text-lg mb-3">Другие способы оплаты</h2>
+        <ul className="grid sm:grid-cols-3 gap-x-6">
+          {paymentMethods.filter(o => o.slug !== m.slug).map(o => (
+            <li key={o.slug} className="border-b border-line">
+              <Link href={`/payment/${o.slug}`} className="flex items-center justify-between py-2.5 group">
+                <span className="text-ink group-hover:text-accent">Казино с {o.withName}</span>
+                <span className="text-xs text-subtle">{paymentStats(o).count}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }
