@@ -8,21 +8,23 @@
  * со страницами, но визуально это спокойные «газетные» стили.
  */
 :root {
-  --font-display: var(--font-serif), Georgia, serif;
+  --font-display: var(--font-sans), system-ui, sans-serif;
   --font-body: var(--font-sans), system-ui, sans-serif;
-  --paper: #f7f5f0;
-  --paper-2: #efece4;
+  --paper: #f1f2f4;
+  --paper-2: #e8eaed;
   --surface: #ffffff;
-  --ink: #16150f;
-  --ink-2: #33312a;
-  --muted: #5e5a50;
-  --subtle: #8b867a;
-  --line: #e2ddd2;
-  --line-strong: #c9c2b3;
-  --accent: #a4231b;
-  --accent-dark: #7f1a14;
-  --accent-soft: #f6e7e3;
-  --gold: #a86a12;
+  --ink: #1b1d21;
+  --ink-2: #363a41;
+  --muted: #5f6570;
+  --subtle: #8a909a;
+  --line: #e1e4e8;
+  --line-strong: #c6cbd2;
+  --accent: #1556c9;
+  --accent-dark: #0f43a0;
+  --accent-soft: #e8effc;
+  --cta: #1f8a3e;
+  --cta-dark: #17702f;
+  --gold: #b86e00;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,8 +36,8 @@ body {
   background-color: var(--paper);
   color: var(--ink-2);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -44,8 +46,8 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
   color: var(--ink);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 
 ::selection { background: var(--accent-soft); color: var(--accent-dark); }
@@ -63,7 +65,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .service-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 8px;
   transition: border-color .15s ease;
   position: relative;
   overflow: hidden;
@@ -72,8 +74,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* Основная кнопка (историческое имя btn-neon) */
 .btn-neon {
-  background: var(--accent);
-  border: 1px solid var(--accent);
+  background: var(--cta);
+  border: 1px solid var(--cta);
   color: #fff;
   padding: 10px 20px;
   border-radius: 4px;
@@ -87,7 +89,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   align-items: center;
   gap: 6px;
 }
-.btn-neon:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-neon:hover { background: var(--cta-dark); border-color: var(--cta-dark); }
 
 .btn-ghost {
   background: transparent;
@@ -124,11 +126,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-radius: 3px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
-.badge-featured { background: var(--accent-soft); color: var(--accent-dark); }
-.badge-popular { background: #f5ecd9; color: #7a4d0c; }
+.badge-featured { background: #fff3e0; color: #9a4a00; }
+.badge-popular { background: var(--accent-soft); color: var(--accent-dark); }
 
 /* Анимации оставлены минимальными */
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -137,7 +139,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* Полоса оценки */
 .rating-bar { height: 4px; border-radius: 2px; background: var(--paper-2); overflow: hidden; }
-.rating-bar-fill { height: 100%; border-radius: 2px; background: var(--ink); transition: width .6s ease; }
+.rating-bar-fill { height: 100%; border-radius: 2px; background: var(--cta); transition: width .6s ease; }
 
 /* Таблицы */
 .rankings-table { border-collapse: collapse; }
@@ -175,7 +177,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   white-space: nowrap;
 }
 .filter-checkbox:hover { border-color: var(--line-strong); }
-.filter-checkbox.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+.filter-checkbox.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
 
 .section-title {
   font-family: var(--font-display);
@@ -196,3 +198,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   text-transform: uppercase;
   color: var(--accent);
 }
+
+/* Оценка — плашка с числом, как на сайтах-отзовиках */
+.score {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.6em; padding: 3px 6px; border-radius: 6px;
+  background: var(--cta); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.score-mid { background: #6b9a2a; }

@@ -1,16 +1,9 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { Source_Serif_4, Golos_Text } from 'next/font/google'
+import { Golos_Text } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-
-const serif = Source_Serif_4({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '600', '700'],
-  variable: '--font-serif',
-  display: 'swap',
-})
 
 const sans = Golos_Text({
   subsets: ['latin', 'cyrillic'],
@@ -51,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="ru" className={sans.variable}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',

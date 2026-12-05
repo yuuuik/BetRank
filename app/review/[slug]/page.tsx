@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { Star, Check, X, ExternalLink, ChevronRight, Shield, Calendar, CreditCard, Smartphone, Zap, Clock } from 'lucide-react'
 import { services, getBySlug } from '@/lib/data'
 import { BrandLogo } from '@/components/ui/BrandLogo'
-import { SiteScreenshot } from '@/components/ui/SiteScreenshot'
 import { ViewCounter, LiveViewers } from '@/components/widgets/ViewCounter'
 import { NewsWidget } from '@/components/widgets/NewsWidget'
 import { TopWeekWidget } from '@/components/widgets/RatingChange'
@@ -139,36 +138,22 @@ export default function ReviewPage({ params }: Props) {
           {/* ── Main content ── */}
           <div className="lg:col-span-2 flex flex-col gap-6">
 
-            {/* Quick features */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {/* Основные факты */}
+            <dl className="bg-surface border border-line rounded-lg grid grid-cols-2 sm:grid-cols-3 text-sm">
               {[
-                { icon: Calendar,   label: 'Основано',       value: service.founded.toString() },
-                { icon: CreditCard, label: 'Мин. депозит',   value: `${service.minDeposit} ₽` },
-                { icon: Smartphone, label: 'Приложение',     value: service.hasMobileApp ? 'Есть' : 'Нет' },
-                { icon: Zap,        label: 'Live-ставки',    value: service.hasLiveBetting ? 'Есть' : 'Нет' },
-                { icon: Clock,      label: 'Быстрый вывод',  value: service.hasFastWithdrawal ? 'Да' : 'Нет' },
-                { icon: Shield,     label: 'Лицензия',       value: service.license.split(' ')[0] },
-              ].map(({ icon: Icon, label, value }) => (
-                <div key={label} className="glass rounded-xl p-3 flex items-center gap-3">
-                  <Icon size={16} className="text-accent shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-xs text-muted truncate">{label}</p>
-                    <p className="text-sm text-ink font-500 truncate">{value}</p>
-                  </div>
+                { label: 'Основано', value: service.founded.toString() },
+                { label: 'Мин. депозит', value: `${service.minDeposit} ₽` },
+                { label: 'Лицензия', value: service.license },
+                { label: 'Приложение', value: service.hasMobileApp ? 'есть' : 'нет' },
+                { label: 'Быстрый вывод', value: service.hasFastWithdrawal ? 'да' : 'нет' },
+                { label: 'Ставки на спорт', value: service.hasLiveBetting ? 'есть' : 'нет' },
+              ].map(({ label, value }) => (
+                <div key={label} className="px-4 py-3 border-b border-line [&:nth-last-child(-n+2)]:border-b-0 sm:[&:nth-last-child(-n+3)]:border-b-0 min-w-0">
+                  <dt className="text-xs text-subtle">{label}</dt>
+                  <dd className="text-ink font-500 truncate">{value}</dd>
                 </div>
               ))}
-            </div>
-
-            {/* Screenshot */}
-            <SiteScreenshot
-              website={service.website}
-              refUrl={service.refUrl}
-              name={service.name}
-              accentColor={service.accentColor}
-              mainBonus={service.mainBonus}
-              rating={service.rating}
-              license={service.license}
-            />
+            </dl>
 
             {/* Full description */}
             <div className="service-card p-6">

@@ -1,15 +1,11 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
-import { HeroSection } from '@/components/sections/HeroSection'
-import { BestBonusesSection } from '@/components/sections/BestBonusesSection'
-import { ServiceCard } from '@/components/cards/ServiceCard'
-import { GameLogo, ProviderLogo } from '@/components/ui/ProviderLogo'
+import { RatingList } from '@/components/sections/RatingList'
 import { services } from '@/lib/data'
 import { games as allGames } from '@/lib/games'
-import { providers } from '@/lib/providers'
 import { paymentMethods } from '@/lib/categories'
-import { SITE_URL, RATING_UPDATED_AT } from '@/lib/site'
+import { promoCodes } from '@/lib/promos'
+import { SITE_URL, RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
 
 const year = RATING_UPDATED_AT.slice(0, 4)
 
@@ -19,37 +15,34 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
-const sections = [
-  { href: '/casino', title: 'Онлайн-казино', desc: 'Каталог с фильтрами по оплате и бонусам' },
-  { href: '/bonuses', title: 'Бонусы', desc: 'Фриспины, бездепы, кэшбек' },
-  { href: '/promo', title: 'Промокоды', desc: 'Актуальные коды по казино' },
-  { href: '/payment', title: 'Способы оплаты', desc: 'СБП, МИР, ЮMoney, крипта' },
-  { href: '/games', title: 'Игры', desc: 'Слоты, краш-игры, live' },
-  { href: '/guides', title: 'Гайды', desc: 'Как выбрать казино и отыграть бонус' },
+const filters = [
+  { href: '/casino', label: 'Все казино' },
+  { href: '/casino/bez-depozita', label: 'Без депозита' },
+  { href: '/casino/s-bystrim-vivodom', label: 'Быстрый вывод' },
+  { href: '/payment/sbp', label: 'С СБП' },
+  { href: '/casino/s-frispinami', label: 'С фриспинами' },
+  { href: '/casino/s-kriptovaliutoi', label: 'Крипта' },
+  { href: '/casino/bez-verifikacii', label: 'Без верификации' },
 ]
 
-const criteria = [
-  { title: 'Выплаты', desc: 'Сроки вывода на карту, через СБП и в крипте, лимиты и требования верификации.' },
-  { title: 'Бонусы', desc: 'Не размер, а реальность отыгрыша: вейджер, срок, максимальная ставка и лимит вывода.' },
-  { title: 'Оплата', desc: 'Работает ли пополнение и вывод для игроков из России: СБП, МИР, ЮMoney, USDT.' },
-  { title: 'Надёжность', desc: 'Лицензия, возраст проекта, жалобы игроков и то, как площадка их решает.' },
-]
-
-function SectionHead({ title, href, linkLabel }: { title: string; href: string; linkLabel: string }) {
+function SideBlock({ title, href, children }: { title: string; href: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-end justify-between gap-4 mb-6 border-b border-ink pb-3">
-      <h2 className="section-title text-2xl md:text-3xl">{title}</h2>
-      <Link href={href} className="hidden sm:flex items-center gap-1 text-sm text-accent hover:text-accent-dark shrink-0">
-        {linkLabel} <ArrowRight size={14} />
-      </Link>
-    </div>
+    <section className="bg-surface border border-line rounded-lg">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-line">
+        <h2 className="text-base">{title}</h2>
+        <Link href={href} className="text-xs text-accent hover:underline">все</Link>
+      </div>
+      {children}
+    </section>
   )
 }
 
 export default function HomePage() {
   const ranked = [...services].sort((a, b) => b.rating - a.rating)
-  const topCasinos = ranked.slice(0, 6)
-  const popularGames = allGames.filter(g => g.popular || g.isNew).slice(0, 8)
+  const promos = [...promoCodes]
+    .sort((a, b) => (ranked.findIndex(s => s.slug === a.serviceSlug)) - (ranked.findIndex(s => s.slug === b.serviceSlug)))
+    .slice(0, 6)
+  const popularGames = allGames.filter(g => g.popular).slice(0, 8)
 
   return (
     <>
@@ -64,122 +57,89 @@ export default function HomePage() {
         })),
       }) }} />
 
-      <HeroSection />
+      <div className="max-w-7xl mx-auto px-4 py-6 lg:py-8 grid lg:grid-cols-[1fr_300px] gap-6 items-start">
+        <div className="min-w-0">
+          <h1 className="text-2xl md:text-[1.9rem] mb-2">Рейтинг онлайн-казино {year}</h1>
+          <p className="text-sm text-muted mb-4 max-w-3xl">
+            {ranked.length} казино, которые принимают игроков из России. Сравниваем бонусы с учётом вейджера,
+            скорость вывода и способы оплаты. Обновлено {formatRuDate(RATING_UPDATED_AT)}.
+          </p>
 
-      {/* Рубрики */}
-      <nav aria-label="Разделы сайта" className="border-b border-line bg-surface">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-4">
-          {sections.map(s => (
-            <Link key={s.href} href={s.href} className="py-4 border-b lg:border-b-0 border-line group">
-              <span className="block font-600 text-ink group-hover:text-accent">{s.title}</span>
-              <span className="block text-xs text-muted mt-0.5">{s.desc}</span>
-            </Link>
-          ))}
-        </div>
-      </nav>
-
-      {/* Топ казино */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4">
-          <SectionHead title="Лучшие казино по оценке редакции" href="/ratings" linkLabel="Весь рейтинг" />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {topCasinos.map((service, i) => (
-              <ServiceCard key={service.slug} service={service} rank={i + 1} />
+          <nav aria-label="Фильтры рейтинга" className="flex gap-2 overflow-x-auto pb-1 mb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+            {filters.map((f, i) => (
+              <Link key={f.href} href={f.href}
+                className={`filter-checkbox shrink-0 ${i === 0 ? 'active' : ''}`}>
+                {f.label}
+              </Link>
             ))}
-          </div>
-        </div>
-      </section>
+          </nav>
 
-      <BestBonusesSection />
+          <RatingList items={ranked} />
 
-      {/* Методика */}
-      <section className="py-12 bg-surface border-y border-line">
-        <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-14">
-          <div>
-            <p className="kicker mb-3">Методика</p>
-            <h2 className="section-title text-2xl md:text-3xl mb-4">Как мы составляем рейтинг</h2>
-            <p className="text-muted leading-relaxed">
-              Оценка складывается из четырёх групп критериев. Рейтинг пересматривается ежемесячно:
-              если казино меняет условия, меняется и его позиция.
+          {/* SEO-текст */}
+          <article className="prose-editorial mt-10 text-ink-2 max-w-3xl">
+            <h2 className="text-xl mb-3">Как выбрать онлайн-казино</h2>
+            <p>
+              Большой приветственный бонус сам по себе ничего не говорит. Сначала смотрите на вейджер:
+              бонус 100% с отыгрышем x35 обычно выгоднее, чем 500% с отыгрышем x50 и лимитом на вывод.
+              Отдельно проверьте максимальную ставку при отыгрыше и срок действия бонуса — именно на этих
+              условиях чаще всего аннулируют выигрыш.
             </p>
-          </div>
-          <ol className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
-            {criteria.map((c, i) => (
-              <li key={c.title} className="border-t border-ink pt-3">
-                <p className="font-display text-sm text-subtle mb-1 tabular-nums">0{i + 1}</p>
-                <h3 className="text-lg mb-1.5">{c.title}</h3>
-                <p className="text-sm text-muted leading-relaxed">{c.desc}</p>
-              </li>
-            ))}
-          </ol>
+            <p>
+              Второй критерий — вывод денег. Для игроков из России самые удобные варианты сейчас — СБП
+              и карта МИР; Visa и Mastercard российских банков в большинстве казино не работают. Если важна
+              скорость, выбирайте казино, где вывод через СБП занимает часы, а не дни, и заранее пройдите
+              верификацию, чтобы не ждать её при первой выплате.
+            </p>
+            <h2 className="text-xl mb-3 mt-6">Чем отличаются позиции в рейтинге</h2>
+            <p>
+              Оценка складывается из скорости и стабильности выплат, реальной стоимости бонусов, набора способов
+              оплаты, лицензии и работы поддержки. Если казино меняет условия бонуса или начинает задерживать
+              выплаты, его позиция меняется при следующем пересмотре. Подробнее — в разделе{' '}
+              <Link href="/faq">вопросы и ответы</Link>.
+            </p>
+          </article>
         </div>
-      </section>
 
-      {/* Оплата */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4">
-          <SectionHead title="Казино по способу оплаты" href="/payment" linkLabel="Все способы" />
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8">
-            {paymentMethods.slice(0, 8).map(m => (
-              <li key={m.slug} className="border-b border-line">
-                <Link href={`/payment/${m.slug}`} className="flex items-center justify-between py-3 group">
-                  <span className="text-ink group-hover:text-accent">{m.name}</span>
-                  <ArrowRight size={14} className="text-subtle group-hover:text-accent" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Игры и провайдеры */}
-      <section className="pb-12">
-        <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10">
-          <div>
-            <SectionHead title="Популярные игры" href="/games" linkLabel="Все игры" />
-            <ul className="grid sm:grid-cols-2 gap-x-6">
-              {popularGames.map(game => (
-                <li key={game.slug} className="border-b border-line">
-                  <Link href={`/games/${game.slug}`} className="flex items-center gap-3 py-2.5 group">
-                    <GameLogo slug={game.slug} providerSlug={game.providerSlug} name={game.name} fallbackIcon={game.icon} color={game.color} size="xs" />
-                    <span className="flex-1 min-w-0 text-sm text-ink truncate group-hover:text-accent">{game.name}</span>
-                    <span className="text-xs text-subtle tabular-nums">RTP {game.rtp}</span>
+        <aside className="space-y-4 lg:sticky lg:top-20">
+          <SideBlock title="Промокоды" href="/promo">
+            <ul>
+              {promos.map(p => (
+                <li key={p.slug} className="border-b border-line last:border-b-0">
+                  <Link href={`/promo/${p.serviceSlug}`} className="block px-4 py-2.5 hover:bg-paper">
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-600 text-ink">{p.serviceName}</span>
+                      <code className="text-xs px-1.5 py-0.5 rounded bg-paper-2 text-ink-2">{p.code}</code>
+                    </span>
+                    <span className="block text-xs text-muted truncate">{p.amount}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <SectionHead title="Провайдеры" href="/providers" linkLabel="Все провайдеры" />
-            <ul className="grid sm:grid-cols-2 gap-x-6">
-              {providers.slice(0, 8).map(prov => (
-                <li key={prov.slug} className="border-b border-line">
-                  <Link href={`/providers/${prov.slug}`} className="flex items-center gap-3 py-2.5 group">
-                    <ProviderLogo slug={prov.slug} name={prov.name} fallbackIcon={prov.logo} color={prov.color} size="xs" />
-                    <span className="flex-1 min-w-0 text-sm text-ink truncate group-hover:text-accent">{prov.name}</span>
-                    <span className="text-xs text-subtle">{prov.gameCount}+ игр</span>
-                  </Link>
+          </SideBlock>
+
+          <SideBlock title="Казино по способу оплаты" href="/payment">
+            <ul className="px-4 py-2">
+              {paymentMethods.map(m => (
+                <li key={m.slug}>
+                  <Link href={`/payment/${m.slug}`} className="block py-1.5 text-sm text-accent hover:underline">{m.name.charAt(0).toUpperCase() + m.name.slice(1)}</Link>
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-      </section>
+          </SideBlock>
 
-      {/* Telegram */}
-      <section className="pb-16">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between border border-line bg-surface rounded-md p-6">
-            <div>
-              <h2 className="text-xl mb-1">Telegram-канал BetRank</h2>
-              <p className="text-sm text-muted">Новые промокоды и изменения в рейтинге — коротко, без спама.</p>
-            </div>
-            <a href="https://t.me/TOP_10_KASINO" target="_blank" rel="noopener noreferrer" className="btn-ghost shrink-0">
-              Подписаться <ArrowRight size={14} />
-            </a>
-          </div>
-        </div>
-      </section>
+          <SideBlock title="Популярные игры" href="/games">
+            <ul className="px-4 py-2">
+              {popularGames.map(g => (
+                <li key={g.slug} className="flex items-center justify-between py-1.5">
+                  <Link href={`/games/${g.slug}`} className="text-sm text-accent hover:underline truncate">{g.name}</Link>
+                  <span className="text-xs text-subtle tabular-nums shrink-0 ml-2">RTP {g.rtp}</span>
+                </li>
+              ))}
+            </ul>
+          </SideBlock>
+        </aside>
+      </div>
     </>
   )
 }

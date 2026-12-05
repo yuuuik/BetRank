@@ -1,6 +1,6 @@
 import type { Config } from 'tailwindcss'
 
-// Редакционная светлая тема: бумага + чернила + один акцент.
+// Светлая «справочная» тема: белые блоки на сером, синие ссылки, зелёная кнопка действия.
 const config: Config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,14 +10,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: { DEFAULT: '#f7f5f0', 2: '#efece4' },
+        paper: { DEFAULT: '#f1f2f4', 2: '#e8eaed' },
         surface: '#ffffff',
-        ink: { DEFAULT: '#16150f', 2: '#33312a' },
-        muted: '#5e5a50',
-        subtle: '#8b867a',
-        line: { DEFAULT: '#e2ddd2', strong: '#c9c2b3' },
-        accent: { DEFAULT: '#a4231b', dark: '#7f1a14', soft: '#f6e7e3' },
-        gold: '#a86a12',
+        ink: { DEFAULT: '#1b1d21', 2: '#363a41' },
+        muted: '#5f6570',
+        subtle: '#8a909a',
+        line: { DEFAULT: '#e1e4e8', strong: '#c6cbd2' },
+        accent: { DEFAULT: '#1556c9', dark: '#0f43a0', soft: '#e8effc' },
+        cta: { DEFAULT: '#1f8a3e', dark: '#17702f' },
+        gold: '#b86e00',
       },
       fontFamily: {
         display: ['var(--font-display)', 'Georgia', 'serif'],
