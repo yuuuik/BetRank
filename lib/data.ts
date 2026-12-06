@@ -220,6 +220,7 @@ export const services: Service[] = [
     paymentMethods: [
       { name: 'СБП', icon: '🏦', minDeposit: 100, maxWithdrawal: 500000, time: 'до 24 часов' },
       { name: 'Карта МИР', icon: '💳', minDeposit: 100, maxWithdrawal: 500000, time: '1-3 дня' },
+      { name: 'USDT', icon: '💱', minDeposit: 500, time: 'до 1 часа' },
     ],
     screenshots: [], faq: [], reviews: [],
     featured: true, popular: true, badge: 'ТОП', accentColor: '#f43f5e',
@@ -390,6 +391,7 @@ export const services: Service[] = [
       { name: 'СБП', icon: '🏦', minDeposit: 500, maxWithdrawal: 70000, time: 'до 24 часов' },
       { name: 'Карта МИР', icon: '💳', minDeposit: 500, time: '1-5 дней' },
       { name: 'Piastrix', icon: '👛', minDeposit: 500, time: 'до 24 часов' },
+      { name: 'USDT', icon: '💱', minDeposit: 500, time: 'до 1 часа' },
     ],
     screenshots: [], faq: [], reviews: [],
     featured: false, popular: false, badge: undefined, accentColor: '#1e293b',
