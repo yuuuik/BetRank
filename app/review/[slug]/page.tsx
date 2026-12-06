@@ -1,4 +1,5 @@
-import { SITE_URL, RATING_UPDATED_AT } from '@/lib/site'
+import { SITE_URL, RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
+import { PAYMENTS_CHECKED_AT } from '@/lib/data'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -238,13 +239,17 @@ export default function ReviewPage({ params }: Props) {
                         <tr key={pm.name} className="border-b border-line">
                           <td className="py-3 text-sm text-ink">{pm.name}</td>
                           <td className="py-3 text-sm text-ink-2">{pm.minDeposit} ₽</td>
-                          <td className="py-3 text-sm text-ink-2">{pm.maxWithdrawal.toLocaleString()} ₽</td>
+                          <td className="py-3 text-sm text-ink-2">{pm.maxWithdrawal ? `${pm.maxWithdrawal.toLocaleString('ru-RU')} ₽` : '—'}</td>
                           <td className="py-3 text-sm text-green-700">{pm.time}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
+                <p className="text-xs text-subtle mt-3">
+                  По данным обзоров и отзывов игроков на {formatRuDate(PAYMENTS_CHECKED_AT)}. Лимит вывода — в сутки, «—» — данных нет.
+                  Набор способов и суммы в кассе могут меняться, проверяйте их перед депозитом.
+                </p>
               </div>
             )}
 

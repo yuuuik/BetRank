@@ -4,7 +4,7 @@ export interface PaymentMethod {
   name: string
   icon: string
   minDeposit: number
-  maxWithdrawal: number
+  maxWithdrawal?: number
   time: string
 }
 

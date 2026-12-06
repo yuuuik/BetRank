@@ -138,7 +138,8 @@ function toMinutes(t: string, pickMax: boolean): number {
 export function paymentStats(m: PaymentMethodInfo) {
   const list = casinosFor(m).map(s => methodOf(s, m)!).filter(Boolean)
   const minDeposit = Math.min(...list.map(p => p.minDeposit))
-  const fastest = [...list].sort((a, b) => toMinutes(a.time, false) - toMinutes(b.time, false))[0]?.time
+  const fastest = [...list].sort((a, b) =>
+    toMinutes(a.time, false) - toMinutes(b.time, false) || toMinutes(a.time, true) - toMinutes(b.time, true))[0]?.time
   const slowest = [...list].sort((a, b) => toMinutes(b.time, true) - toMinutes(a.time, true))[0]?.time
   const payout = !fastest ? '—' : fastest === slowest ? fastest : `${fastest} … ${slowest}`
   return { count: list.length, minDeposit, payout }

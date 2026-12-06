@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { paymentMethods, getPaymentMethod, casinosFor, methodOf, paymentStats } from '@/lib/payments'
-import { RATING_UPDATED_AT } from '@/lib/site'
+import { RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
+import { PAYMENTS_CHECKED_AT } from '@/lib/data'
 
 interface Props { params: { method: string } }
 
@@ -74,7 +75,7 @@ export default function PaymentMethodPage({ params }: Props) {
             <tr className="text-left text-xs text-subtle border-b border-line">
               <th className="px-4 py-2.5 font-500">Казино</th>
               <th className="px-4 py-2.5 font-500">Депозит от</th>
-              <th className="px-4 py-2.5 font-500">Вывод до</th>
+              <th className="px-4 py-2.5 font-500">Вывод до (сутки)</th>
               <th className="px-4 py-2.5 font-500">Срок вывода</th>
               <th className="px-4 py-2.5" />
             </tr>
@@ -94,7 +95,7 @@ export default function PaymentMethodPage({ params }: Props) {
                     </div>
                   </td>
                   <td className="px-4 py-3 text-ink-2 tabular-nums">{p.minDeposit} ₽</td>
-                  <td className="px-4 py-3 text-ink-2 tabular-nums">{p.maxWithdrawal.toLocaleString('ru-RU')} ₽</td>
+                  <td className="px-4 py-3 text-ink-2 tabular-nums">{p.maxWithdrawal ? `${p.maxWithdrawal.toLocaleString('ru-RU')} ₽` : '—'}</td>
                   <td className="px-4 py-3 text-ink-2">{p.time}</td>
                   <td className="px-4 py-3 text-right">
                     <a href={`/go/${s.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer"
@@ -107,7 +108,8 @@ export default function PaymentMethodPage({ params }: Props) {
         </table>
       </div>
       <p className="text-xs text-subtle mb-10">
-        Лимиты и сроки — по данным касс казино; набор способов оплаты в кассе может меняться, проверяйте его перед депозитом.
+        По данным обзоров и отзывов игроков на {formatRuDate(PAYMENTS_CHECKED_AT)}: указано самое частое значение, лимит вывода — в сутки,
+        «—» — данных нет. Набор способов и суммы в кассе могут меняться, проверяйте их перед депозитом.
       </p>
 
       <section className="info-prose max-w-3xl mb-10">

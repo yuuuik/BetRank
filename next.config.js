@@ -18,6 +18,8 @@ const nextConfig = {
     return [
       { source: '/betting', destination: '/casino', permanent: true },
       { source: '/betting/:slug', destination: '/casino', permanent: true },
+      // удалённая подборка «Казино с лицензией ФНС» (онлайн-казино в РФ не лицензируются)
+      { source: '/casino/s-licenziei', destination: '/casino', permanent: true },
       // дубли игр под разными слагами
       { source: '/games/the-dog-house', destination: '/games/dog-house', permanent: true },
       { source: '/games/white-rabbit-megaways', destination: '/games/white-rabbit', permanent: true },
