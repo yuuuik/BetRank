@@ -3,6 +3,8 @@ import Script from 'next/script'
 import { Golos_Text } from 'next/font/google'
 import './globals.css'
 import { SITE_URL } from '@/lib/site'
+
+const SITE_HOST = new URL(SITE_URL).hostname
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 
@@ -67,17 +69,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         ]) }} />
       </head>
       <body>
+        {/* Счётчики работают только на боевом домене — локальные запуски (localhost) не попадают в Метрику */}
         <Script id="yandex-metrika" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
-          (function(m,e,t,r,i,k,a){
+          if (location.hostname === '${SITE_HOST}') (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();
             for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
             k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
           })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=107271083','ym');
-          ym(107271083,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+          if (location.hostname === '${SITE_HOST}') ym(107271083,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
         ` }} />
         <noscript><div><img src="https://mc.yandex.ru/watch/107271083" style={{position:'absolute',left:'-9999px'}} alt="" /></div></noscript>
-        <Script id="socpublic-visit" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `(function() { var d = document, s = d.createElement('script'), g = 'getElementsByTagName'; s.type = 'text/javascript'; s.charset='UTF-8'; s.async = true; s.src = ('https:' == window.location.protocol ? 'https' : 'http')  + '://socpublic.com/themes/assets/global/scripts/visit_js.js'; var h=d[g]('body')[0]; h.appendChild(s); })();` }} />
+        <Script id="socpublic-visit" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `if (location.hostname === '${SITE_HOST}') (function() { var d = document, s = d.createElement('script'), g = 'getElementsByTagName'; s.type = 'text/javascript'; s.charset='UTF-8'; s.async = true; s.src = ('https:' == window.location.protocol ? 'https' : 'http')  + '://socpublic.com/themes/assets/global/scripts/visit_js.js'; var h=d[g]('body')[0]; h.appendChild(s); })();` }} />
         <Header />
         <main>{children}</main>
         <Footer />
