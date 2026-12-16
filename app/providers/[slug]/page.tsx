@@ -9,6 +9,8 @@ import { BrandLogo } from '@/components/ui/BrandLogo'
 import { ProviderLogo, GameLogo } from '@/components/ui/ProviderLogo'
 import { ChevronRight, ExternalLink, Zap, Star } from 'lucide-react'
 
+import { buildProviderSections } from '@/lib/gameContent'
+
 interface Props { params: { slug: string } }
 
 export async function generateStaticParams() {
@@ -37,6 +39,7 @@ export default function ProviderPage({ params }: Props) {
   const allCasinoSlugs = Array.from(new Set(providerGames.flatMap(g => g.casinoSlugs)))
   const providerCasinos = services.filter(s => allCasinoSlugs.includes(s.slug))
     .sort((a, b) => b.rating - a.rating)
+  const sections = buildProviderSections(provider)
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
@@ -79,6 +82,15 @@ export default function ProviderPage({ params }: Props) {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="space-y-6 mb-10 max-w-4xl">
+        {sections.map(sec => (
+            <section key={sec.h} className="glass rounded-2xl border border-line p-6">
+              <h2 className="section-title text-xl text-ink mb-4">{sec.h}</h2>
+              {sec.paragraphs.map((t, i) => <p key={i} className="text-muted text-sm leading-relaxed mb-3 last:mb-0">{t}</p>)}
+            </section>
+          ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

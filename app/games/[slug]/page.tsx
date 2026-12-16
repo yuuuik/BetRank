@@ -8,6 +8,7 @@ import { BrandLogo } from '@/components/ui/BrandLogo'
 import { GameLogo, ProviderLogo } from '@/components/ui/ProviderLogo'
 import { ChevronRight, HelpCircle, ExternalLink, Star, Zap, TrendingUp } from 'lucide-react'
 import { providers } from '@/lib/providers'
+import { buildGameSections } from '@/lib/gameContent'
 
 interface Props { params: { slug: string } }
 
@@ -52,6 +53,7 @@ export default function GamePage({ params }: Props) {
   const otherGames = games.filter(g => g.slug !== game.slug && g.providerSlug !== game.providerSlug).slice(0, 6)
 
   const provider = providers.find(p => p.slug === game.providerSlug)
+  const sections = buildGameSections(game)
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
@@ -145,6 +147,13 @@ export default function GamePage({ params }: Props) {
             <h2 className="section-title text-xl text-ink mb-4">Об игре {game.name}</h2>
             <p className="text-muted text-sm leading-relaxed whitespace-pre-line">{game.longDesc}</p>
           </div>
+
+          {sections.map(sec => (
+            <section key={sec.h} className="glass rounded-2xl border border-line p-6">
+              <h2 className="section-title text-xl text-ink mb-4">{sec.h}</h2>
+              {sec.paragraphs.map((t, i) => <p key={i} className="text-muted text-sm leading-relaxed mb-3 last:mb-0">{t}</p>)}
+            </section>
+          ))}
 
           {/* Казино где доступна */}
           <div>

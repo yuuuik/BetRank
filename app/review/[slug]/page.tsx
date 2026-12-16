@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Star, Check, X, ExternalLink, ChevronRight, Shield, Calendar, CreditCard, Smartphone, Zap, Clock } from 'lucide-react'
 import { services, getBySlug } from '@/lib/data'
+import { buildReviewContent } from '@/lib/reviewContent'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { NewsWidget } from '@/components/widgets/NewsWidget'
 import { TopWeekWidget } from '@/components/widgets/RatingChange'
@@ -20,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getBySlug(params.slug)
   if (!service) return {}
   return {
-    title: `${service.name} — Обзор, бонусы и отзывы 2026`,
-    description: `Полный обзор ${service.name}: ${service.tagline}. Бонус: ${service.mainBonus}. Рейтинг: ${service.rating}/5.`,
+    title: `${service.name} — обзор казино 2026: бонусы, вывод, отзывы`,
+    description: `Обзор ${service.name}: ${service.mainBonus}, минимальный депозит ${service.minDeposit} ₽, вывод через ${service.paymentMethods.map(p => p.name).slice(0, 3).join(', ')}. Разбор вейджера, лимиты и оценка ${service.rating}/5.`,
     alternates: { canonical: `/review/${params.slug}` },
   }
 }
@@ -47,6 +48,12 @@ export default function ReviewPage({ params }: Props) {
     deposit: 'Бонус на депозит', freespins: 'Фриспины', cashback: 'Кэшбек',
     registration: 'Без депозита', reload: 'Бонус на пополнение',
   }
+  const content = buildReviewContent(service)
+  const tocOrder = ['kratko', 'bonus', 'kassa']
+  const toc = [
+    ...tocOrder.map(id => content.sections.find(sec => sec.id === id)).filter(Boolean),
+    ...content.sections.filter(sec => !tocOrder.includes(sec.id)),
+  ] as typeof content.sections
 
   return (
     <>
@@ -65,6 +72,14 @@ export default function ReviewPage({ params }: Props) {
         dateModified: RATING_UPDATED_AT,
         url: `${SITE_URL}/review/${service.slug}`,
         inLanguage: 'ru-RU',
+      }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: content.faq.map(f => ({
+          '@type': 'Question', name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
       }) }} />
 
       {/* Breadcrumb */}
@@ -146,13 +161,19 @@ export default function ReviewPage({ params }: Props) {
               ))}
             </dl>
 
-            {/* Full description */}
-            <div className="service-card p-6">
-              <h2 className="section-title text-xl text-ink mb-4">Обзор {service.name}</h2>
-              {service.fullDescription.split('\n\n').map((para, i) => (
-                <p key={i} className="text-muted leading-relaxed mb-4 last:mb-0">{para}</p>
-              ))}
-            </div>
+            {/* Содержание */}
+            <nav className="service-card p-5" aria-label="Содержание обзора">
+              <p className="text-ink font-600 text-sm mb-3">Содержание</p>
+              <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm list-decimal list-inside">
+                {toc.map(sec => (
+                  <li key={sec.id}><a href={`#${sec.id}`} className="text-accent hover:underline">{sec.title}</a></li>
+                ))}
+                <li><a href="#faq" className="text-accent hover:underline">Частые вопросы</a></li>
+              </ol>
+            </nav>
+
+            {/* Обзор: первая секция до плюсов/минусов */}
+            {content.sections.slice(0, 1).map(sec => <ReviewSectionBlock key={sec.id} sec={sec} />)}
 
             {/* Pros & Cons */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -188,10 +209,13 @@ export default function ReviewPage({ params }: Props) {
               </div>
             </div>
 
+            {/* Разбор бонуса */}
+            {content.sections.filter(sec => sec.id === 'bonus').map(sec => <ReviewSectionBlock key={sec.id} sec={sec} />)}
+
             {/* Bonuses */}
             {service.bonuses.length > 0 && (
               <div className="service-card p-6">
-                <h2 className="section-title text-xl text-ink mb-5">Бонусы и акции</h2>
+                <h3 className="section-title text-lg text-ink mb-5">Все бонусы и акции {service.name}</h3>
                 <div className="space-y-3">
                   {service.bonuses.map(bonus => (
                     <div key={bonus.title} className="flex items-start gap-4 p-4 rounded-xl"
@@ -220,10 +244,13 @@ export default function ReviewPage({ params }: Props) {
               </div>
             )}
 
+            {/* Касса: текст */}
+            {content.sections.filter(sec => sec.id === 'kassa').map(sec => <ReviewSectionBlock key={sec.id} sec={sec} />)}
+
             {/* Payment methods */}
             {service.paymentMethods.length > 0 && (
               <div className="service-card p-6">
-                <h2 className="section-title text-xl text-ink mb-5">Способы оплаты</h2>
+                <h3 className="section-title text-lg text-ink mb-5">Способы оплаты и лимиты</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[400px]">
                     <thead>
@@ -253,20 +280,20 @@ export default function ReviewPage({ params }: Props) {
               </div>
             )}
 
+            {content.sections.slice(1).filter(sec => sec.id !== 'bonus' && sec.id !== 'kassa').map(sec => <ReviewSectionBlock key={sec.id} sec={sec} />)}
+
             {/* FAQ */}
-            {service.faq.length > 0 && (
-              <div className="service-card p-6">
-                <h2 className="section-title text-xl text-ink mb-5">Частые вопросы о {service.name}</h2>
-                <div className="space-y-4">
-                  {service.faq.map((item, i) => (
-                    <div key={i} className="border-b border-line pb-4 last:border-0 last:pb-0">
-                      <h3 className="text-ink font-600 text-sm mb-2">{item.question}</h3>
-                      <p className="text-muted text-sm leading-relaxed">{item.answer}</p>
-                    </div>
-                  ))}
-                </div>
+            <div id="faq" className="service-card p-6 scroll-mt-24">
+              <h2 className="section-title text-xl text-ink mb-5">Частые вопросы о {service.name}</h2>
+              <div className="space-y-4">
+                {content.faq.map((item, i) => (
+                  <div key={i} className="border-b border-line pb-4 last:border-0 last:pb-0">
+                    <h3 className="text-ink font-600 text-sm mb-2">{item.question}</h3>
+                    <p className="text-muted text-sm leading-relaxed">{item.answer}</p>
+                  </div>
+                ))}
               </div>
-            )}
+            </div>
 
             {/* Reviews */}
             {service.reviews.length > 0 && (
@@ -383,5 +410,28 @@ export default function ReviewPage({ params }: Props) {
         </div>
       </div>
     </>
+  )
+}
+
+function ReviewSectionBlock({ sec }: { sec: import('@/lib/reviewContent').ReviewSection }) {
+  return (
+    <section id={sec.id} className="service-card p-6 scroll-mt-24">
+      <h2 className="section-title text-xl text-ink mb-4">{sec.title}</h2>
+      {sec.paragraphs.map((p, i) => (
+        <p key={i} className="text-muted leading-relaxed mb-4 last:mb-0">{p}</p>
+      ))}
+      {sec.steps && (
+        <ol className="list-decimal pl-5 space-y-2 text-ink-2 text-sm mt-2">
+          {sec.steps.map((st, i) => <li key={i}>{st}</li>)}
+        </ol>
+      )}
+      {sec.bullets && sec.bullets.length > 0 && (
+        <ul className="space-y-2 text-ink-2 text-sm mt-3">
+          {sec.bullets.map((b, i) => (
+            <li key={i} className="flex items-start gap-2"><Check size={14} className="text-green-700 mt-0.5 shrink-0" /> {b}</li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

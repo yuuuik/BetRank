@@ -4,6 +4,7 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { casinoCategories } from '@/lib/categories'
+import { casinoCategoryContent } from '@/lib/categoryContent'
 import { services } from '@/lib/data'
 import { ServiceCard } from '@/components/cards/ServiceCard'
 import { ChevronRight, HelpCircle } from 'lucide-react'
@@ -24,16 +25,18 @@ export default function CasinoCategoryPage({ params }: Props) {
   const cat = casinoCategories.find(c => c.slug === params.slug)
   if (!cat) notFound()
 
-  const filtered = services.filter(cat.filter)
+  const filtered = services.filter(cat.filter).sort((a, b) => b.rating - a.rating)
+  const extra = casinoCategoryContent[cat.slug]
+  const faqs = [...cat.faqs, ...(extra?.faqs ?? [])]
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
       <BreadcrumbJsonLd items={[{ name: 'Казино', path: '/casino' }, { name: cat.h1, path: `/casino/${cat.slug}` }]} />
-      {cat.faqs.length > 0 && (
+      {faqs.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: cat.faqs.map(f => ({
+          mainEntity: faqs.map(f => ({
             '@type': 'Question', name: f.q,
             acceptedAnswer: { '@type': 'Answer', text: f.a },
           })),
@@ -86,14 +89,22 @@ export default function CasinoCategoryPage({ params }: Props) {
         </div>
       )}
 
+      {/* Развёрнутый текст */}
+      {extra?.sections.map(sec => (
+        <section key={sec.h} className="mb-8 max-w-3xl">
+          <h2 className="section-title text-2xl text-ink mb-3">{sec.h}</h2>
+          <p className="text-muted leading-relaxed">{sec.text}</p>
+        </section>
+      ))}
+
       {/* FAQ */}
-      {cat.faqs.length > 0 && (
+      {faqs.length > 0 && (
         <div className="mb-12">
           <h2 className="section-title text-2xl text-ink mb-6 flex items-center gap-2">
             <HelpCircle size={22} className="text-accent" /> Частые вопросы
           </h2>
           <div className="space-y-3">
-            {cat.faqs.map((faq, i) => (
+            {faqs.map((faq, i) => (
               <div key={i} className="glass rounded-xl border border-line p-5">
                 <p className="text-ink font-600 mb-2" style={{ fontFamily: 'var(--font-display)' }}>
                   {faq.q}

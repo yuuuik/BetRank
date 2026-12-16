@@ -80,7 +80,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           if (location.hostname === '${SITE_HOST}') ym(107271083,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
         ` }} />
         <noscript><div><img src="https://mc.yandex.ru/watch/107271083" style={{position:'absolute',left:'-9999px'}} alt="" /></div></noscript>
-        <Script id="socpublic-visit" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `if (location.hostname === '${SITE_HOST}') (function() { var d = document, s = d.createElement('script'), g = 'getElementsByTagName'; s.type = 'text/javascript'; s.charset='UTF-8'; s.async = true; s.src = ('https:' == window.location.protocol ? 'https' : 'http')  + '://socpublic.com/themes/assets/global/scripts/visit_js.js'; var h=d[g]('body')[0]; h.appendChild(s); })();` }} />
         <Header />
         <main>{children}</main>
         <Footer />

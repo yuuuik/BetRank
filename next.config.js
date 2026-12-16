@@ -18,8 +18,14 @@ const nextConfig = {
     return [
       { source: '/betting', destination: '/casino', permanent: true },
       { source: '/betting/:slug', destination: '/casino', permanent: true },
-      // удалённая подборка «Казино с лицензией ФНС» (онлайн-казино в РФ не лицензируются)
-      { source: '/casino/s-licenziei', destination: '/casino', permanent: true },
+      // подборки, удалённые при редизайне: ведём на ближайшую по смыслу страницу
+      { source: '/casino/legalnye', destination: '/casino/s-licenziei', permanent: true },
+      { source: '/casino/s-mobilnim-prilozheniem', destination: '/casino', permanent: true },
+      { source: '/casino/s-laiv-stavkami', destination: '/casino', permanent: true },
+      { source: '/casino/s-fribet', destination: '/bonuses', permanent: true },
+      // опечатка в ссылках на ЮMoney, по которой шли переходы
+      { source: '/payment/yumoney', destination: '/payment/yuimoney', permanent: true },
+      { source: '/payment/umoney', destination: '/payment/yuimoney', permanent: true },
       // дубли игр под разными слагами
       { source: '/games/the-dog-house', destination: '/games/dog-house', permanent: true },
       { source: '/games/white-rabbit-megaways', destination: '/games/white-rabbit', permanent: true },

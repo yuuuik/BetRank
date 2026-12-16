@@ -23,6 +23,7 @@ const filters = [
   { href: '/casino/s-frispinami', label: 'С фриспинами' },
   { href: '/casino/s-kriptovaliutoi', label: 'Крипта' },
   { href: '/casino/bez-verifikacii', label: 'Без верификации' },
+  { href: '/casino/s-licenziei', label: 'С лицензией' },
 ]
 
 function SideBlock({ title, href, children }: { title: string; href: string; children: React.ReactNode }) {

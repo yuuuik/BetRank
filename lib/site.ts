@@ -1,5 +1,5 @@
 // Общие настройки сайта. Домен и дату обновления меняем здесь, а не по всему коду.
-export const SITE_URL = 'https://betrank.vercel.app'
+export const SITE_URL = 'https://www.betrank.win'
 export const SITE_NAME = 'BetRank'
 
 // Дата последней ручной проверки рейтинга (YYYY-MM-DD). Обновляйте при пересмотре данных.

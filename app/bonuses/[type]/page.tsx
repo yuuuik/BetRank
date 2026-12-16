@@ -3,6 +3,8 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { bonusCategories } from '@/lib/categories'
+import { bonusCategoryContent } from '@/lib/categoryContent'
+import { wagerNumber } from '@/lib/reviewContent'
 import { services } from '@/lib/data'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { ChevronRight, ExternalLink } from 'lucide-react'
@@ -29,8 +31,24 @@ export default function BonusTypePage({ params }: Props) {
       .map(b => ({ ...b, service: s }))
   )
 
+  const extra = bonusCategoryContent[cat.slug]
+  const faqs = extra?.faqs ?? []
+  const withWager = bonuses.map(b => ({ b, w: wagerNumber(b.wagering) })).filter((x): x is { b: typeof bonuses[number]; w: number } => x.w !== null)
+  const best = [...withWager].sort((x, y) => x.w - y.w)[0]
+  const avgW = withWager.length ? Math.round(withWager.reduce((a, x) => a + x.w, 0) / withWager.length) : null
+  const summary = bonuses.length > 0 && best && avgW
+    ? `Сейчас в рейтинге ${bonuses.length} таких предложений от ${new Set(bonuses.map(b => b.service.slug)).size} казино. Средний вейджер — x${avgW}. Самые мягкие условия отыгрыша у ${best.b.service.name}: ${best.b.amount}, вейджер ${best.b.wagering}, срок ${best.b.validDays} дн.`
+    : ''
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
+      {faqs.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        }) }} />
+      )}
       <BreadcrumbJsonLd items={[{ name: 'Бонусы', path: '/bonuses' }, { name: cat.h1, path: `/bonuses/${cat.slug}` }]} />
       <div className="flex items-center gap-1.5 text-sm text-muted mb-6 flex-wrap">
         <Link href="/" className="hover:text-ink">Главная</Link>
@@ -52,6 +70,7 @@ export default function BonusTypePage({ params }: Props) {
 
       <div className="glass rounded-2xl border border-line p-6 mb-10">
         <p className="text-muted text-sm leading-relaxed">{cat.seoText}</p>
+        {summary && <p className="text-ink-2 text-sm leading-relaxed mt-3">{summary}</p>}
       </div>
 
       <div className="space-y-3 mb-12">
@@ -87,6 +106,28 @@ export default function BonusTypePage({ params }: Props) {
           </div>
         ))}
       </div>
+
+      {/* Развёрнутый текст */}
+      {extra?.sections.map(sec => (
+        <section key={sec.h} className="mb-8 max-w-3xl">
+          <h2 className="section-title text-2xl text-ink mb-3">{sec.h}</h2>
+          <p className="text-muted leading-relaxed">{sec.text}</p>
+        </section>
+      ))}
+
+      {faqs.length > 0 && (
+        <div className="mb-12 max-w-3xl">
+          <h2 className="section-title text-2xl text-ink mb-5">Частые вопросы</h2>
+          <div className="space-y-3">
+            {faqs.map((f, i) => (
+              <div key={i} className="glass rounded-xl border border-line p-5">
+                <h3 className="text-ink font-600 mb-2">{f.q}</h3>
+                <p className="text-muted text-sm leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Другие типы бонусов */}
       <div className="mb-10">
