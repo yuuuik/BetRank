@@ -8,7 +8,7 @@ import { Map, Gamepad2, Gift, Star, Sword, Cpu, CreditCard, BookOpen, Newspaper,
 
 export const metadata: Metadata = {
   alternates: { canonical: '/sitemap' },
-  title: 'Карта сайта BetRank',
+  title: 'Карта сайта',
   description: 'Карта сайта BetRank — все разделы и страницы. Казино, бонусы, обзоры, игры, провайдеры, способы оплаты.',
 }
 

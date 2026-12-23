@@ -9,11 +9,12 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false)
   return (
     <div className="border-b border-line last:border-0">
-      <button onClick={() => setOpen(!open)} className="w-full text-left py-4 flex items-start justify-between gap-4 group">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="w-full text-left py-4 flex items-start justify-between gap-4 group">
         <span className="text-ink font-500 text-sm group-hover:text-accent transition-colors">{q}</span>
         <ChevronDown size={16} className={`text-accent shrink-0 transition-transform mt-0.5 ${open ? 'rotate-180' : ''}`} />
       </button>
-      {open && <p className="text-muted text-sm leading-relaxed pb-4">{a}</p>}
+      {/* ответ всегда есть в HTML, чтобы его видели поисковики */}
+      <p className={`text-muted text-sm leading-relaxed pb-4 ${open ? '' : 'hidden'}`}>{a}</p>
     </div>
   )
 }
@@ -28,7 +29,7 @@ export default function FAQPage() {
       </div>
       <div className="mb-10">
         <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Часто задаваемые вопросы</h1>
-        <p className="text-muted text-lg">Ответы на самые популярные вопросы об онлайн-казино, букмекерах и бонусах</p>
+        <p className="text-muted text-lg">Ответы на самые популярные вопросы об онлайн-казино, выплатах и бонусах</p>
       </div>
 
       <div className="space-y-6">

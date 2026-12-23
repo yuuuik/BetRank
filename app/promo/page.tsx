@@ -4,11 +4,11 @@ import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { promoCodes } from '@/lib/promos'
 import { services } from '@/lib/data'
-import { RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
+import { RATING_UPDATED_AT, formatRuDate, YEAR } from '@/lib/site'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/promo' },
-  title: 'Промокоды казино 2026: рабочие коды и бонусы без кода',
+  title: `Промокоды казино ${YEAR}: рабочие коды и бонусы без кода`,
   description: 'Проверили промокоды онлайн-казино: рабочих публичных кодов сейчас нет. Какие бонусы доступны без промокода — размер, вейджер и минимальный депозит.',
 }
 
@@ -26,7 +26,7 @@ export default function PromoIndexPage() {
         <span className="text-ink-2">Промокоды</span>
       </nav>
 
-      <h1 className="text-2xl md:text-[2rem] mb-2">Промокоды казино 2026</h1>
+      <h1 className="text-2xl md:text-[2rem] mb-2">Промокоды казино {YEAR}</h1>
       <p className="text-muted max-w-3xl mb-2">
         Мы проверили промокоды казино из рейтинга: действующих публичных кодов сейчас нет. Это не страшно —
         приветственные бонусы у этих казино начисляются без промокода. Ниже — что можно получить при регистрации.

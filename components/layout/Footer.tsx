@@ -5,20 +5,29 @@ const footerLinks = {
   'Казино': [
     { href: '/casino', label: 'Все казино' },
     { href: '/ratings', label: 'Топ рейтинг' },
-    { href: '/bonuses', label: 'Бонусы' },
+    { href: '/casino/s-licenziei', label: 'С лицензией' },
+    { href: '/casino/s-bystrim-vivodom', label: 'С быстрым выводом' },
+    { href: '/casino/bez-verifikacii', label: 'Без верификации' },
+    { href: '/casino/s-kriptovaliutoi', label: 'С криптовалютой' },
+    { href: '/payment/sbp', label: 'С оплатой через СБП' },
+  ],
+  'Обзоры': [
+    { href: '/reviews', label: 'Все обзоры' },
+    { href: '/review/riobet', label: 'RioBet' },
     { href: '/review/vavada', label: 'Vavada' },
     { href: '/review/1win', label: '1Win' },
     { href: '/review/jozz', label: 'Jozz Casino' },
     { href: '/review/rox', label: 'ROX Casino' },
+    { href: '/compare', label: 'Сравнение казино' },
   ],
   'Бонусы': [
+    { href: '/bonuses', label: 'Все бонусы' },
     { href: '/bonuses/bez-depozita', label: 'Без депозита' },
     { href: '/bonuses/frispiny', label: 'Фриспины' },
     { href: '/bonuses/na-depozit', label: 'На депозит' },
     { href: '/bonuses/keshbek', label: 'Кэшбек' },
   ],
   'Информация': [
-    { href: '/reviews', label: 'Обзоры' },
     { href: '/news', label: 'Новости' },
     { href: '/guides', label: 'Гайды' },
     { href: '/faq', label: 'FAQ' },
@@ -38,7 +47,7 @@ export function Footer() {
   return (
     <footer className="border-t border-ink bg-surface mt-8">
       <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-8 mb-12">
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <span className="font-display text-2xl font-700 tracking-tight text-ink">Bet<span className="text-accent">Rank</span></span>

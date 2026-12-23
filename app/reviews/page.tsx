@@ -1,3 +1,4 @@
+import { YEAR } from '@/lib/site'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Star, ArrowRight } from 'lucide-react'
@@ -6,8 +7,8 @@ import { BrandLogo } from '@/components/ui/BrandLogo'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/reviews' },
-  title: 'Обзоры казино и букмекеров 2026 — Подробный анализ',
-  description: 'Подробные обзоры онлайн-казино и букмекерских контор. Анализ бонусов, выплат, поддержки и игрового ассортимента.',
+  title: `Обзоры онлайн-казино ${YEAR}: бонусы, вейджер, вывод`,
+  description: 'Подробные обзоры онлайн-казино. Анализ бонусов, выплат, поддержки и игрового ассортимента.',
 }
 
 export default function ReviewsPage() {

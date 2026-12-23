@@ -1,4 +1,4 @@
-import { SITE_URL, RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
+import { SITE_URL, RATING_UPDATED_AT, CONTENT_UPDATED_AT, YEAR, formatRuDate } from '@/lib/site'
 import { PAYMENTS_CHECKED_AT } from '@/lib/data'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { Metadata } from 'next'
@@ -6,7 +6,8 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { Star, Check, X, ExternalLink, ChevronRight, Shield, Calendar, CreditCard, Smartphone, Zap, Clock } from 'lucide-react'
 import { services, getBySlug } from '@/lib/data'
-import { buildReviewContent } from '@/lib/reviewContent'
+import { buildReviewContent, nameWithRu, plural, timeRank } from '@/lib/reviewContent'
+import { compareWith } from '@/lib/compare'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { NewsWidget } from '@/components/widgets/NewsWidget'
 import { TopWeekWidget } from '@/components/widgets/RatingChange'
@@ -21,8 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getBySlug(params.slug)
   if (!service) return {}
   return {
-    title: `${service.name} — обзор казино 2026: бонусы, вывод, отзывы`,
-    description: `Обзор ${service.name}: ${service.mainBonus}, минимальный депозит ${service.minDeposit} ₽, вывод через ${service.paymentMethods.map(p => p.name).slice(0, 3).join(', ')}. Разбор вейджера, лимиты и оценка ${service.rating}/5.`,
+    title: `${nameWithRu(service)} — обзор казино ${YEAR}: бонусы и вывод`,
+    description: `Обзор ${nameWithRu(service)}: ${service.mainBonus}, минимальный депозит ${service.minDeposit} ₽, вывод через ${service.paymentMethods.map(p => p.name).slice(0, 3).join(', ')}. Разбор вейджера, лимиты и оценка ${service.rating}/5.`,
     alternates: { canonical: `/review/${params.slug}` },
   }
 }
@@ -49,6 +50,8 @@ export default function ReviewPage({ params }: Props) {
     registration: 'Без депозита', reload: 'Бонус на пополнение',
   }
   const content = buildReviewContent(service)
+  const fastest = [...service.paymentMethods].sort((x, y) => timeRank(x.time) - timeRank(y.time))[0]
+  const comparisons = compareWith(service.slug)
   const tocOrder = ['kratko', 'bonus', 'kassa']
   const toc = [
     ...tocOrder.map(id => content.sections.find(sec => sec.id === id)).filter(Boolean),
@@ -69,7 +72,7 @@ export default function ReviewPage({ params }: Props) {
         author: { '@type': 'Organization', name: 'BetRank' },
         reviewRating: { '@type': 'Rating', ratingValue: service.rating, bestRating: 5, worstRating: 1 },
         datePublished: RATING_UPDATED_AT,
-        dateModified: RATING_UPDATED_AT,
+        dateModified: CONTENT_UPDATED_AT.reviews,
         url: `${SITE_URL}/review/${service.slug}`,
         inLanguage: 'ru-RU',
       }) }} />
@@ -108,7 +111,7 @@ export default function ReviewPage({ params }: Props) {
             />
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-3 mb-2">
-                <h1 className="section-title text-3xl md:text-4xl text-ink">{service.name}</h1>
+                <h1 className="section-title text-3xl md:text-4xl text-ink">Обзор {service.name}</h1>
                 {service.badge && <span className="badge badge-featured">{service.badge}</span>}
               </div>
               <p className="text-muted text-lg mb-3">{service.tagline}</p>
@@ -151,8 +154,8 @@ export default function ReviewPage({ params }: Props) {
                 { label: 'Мин. депозит', value: `${service.minDeposit} ₽` },
                 { label: 'Лицензия', value: service.license },
                 { label: 'Приложение', value: service.hasMobileApp ? 'есть' : 'нет' },
-                { label: 'Быстрый вывод', value: service.hasFastWithdrawal ? 'да' : 'нет' },
-                { label: 'Ставки на спорт', value: service.hasLiveBetting ? 'есть' : 'нет' },
+                { label: 'Быстрее всего выводит', value: `${fastest.name}, ${fastest.time}` },
+                { label: 'Способов оплаты', value: String(service.paymentMethods.length) },
               ].map(({ label, value }) => (
                 <div key={label} className="px-4 py-3 border-b border-line [&:nth-last-child(-n+2)]:border-b-0 sm:[&:nth-last-child(-n+3)]:border-b-0 min-w-0">
                   <dt className="text-xs text-subtle">{label}</dt>
@@ -235,7 +238,7 @@ export default function ReviewPage({ params }: Props) {
                         <div className="flex flex-wrap gap-3 mt-2 text-xs text-muted">
                           <span><strong className="text-ink-2">{bonus.amount}</strong></span>
                           <span><strong className="text-ink-2">{bonus.wagering}</strong></span>
-                          {bonus.validDays > 0 && <span>{bonus.validDays} дней</span>}
+                          {bonus.validDays > 0 && <span>{bonus.validDays} {plural(bonus.validDays, 'день', 'дня', 'дней')}</span>}
                         </div>
                       </div>
                     </div>
@@ -294,6 +297,19 @@ export default function ReviewPage({ params }: Props) {
                 ))}
               </div>
             </div>
+
+            {comparisons.length > 0 && (
+              <div className="service-card p-6">
+                <h2 className="section-title text-xl text-ink mb-4">Сравнить {service.name} с другими казино</h2>
+                <div className="flex flex-wrap gap-2">
+                  {comparisons.map(pair => (
+                    <Link key={pair} href={`/compare/${pair}`} className="px-3 py-2 rounded-xl text-sm border border-line text-muted hover:text-ink hover:border-line-strong transition-all">
+                      {pair.split('-vs-').map(x => getBySlug(x)!.name).join(' или ')}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Reviews */}
             {service.reviews.length > 0 && (
@@ -359,6 +375,7 @@ export default function ReviewPage({ params }: Props) {
                   Играть сейчас <ExternalLink size={14} />
                 </a>
                 <p className="text-center text-xs text-muted">Минимальный депозит: {service.minDeposit} ₽</p>
+                <p className="text-center text-xs mt-2"><Link href={`/promo/${service.slug}`} className="text-accent hover:underline">Есть ли промокод {service.name}</Link></p>
 
                 <div className="mt-4 space-y-2 border-t border-line pt-4">
                   {[
@@ -373,28 +390,6 @@ export default function ReviewPage({ params }: Props) {
                     </div>
                   ))}
                 </div>
-              </div>
-
-              {/* Rating breakdown */}
-              <div className="service-card p-5">
-                <h3 className="text-ink font-700 mb-4" style={{fontFamily: 'var(--font-display)'}}>Детальная оценка</h3>
-                {[
-                  { label: 'Надёжность', value: +(service.rating * 0.95).toFixed(1) },
-                  { label: 'Бонусы',     value: +(service.rating * 0.90).toFixed(1) },
-                  { label: 'Выплаты',    value: +(service.hasFastWithdrawal ? service.rating : service.rating * 0.8).toFixed(1) },
-                  { label: 'Поддержка',  value: +(service.rating * 0.92).toFixed(1) },
-                  { label: 'Мобильность',value: +(service.hasMobileApp ? service.rating : service.rating * 0.7).toFixed(1) },
-                ].map(({ label, value }) => (
-                  <div key={label} className="mb-3 last:mb-0">
-                    <div className="flex justify-between text-xs mb-1">
-                      <span className="text-muted">{label}</span>
-                      <span className="text-ink font-500">{value}</span>
-                    </div>
-                    <div className="rating-bar">
-                      <div className="rating-bar-fill" style={{width:`${(value/5)*100}%`}} />
-                    </div>
-                  </div>
-                ))}
               </div>
 
               {/* Топ недели */}
@@ -432,6 +427,7 @@ function ReviewSectionBlock({ sec }: { sec: import('@/lib/reviewContent').Review
           ))}
         </ul>
       )}
+      {sec.outro?.map((p, i) => <p key={i} className="text-muted leading-relaxed mt-4">{p}</p>)}
     </section>
   )
 }

@@ -45,6 +45,7 @@ export interface Service {
   bonuses: BonusOffer[]
   hasLiveBetting: boolean
   hasMobileApp: boolean
+  /** СБП до 4 часов; если СБП нет — любой способ до часа. Держим в соответствии с paymentMethods */
   hasFastWithdrawal: boolean
   minDeposit: number
   hasFreeSpins: boolean

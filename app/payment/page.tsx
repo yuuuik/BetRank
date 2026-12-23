@@ -1,3 +1,4 @@
+import { YEAR } from '@/lib/site'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
@@ -5,7 +6,7 @@ import { paymentMethods, paymentStats } from '@/lib/payments'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/payment' },
-  title: 'Способы оплаты в казино 2026 — пополнение и вывод',
+  title: `Способы оплаты в казино ${YEAR} — пополнение и вывод`,
   description: 'Сравнение способов оплаты в онлайн-казино для игроков из России: СБП, карта МИР, криптовалюта, ЮMoney. Минимальный депозит, сроки вывода, число казино.',
 }
 

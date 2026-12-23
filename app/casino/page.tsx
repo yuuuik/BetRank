@@ -1,3 +1,4 @@
+import { YEAR } from '@/lib/site'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { FilteredCatalog } from '@/components/filters/FilteredCatalog'
@@ -5,7 +6,7 @@ import { getCasinos } from '@/lib/data'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/casino' },
-  title: 'Лучшие онлайн-казино 2026 — Рейтинг и обзоры',
+  title: `Лучшие онлайн-казино ${YEAR} — Рейтинг и обзоры`,
   description: 'Топ онлайн-казино с лицензией: обзоры, бонусы, отзывы. Сравните казино по бонусам, выплатам и надёжности. Только проверенные платформы.',
 }
 
@@ -29,7 +30,7 @@ export default function CasinoPage() {
       </div>
 
       <div className="mb-6">
-        <h1 className="text-2xl md:text-[1.9rem] mb-2">Лучшие онлайн-казино 2026</h1>
+        <h1 className="text-2xl md:text-[1.9rem] mb-2">Лучшие онлайн-казино {YEAR}</h1>
         <p className="text-muted text-sm max-w-3xl">{casinos.length} казино с лицензией, которые принимают игроков из России. Используйте поиск и фильтры, чтобы подобрать казино по бонусу и способу оплаты.</p>
       </div>
 

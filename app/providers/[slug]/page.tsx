@@ -10,6 +10,7 @@ import { ProviderLogo, GameLogo } from '@/components/ui/ProviderLogo'
 import { ChevronRight, ExternalLink, Zap, Star } from 'lucide-react'
 
 import { buildProviderSections } from '@/lib/gameContent'
+import { YEAR, withYear } from '@/lib/site'
 
 interface Props { params: { slug: string } }
 
@@ -21,10 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const provider = getProviderBySlug(params.slug)
   if (!provider) return {}
   return {
-    title: `${provider.name} — Игры и казино 2026`,
+    title: `${provider.name} — Игры и казино ${YEAR}`,
     description: provider.metaDesc.length < 110
-      ? `${provider.metaDesc} Список слотов, RTP и казино, где играть.`
-      : provider.metaDesc,
+      ? `${withYear(provider.metaDesc)} Список слотов, RTP и казино, где играть.`
+      : withYear(provider.metaDesc),
     alternates: { canonical: `/providers/${params.slug}` },
   }
 }

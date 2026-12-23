@@ -9,6 +9,7 @@ import { GameLogo, ProviderLogo } from '@/components/ui/ProviderLogo'
 import { ChevronRight, HelpCircle, ExternalLink, Star, Zap, TrendingUp } from 'lucide-react'
 import { providers } from '@/lib/providers'
 import { buildGameSections } from '@/lib/gameContent'
+import { YEAR, withYear } from '@/lib/site'
 
 interface Props { params: { slug: string } }
 
@@ -19,18 +20,19 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGameBySlug(params.slug)
   if (!game) return {}
-  const description = game.metaDesc.length < 110
-    ? `${game.metaDesc} Правила, демо-режим и казино, где играть на деньги.`
-    : game.metaDesc
+  const metaDesc = withYear(game.metaDesc)
+  const description = metaDesc.length < 110
+    ? `${metaDesc} Правила, демо-режим и казино, где играть на деньги.`
+    : metaDesc
   return {
     // если у разных провайдеров игра с одинаковым названием — добавляем провайдера в title
     title: games.filter(g => g.name === game.name).length > 1
-      ? `${game.name} (${game.provider}) — играть онлайн 2026`
-      : `${game.name} — играть онлайн 2026`,
+      ? `${game.name} (${game.provider}) — играть онлайн ${YEAR}`
+      : `${game.name} — играть онлайн ${YEAR}`,
     description,
     alternates: { canonical: `/games/${params.slug}` },
     openGraph: {
-      type: 'article', locale: 'ru_RU', siteName: 'BetRank',
+      type: 'article', locale: 'ru_RU', siteName: 'BetRank', url: './',
       title: `${game.name} — играть онлайн`, description,
       images: [{ url: `/img/games/${game.slug}.webp`, width: 400, height: 225, alt: game.name }],
     },

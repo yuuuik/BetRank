@@ -1,5 +1,6 @@
 import { Service, BonusOffer, PaymentMethod } from '@/types'
 import { services } from '@/lib/data'
+import { YEAR } from '@/lib/site'
 
 // Развёрнутый текст обзора казино. Все цифры берутся из lib/data.ts и сравниваются
 // с остальными площадками рейтинга — поэтому каждый обзор получается своим, без выдуманных фактов.
@@ -10,6 +11,8 @@ export interface ReviewSection {
   paragraphs: string[]
   bullets?: string[]
   steps?: string[]
+  /** абзацы после списка */
+  outro?: string[]
 }
 
 export interface ReviewContent {
@@ -17,16 +20,28 @@ export interface ReviewContent {
   faq: { question: string; answer: string }[]
 }
 
-const CURRENT_YEAR = 2026
+const CURRENT_YEAR = Number(YEAR)
 
-const rub = (n: number) => `${n.toLocaleString('ru-RU')} ₽`
+// Русское написание брендов: в поиске казино ищут и так, и так («обзор риобет», «riobet обзор»)
+export const RU_NAMES: Record<string, string> = {
+  jozz: 'Джозз', booi: 'Буй', fugu: 'Фугу', '1win': '1вин', vavada: 'Вавада', ramenbet: 'Раменбет',
+  'casino-x': 'Казино Икс', joycasino: 'Джойказино', riobet: 'Риобет', monro: 'Монро', starda: 'Старда',
+  jet: 'Джет', rox: 'Рокс', martin: 'Мартин', stake: 'Стейк',
+}
+export const nameWithRu = (s: Service) => (RU_NAMES[s.slug] ? `${s.name} (${RU_NAMES[s.slug]})` : s.name)
+
+/** Строчная первая буква для вставки в середину фразы. Бренды и аббревиатуры (Aviator, СБП, FS) не трогаем. */
+const lcFirst = (t: string) => (/^[А-ЯЁ][а-яё]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t)
+const joinAnd = (a: string[]) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} и ${a[a.length - 1]}`)
+
+export const rub = (n: number) => `${n.toLocaleString('ru-RU')} ₽`
 
 export function wagerNumber(w: string): number | null {
   const m = w.match(/(\d+)\s*x/i)
   return m ? Number(m[1]) : null
 }
 
-function parseDeposit(b: BonusOffer) {
+export function parseDeposit(b: BonusOffer) {
   const text = `${b.amount} ${b.description}`
   const pct = text.match(/(\d+)%/)
   const max = text.match(/до\s+([\d\s  ]+)\s*₽/)
@@ -41,7 +56,7 @@ function count(b: BonusOffer) {
   return m ? Number(m[1]) : null
 }
 
-function maxPercent(b: BonusOffer) {
+export function maxPercent(b: BonusOffer) {
   const m = b.amount.match(/(\d+)%/)
   return m ? Number(m[1]) : null
 }
@@ -50,9 +65,9 @@ function maxPercent(b: BonusOffer) {
 const TIME_ORDER: Record<string, number> = {
   '10-60 мин': 1, 'до 1 часа': 1, 'до 4 часов': 2, 'до 24 часов': 3, '1-3 дня': 4, '1-5 дней': 5,
 }
-const timeRank = (t: string) => TIME_ORDER[t] ?? 3
+export const timeRank = (t: string) => TIME_ORDER[t] ?? 3
 
-const plural = (n: number, one: string, few: string, many: string) => {
+export const plural = (n: number, one: string, few: string, many: string) => {
   const m10 = n % 10, m100 = n % 100
   if (m10 === 1 && m100 !== 11) return one
   if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few
@@ -71,8 +86,8 @@ const regWagers = services
   .map(b => (b ? wagerNumber(b.wagering) : null))
   .filter((n): n is number => n !== null)
 const avgRegWager = regWagers.length ? Math.round(regWagers.reduce((a, b) => a + b, 0) / regWagers.length) : 0
-const maxLimitOf = (s: Service) => Math.max(0, ...s.paymentMethods.map(p => p.maxWithdrawal ?? 0))
-const cashbackOf = (s: Service) => {
+export const maxLimitOf = (s: Service) => Math.max(0, ...s.paymentMethods.map(p => p.maxWithdrawal ?? 0))
+export const cashbackOf = (s: Service) => {
   const c = s.bonuses.find(b => b.type === 'cashback')
   return c ? maxPercent(c) : null
 }
@@ -97,7 +112,7 @@ const editorial: Record<string, string[]> = {
     'Касса у FUGU узкая — только СБП и USDT, без карт МИР и электронных кошельков. Зато оба метода выводят до 1 часа, а лимит — 500 000 ₽ в сутки. Кэшбек до 20% — один из самых высоких в рейтинге.',
   ],
   '1win': [
-    '1Win работает с 2016 года и предлагает пакет сразу на четыре пополнения: 200% + 150% + 100% + 50% на первые четыре депозита, суммарно до 200 000 ₽. Важно понимать механику: бонус не отыгрывается вейджером в слотах, а переводится на основной счёт частями — 5% от суммы выигрышной ставки-ординара с коэффициентом от 3.0.',
+    '1Win предлагает пакет сразу на четыре пополнения: 200% + 150% + 100% + 50% на первые четыре депозита, суммарно до 200 000 ₽. Важно понимать механику: бонус не отыгрывается вейджером в слотах, а переводится на основной счёт частями — 5% от суммы выигрышной ставки-ординара с коэффициентом от 3.0.',
     'Для игроков в казино это значит, что бонусный счёт работает только при параллельной игре в ставки на спорт. Отдельный плюс 1Win — минимальный депозит от 100 ₽ через СБП и эксклюзивные игры 1Win Games, включая Lucky Jet, которых нет на других площадках.',
   ],
   vavada: [
@@ -109,15 +124,15 @@ const editorial: Record<string, string[]> = {
     'Кроме бездепа, RamenBet даёт 50 фриспинов на каждое пополнение от 500 ₽ с вейджером x35 и кэшбек до 15%. Касса полная: СБП (до 1 часа), карта МИР, ЮMoney и USDT — подходит игрокам, которым важен выбор способа вывода.',
   ],
   'casino-x': [
-    'Casino-X работает с 2012 года — это самая давняя площадка в рейтинге. Приветственный пакет до 300 000 ₽ на четыре депозита — максимальный по сумме среди казино с классическим вейджером (x40).',
+    'Casino-X — самая давняя площадка в рейтинге. Приветственный пакет до 300 000 ₽ на четыре депозита — максимальный по сумме среди казино с классическим вейджером (x40).',
     'По данным игроков, Casino-X выводит через СБП до 1 часа, а USDT — до 4 часов, что медленнее, чем у большинства конкурентов в крипте. Отличие площадки — live-казино с русскоязычными дилерами и каталог из 3000+ слотов от 60+ провайдеров.',
   ],
   joycasino: [
-    'Joy Casino работает с 2014 года и стабильно держится в верхней части рейтинга. Приветственный бонус 100% до 50 000 ₽ + 100 фриспинов, но вейджер x45 — выше среднего по рейтингу, это стоит учитывать при расчёте.',
+    'Joy Casino стабильно держится в верхней части рейтинга. Приветственный бонус 100% до 50 000 ₽ + 100 фриспинов, но вейджер x45 — выше среднего по рейтингу, это стоит учитывать при расчёте.',
     'Минимальный депозит — 100 ₽ через СБП или карту МИР, один из самых низких в рейтинге. Обратная сторона — скорость: вывод через СБП до 24 часов, на карту — 1–3 дня. Быстрее всего здесь выводить в USDT (до 1 часа).',
   ],
   riobet: [
-    'RioBet (Риобет) работает с 2014 года по лицензии Curaçao. Приветственный бонус — 100% до 30 000 ₽ и 100 фриспинов за первый депозит, вейджер x40 на обе части. Бездепозитного бонуса у RioBet нет: чтобы получить бонус, нужно пополнить счёт.',
+    'Приветственный бонус RioBet — 100% до 30 000 ₽ и 100 фриспинов за первый депозит, вейджер x40 на обе части. Бездепозитного бонуса у RioBet нет: чтобы получить бонус, нужно пополнить счёт.',
     'Сильные стороны RioBet — касса и низкий порог входа. Пополнить счёт можно от 100 ₽ картой МИР, в кассе есть СБП, ЮMoney и USDT, а суточный лимит вывода по всем методам — 300 000 ₽. Через СБП и USDT деньги приходят до 1 часа. Кэшбек до 15% в неделю с вейджером x1 — выше, чем у Jozz, MONRO и STARDA.',
   ],
   monro: [
@@ -171,7 +186,7 @@ export function buildReviewContent(s: Service): ReviewContent {
     id: 'kratko',
     title: `${s.name}: коротко о казино`,
     paragraphs: [
-      `${s.name} работает с ${s.founded} года (${years} ${plural(years, 'год', 'года', 'лет')} на рынке) по лицензии ${s.license}. В рейтинге BetRank казино занимает ${position}-е место из ${services.length} с оценкой редакции ${s.rating} из 5; средняя оценка игроков — ${s.userRating}.`,
+      `${nameWithRu(s)} работает с ${s.founded} года (${years} ${plural(years, 'год', 'года', 'лет')} на рынке) по лицензии ${s.license}. В рейтинге BetRank казино занимает ${position}-е место из ${services.length} с оценкой редакции ${s.rating} из 5.`,
       ...(editorial[s.slug] ?? [s.fullDescription]),
     ],
     bullets: [
@@ -194,7 +209,9 @@ export function buildReviewContent(s: Service): ReviewContent {
     ],
     steps: [
       `Перейдите на официальный сайт ${s.name} и нажмите «Регистрация».`,
-      'Укажите email или телефон, придумайте пароль и выберите валюту счёта — рубли (RUB). Сменить валюту позже обычно нельзя.',
+      hasRub
+        ? 'Укажите email или телефон, придумайте пароль и выберите валюту счёта — рубли (RUB). Сменить валюту позже обычно нельзя.'
+        : `Укажите email или телефон и придумайте пароль. Рублёвого счёта здесь нет: баланс ведётся в криптовалюте (${methods.join(', ')}).`,
       'Подтвердите email или номер телефона по ссылке или коду из SMS.',
       reg
         ? `Активируйте бездепозитный бонус в разделе «Бонусы»: ${reg.amount}, вейджер ${reg.wagering}, на отыгрыш ${reg.validDays} ${plural(reg.validDays, 'день', 'дня', 'дней')}.`
@@ -228,6 +245,18 @@ export function buildReviewContent(s: Service): ReviewContent {
             ? `Вейджер x${w} выше среднего по рейтингу (x${avgDepositWager}): бонус крупный, но отыгрывать его дольше, чем у конкурентов.`
             : `Вейджер x${w} совпадает со средним по рейтингу — условия стандартные для рынка.`,
       )
+    } else if (w) {
+      // пакет на несколько депозитов: процент не указан, но вейджер обычный
+      paragraphs.push(
+        `Приветственный бонус ${s.name} — ${lcFirst(dep.title)} ${dep.amount}. Вейджер ${dep.wagering}, срок на отыгрыш — ${dep.validDays} ${plural(dep.validDays, 'день', 'дня', 'дней')}.`,
+        `Как это выглядит на деле: если за одно из пополнений казино начислило ${rub(5000)} бонусом, для вывода нужно сделать ставок на ${rub(5000 * w)} (${rub(5000)} × ${w}). При ставке 50 ₽ за спин это около ${(5000 * w / 50).toLocaleString('ru-RU')} вращений.`,
+        `Сумма ${dep.amount} складывается из бонусов за все депозиты пакета. Процент и лимит для каждого пополнения указаны в правилах акции — проверьте их в личном кабинете до первого депозита.`,
+        w < avgDepositWager
+          ? `Вейджер x${w} ниже среднего по нашему рейтингу (x${avgDepositWager}).`
+          : w > avgDepositWager
+            ? `Вейджер x${w} выше среднего по нашему рейтингу (x${avgDepositWager}).`
+            : `Вейджер x${w} совпадает со средним по рейтингу — условия стандартные для рынка.`,
+      )
     } else {
       paragraphs.push(
         `Приветственный пакет ${s.name} — ${dep.description} (${dep.amount}). Условие отыгрыша: ${dep.wagering}. Срок — ${dep.validDays} ${plural(dep.validDays, 'день', 'дня', 'дней')}.`,
@@ -235,7 +264,7 @@ export function buildReviewContent(s: Service): ReviewContent {
       )
     }
     if (fs) {
-      paragraphs.push(`Дополнительно: ${fs.description.toLowerCase()} — ${fs.amount}, вейджер ${fs.wagering}, использовать за ${fs.validDays} ${plural(fs.validDays, 'день', 'дня', 'дней')}. Фриспины обычно привязаны к конкретному слоту, указанному в условиях акции.`)
+      paragraphs.push(`Дополнительно: ${lcFirst(fs.description)}, вейджер ${fs.wagering}, использовать за ${fs.validDays} ${plural(fs.validDays, 'день', 'дня', 'дней')}. Фриспины обычно привязаны к конкретному слоту, указанному в условиях акции.`)
     }
     sections.push({ id: 'bonus', title: `Приветственный бонус ${s.name}: разбор условий`, paragraphs })
   } else {
@@ -243,7 +272,7 @@ export function buildReviewContent(s: Service): ReviewContent {
       id: 'bonus',
       title: `Бонусы ${s.name}`,
       paragraphs: [
-        `У ${s.name} нет классического приветственного бонуса на первый депозит. Вместо этого казино возвращает часть оборота: ${s.bonuses.map(b => `${b.title.toLowerCase()} — ${b.amount}`).join(', ')}.`,
+        `У ${s.name} нет классического приветственного бонуса на первый депозит. Вместо этого казино возвращает часть оборота: ${s.bonuses.map(b => `${b.title} — ${b.amount}`).join(', ')}.`,
         'Такая модель выгоднее для тех, кто играет регулярно: рейкбек начисляется с каждой ставки, независимо от результата, и не требует отыгрыша с высоким вейджером.',
       ],
     })
@@ -274,8 +303,9 @@ export function buildReviewContent(s: Service): ReviewContent {
       id: 'postoyannym',
       title: 'Кэшбек и бонусы для постоянных игроков',
       paragraphs: [
-        cb ? `${cb.title}: ${cb.description.toLowerCase()}, вейджер ${cb.wagering}. Кэшбек возвращает процент от чистого проигрыша за период: при проигрыше 10 000 ₽ и ставке ${cbPct ?? 10}% вернётся ${rub(10000 * (cbPct ?? 10) / 100)}.${cbPct === maxCashback ? ' Это максимальный кэшбек среди казино нашего рейтинга.' : cbPct ? ` Для сравнения: максимальный кэшбек в рейтинге — ${maxCashback}%.` : ''}` : '',
-        reload ? `${reload.title}: ${reload.description.toLowerCase()} — ${reload.amount}, вейджер ${reload.wagering}, срок ${reload.validDays} ${plural(reload.validDays, 'день', 'дня', 'дней')}. Низкий вейджер делает reload-бонусы выгоднее приветственных при регулярной игре.` : '',
+        cb && !dep ? `${cb.title}: ${lcFirst(cb.description)}, вейджер ${cb.wagering}. Рейкбек считается от оборота ставок, а не от проигрыша, поэтому начисляется и после удачных сессий.` : '',
+        cb && dep ? `${cb.title}: ${lcFirst(cb.description)}, вейджер ${cb.wagering}. Кэшбек возвращает процент от чистого проигрыша за период: при проигрыше 10 000 ₽ и ставке ${cbPct ?? 10}% вернётся ${rub(10000 * (cbPct ?? 10) / 100)}.${cbPct === maxCashback ? ' Это максимальный кэшбек среди казино нашего рейтинга.' : cbPct ? ` Для сравнения: максимальный кэшбек в рейтинге — ${maxCashback}%.` : ''}` : '',
+        reload ? `${reload.title}: ${lcFirst(reload.description)} — ${reload.amount}, вейджер ${reload.wagering}, срок ${reload.validDays} ${plural(reload.validDays, 'день', 'дня', 'дней')}. Низкий вейджер делает reload-бонусы выгоднее приветственных при регулярной игре.` : '',
       ].filter(Boolean),
     })
   }
@@ -283,7 +313,7 @@ export function buildReviewContent(s: Service): ReviewContent {
   // 6. Касса
   const payParagraphs = [
     `В кассе ${s.name} ${s.paymentMethods.length} ${plural(s.paymentMethods.length, 'способ', 'способа', 'способов')} оплаты: ${methods.join(', ')}. Минимальное пополнение — от ${rub(minMethodDeposit)}${minMethodDeposit === lowestMinDeposit ? ', это самый низкий порог в рейтинге' : ''}.`,
-    `Быстрее всего деньги приходят через ${fastest.map(f => f.name).join(' и ')} — ${fastest[0].time}. ${s.paymentMethods.filter(p => timeRank(p.time) >= 4).map(p => `${p.name} — ${p.time}`).join('; ') ? `Медленнее всего: ${s.paymentMethods.filter(p => timeRank(p.time) >= 4).map(p => `${p.name} — ${p.time}`).join('; ')}.` : ''}`,
+    `Быстрее всего деньги приходят через ${joinAnd(fastest.map(f => f.name))} — ${fastest[0].time}. ${s.paymentMethods.filter(p => timeRank(p.time) >= 4).map(p => `${p.name} — ${p.time}`).join('; ') ? `Медленнее всего: ${s.paymentMethods.filter(p => timeRank(p.time) >= 4).map(p => `${p.name} — ${p.time}`).join('; ')}.` : ''}`,
   ]
   if (maxLimit) {
     const allLimits = services.map(maxLimitOf).filter(Boolean)
@@ -291,7 +321,7 @@ export function buildReviewContent(s: Service): ReviewContent {
     payParagraphs.push(`Суточный лимит вывода — до ${rub(maxLimit)}. ${higher === 0 ? 'Это самый высокий лимит в рейтинге.' : maxLimit <= 150000 ? 'Это один из самых низких лимитов в рейтинге: крупный выигрыш придётся выводить в несколько дней.' : 'Для большинства игроков этого достаточно.'}`)
   }
   if (!hasRub) payParagraphs.push(`${s.name} не принимает рубли напрямую: чтобы играть, нужно купить криптовалюту на бирже или в обменнике и перевести её на адрес из кассы казино.`)
-  payParagraphs.push('Выводить деньги нужно тем же способом, которым пополняли счёт, — это стандартное правило казино против отмывания средств. Если пополняли через СБП, выводите тоже через СБП на свой номер.')
+  payParagraphs.push(`Выводить деньги нужно тем же способом, которым пополняли счёт, — это стандартное правило казино против отмывания средств. ${methods.includes('СБП') ? 'Если пополняли через СБП, выводите тоже через СБП на свой номер.' : 'Перед выводом сверьте сеть перевода и адрес кошелька: отправленную не туда криптовалюту вернуть нельзя.'}`)
   sections.push({ id: 'kassa', title: `Пополнение и вывод денег в ${s.name}`, paragraphs: payParagraphs })
 
   // 7. Верификация
@@ -332,8 +362,9 @@ export function buildReviewContent(s: Service): ReviewContent {
   sections.push({
     id: 'komu',
     title: `Кому подойдёт ${s.name}`,
-    paragraphs: notFits.length ? [`Менее удобно будет ${notFits.join(', ')}.`] : [],
+    paragraphs: [],
     bullets: fits,
+    outro: notFits.length ? [`Менее удобно будет ${notFits.join(', ')}.`] : [],
   })
 
   // 10. Итог
@@ -341,7 +372,7 @@ export function buildReviewContent(s: Service): ReviewContent {
     id: 'itog',
     title: 'Итог: стоит ли играть',
     paragraphs: [
-      `${s.name} получает ${s.rating} из 5 и ${position}-е место в рейтинге BetRank. Плюсы: ${s.pros.join(', ').toLowerCase()}. Минусы: ${s.cons.join(', ').toLowerCase()}.`,
+      `${s.name} получает ${s.rating} из 5 и ${position}-е место в рейтинге BetRank. Плюсы: ${s.pros.map(lcFirst).join(', ')}. Минусы: ${s.cons.map(lcFirst).join(', ')}.`,
       'Онлайн-казино в России не лицензируются, и все площадки рейтинга работают по зарубежным лицензиям. Играйте только на сумму, которую готовы потерять, заранее ставьте лимиты депозита в личном кабинете и не рассматривайте казино как способ заработка.',
     ],
   })

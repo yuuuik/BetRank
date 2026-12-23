@@ -13,6 +13,10 @@ export const comparePairs: string[] = (() => {
 
 const PAIRS = new Set(comparePairs)
 
+/** Все сравнения с участием казино */
+export const compareWith = (slug: string): string[] =>
+  comparePairs.filter(p => p.split('-vs-').includes(slug))
+
 /** Путь к странице сравнения, если она существует (порядок слагов не важен), иначе null */
 export function comparePath(a: string, b: string): string | null {
   if (PAIRS.has(`${a}-vs-${b}`)) return `/compare/${a}-vs-${b}`

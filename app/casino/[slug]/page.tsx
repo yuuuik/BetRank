@@ -1,5 +1,5 @@
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
-import { RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
+import { RATING_UPDATED_AT, formatRuDate, withYear } from '@/lib/site'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = casinoCategories.find(c => c.slug === params.slug)
   if (!cat) return {}
-  return { title: cat.title, description: cat.metaDesc, alternates: { canonical: `/casino/${params.slug}` } }
+  return { title: withYear(cat.title), description: withYear(cat.metaDesc), alternates: { canonical: `/casino/${params.slug}` } }
 }
 
 export default function CasinoCategoryPage({ params }: Props) {

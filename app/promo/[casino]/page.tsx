@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { promoCodes } from '@/lib/promos'
 import { services, getBySlug } from '@/lib/data'
-import { RATING_UPDATED_AT, formatRuDate } from '@/lib/site'
+import { RATING_UPDATED_AT, YEAR, formatRuDate } from '@/lib/site'
 
 // Страница «Промокод <казино>». Рабочих промокодов сейчас нет, поэтому страница честно
 // это говорит и показывает бонусы казино, которые доступны без кода (данные из lib/data.ts).
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!svc) return {}
   const wager = svc.bonuses[0]?.wagering
   return {
-    title: `Промокод ${svc.name} 2026 — есть ли рабочий код`,
+    title: `Промокод ${svc.name} ${YEAR} — есть ли рабочий код`,
     description: `Есть ли рабочий промокод ${svc.name}? Какие бонусы доступны без кода: ${svc.mainBonus}${wager ? `, вейджер ${wager}` : ''}. Как получить бонус.`,
     alternates: { canonical: `/promo/${params.casino}` },
   }
@@ -72,7 +72,7 @@ export default function PromoPage({ params }: Props) {
       <div className="flex items-start gap-4 mb-6">
         <BrandLogo website={svc.website} name={svc.name} logo={svc.logo} logoUrl={svc.logoUrl} accentColor={svc.accentColor} size="lg" />
         <div>
-          <h1 className="text-2xl md:text-[2rem] mb-2">Промокод {svc.name} 2026</h1>
+          <h1 className="text-2xl md:text-[2rem] mb-2">Промокод {svc.name} {YEAR}</h1>
           <p className="text-xs text-subtle">Проверено {formatRuDate(RATING_UPDATED_AT)}</p>
         </div>
       </div>

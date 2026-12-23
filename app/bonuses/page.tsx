@@ -1,3 +1,4 @@
+import { YEAR } from '@/lib/site'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { services } from '@/lib/data'
@@ -5,7 +6,7 @@ import { BonusesClient } from './BonusesClient'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/bonuses' },
-  title: 'Лучшие бонусы казино 2026',
+  title: `Лучшие бонусы казино ${YEAR}`,
   description: 'Все актуальные бонусы онлайн-казино: бонусы на депозит, фриспины, кэшбек, бездепозитные бонусы. Сравните и выберите лучшее предложение.',
 }
 
@@ -20,7 +21,7 @@ export default function BonusesPage() {
           <span>/</span>
           <span className="text-ink-2">Бонусы</span>
         </div>
-        <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Лучшие бонусы 2026</h1>
+        <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Лучшие бонусы {YEAR}</h1>
         <p className="text-muted text-lg max-w-2xl">Все актуальные бонусные предложения от проверенных казино. Обновляется ежедневно.</p>
       </div>
 

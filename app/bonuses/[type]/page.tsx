@@ -6,6 +6,7 @@ import { bonusCategories } from '@/lib/categories'
 import { bonusCategoryContent } from '@/lib/categoryContent'
 import { wagerNumber } from '@/lib/reviewContent'
 import { services } from '@/lib/data'
+import { withYear } from '@/lib/site'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { ChevronRight, ExternalLink } from 'lucide-react'
 
@@ -18,7 +19,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = bonusCategories.find(c => c.slug === params.type)
   if (!cat) return {}
-  return { title: cat.title, description: cat.metaDesc, alternates: { canonical: `/bonuses/${params.type}` } }
+  return { title: withYear(cat.title), description: withYear(cat.metaDesc), alternates: { canonical: `/bonuses/${params.type}` } }
 }
 
 export default function BonusTypePage({ params }: Props) {

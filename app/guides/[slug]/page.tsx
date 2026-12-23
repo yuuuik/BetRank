@@ -23,9 +23,8 @@ export const guides = [
 - **MGA (Malta Gaming Authority)** — наиболее авторитетный регулятор
 - **UK Gambling Commission** — для британского рынка
 - **Curaçao eGaming** — распространён на рынке СНГ
-- **ФНС России** — для легальных казино в РФ
 
-Лицензированные казино обязаны соблюдать строгие требования и защищать средства игроков.
+Российской лицензии у онлайн-казино не бывает: ФНС выдаёт лицензии только букмекерам. Как проверить номер зарубежной лицензии, мы разобрали на странице «Казино с лицензией».
 
 ## 2. Репутация и история
 
@@ -308,7 +307,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const guide = guides.find(g => g.slug === params.slug)
   if (!guide) return { title: 'Гайд не найден' }
   return {
-    title: `${guide.title} — BetRank Гайды`,
+    title: guide.title,
     description: guide.excerpt,
     alternates: { canonical: `/guides/${guide.slug}` },
   }

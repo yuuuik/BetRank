@@ -2,6 +2,7 @@
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { services } from '@/lib/data'
+import { comparePairs } from '@/lib/compare'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { Search, ArrowLeftRight, X, ChevronRight, Star, Check, Minus } from 'lucide-react'
 
@@ -17,7 +18,6 @@ function CompareTable({ a, b }: { a: typeof services[0]; b: typeof services[0] }
     { label: 'Быстрый вывод', va: a.hasFastWithdrawal, vb: b.hasFastWithdrawal, bool: true, better: (a.hasFastWithdrawal && !b.hasFastWithdrawal) ? 'a' : (!a.hasFastWithdrawal && b.hasFastWithdrawal) ? 'b' : 'eq' },
     { label: 'Фриспины', va: a.hasFreeSpins, vb: b.hasFreeSpins, bool: true, better: (a.hasFreeSpins && !b.hasFreeSpins) ? 'a' : (!a.hasFreeSpins && b.hasFreeSpins) ? 'b' : 'eq' },
     { label: 'Кэшбек', va: a.hasCashback, vb: b.hasCashback, bool: true, better: (a.hasCashback && !b.hasCashback) ? 'a' : (!a.hasCashback && b.hasCashback) ? 'b' : 'eq' },
-    { label: 'Live-ставки', va: a.hasLiveBetting, vb: b.hasLiveBetting, bool: true, better: (a.hasLiveBetting && !b.hasLiveBetting) ? 'a' : (!a.hasLiveBetting && b.hasLiveBetting) ? 'b' : 'eq' },
     { label: 'Бонус без депозита', va: a.hasRegistrationBonus, vb: b.hasRegistrationBonus, bool: true, better: (a.hasRegistrationBonus && !b.hasRegistrationBonus) ? 'a' : (!a.hasRegistrationBonus && b.hasRegistrationBonus) ? 'b' : 'eq' },
   ]
 
@@ -182,7 +182,7 @@ function ServicePicker({
               <input
                 autoFocus
                 type="text"
-                placeholder="Поиск казино или букмекера..."
+                placeholder="Поиск казино..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 className="flex-1 bg-transparent text-ink text-sm outline-none placeholder:text-subtle"
@@ -251,10 +251,10 @@ export default function ComparePage() {
 
       <div className="mb-8">
         <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">
-          Сравнение казино и букмекеров
+          Сравнение онлайн-казино
         </h1>
         <p className="text-muted text-lg">
-          Выберите два сервиса чтобы сравнить их по всем ключевым критериям
+          Выберите два казино, чтобы сравнить бонусы, вейджер, кассу и лимиты
         </p>
       </div>
 
@@ -315,10 +315,24 @@ export default function ComparePage() {
             Выберите два сервиса для сравнения
           </p>
           <p className="text-muted text-sm">
-            Нажмите на карточки выше чтобы выбрать казино или букмекера
+            Нажмите на карточки выше чтобы выбрать казино
           </p>
         </div>
       )}
+
+      {/* Готовые сравнения: ссылки на отдельные страницы */}
+      <section className="mt-10">
+        <h2 className="section-title text-xl text-ink mb-4">Подробные сравнения казино</h2>
+        <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+          {comparePairs.map(pair => (
+            <li key={pair}>
+              <Link href={`/compare/${pair}`} className="text-accent hover:underline">
+                {pair.split('-vs-').map(slug => services.find(s => s.slug === slug)!.name).join(' или ')}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }

@@ -92,7 +92,7 @@ export function buildProviderSections(p: Provider): TextSection[] {
   out.push({
     h: `О провайдере ${p.name}`,
     paragraphs: [
-      `${p.name} — разработчик игр для онлайн-казино (${p.country}), на рынке с ${p.founded} года. В портфолио ${p.gameCount}+ игр, лицензии: ${p.licenses.join(', ')}. Направления: ${p.tags.join(', ').toLowerCase()}.`,
+      `${p.name} — разработчик игр для онлайн-казино (${p.country}), на рынке с ${p.founded} года. В портфолио ${p.gameCount}+ игр, лицензии: ${p.licenses.join(', ')}. Направления: ${p.tags.map(t => (/^[А-ЯЁ][а-яё]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t)).join(', ')}.`,
       p.description,
     ],
   })

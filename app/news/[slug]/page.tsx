@@ -21,7 +21,7 @@ export function generateMetadata({ params }: Props): Metadata {
     description: item.summary,
     alternates: { canonical: `/news/${item.slug}` },
     openGraph: {
-      type: 'article', locale: 'ru_RU', siteName: 'BetRank',
+      type: 'article', locale: 'ru_RU', siteName: 'BetRank', url: './',
       title: item.title, description: item.summary,
       publishedTime: item.date,
       images: [{ url: '/og.jpg', width: 1200, height: 630 }],

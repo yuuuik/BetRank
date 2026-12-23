@@ -1,3 +1,4 @@
+import { YEAR } from '@/lib/site'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { providers } from '@/lib/providers'
@@ -6,7 +7,7 @@ import { ProviderLogo, GameLogo } from '@/components/ui/ProviderLogo'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/providers' },
-  title: 'Провайдеры казино 2026: Pragmatic Play, Evolution, Spribe',
+  title: `Провайдеры казино ${YEAR}: Pragmatic Play, Evolution, Spribe`,
   description: 'Все провайдеры казино-игр: Pragmatic Play, Evolution Gaming, Spribe, NetEnt. Игры провайдеров и казино где играть.',
 }
 

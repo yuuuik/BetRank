@@ -1,3 +1,4 @@
+import { YEAR } from '@/lib/site'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { services } from '@/lib/data'
@@ -6,8 +7,8 @@ import { ExternalLink, Star, Info, Smartphone, Zap, Coins } from 'lucide-react'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/ratings' },
-  title: 'Рейтинг онлайн-казино 2026 — Полное сравнение',
-  description: 'Полный рейтинг онлайн-казино 2026. Сравнение по рейтингу, бонусам, лицензии, скорости выплат.',
+  title: `Рейтинг онлайн-казино ${YEAR} — Полное сравнение`,
+  description: `Полный рейтинг онлайн-казино ${YEAR}. Сравнение по рейтингу, бонусам, лицензии, скорости выплат.`,
 }
 
 
@@ -24,7 +25,7 @@ export default function RatingsPage() {
       </div>
 
       <div className="mb-8">
-        <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Полный рейтинг 2026</h1>
+        <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Полный рейтинг {YEAR}</h1>
         <p className="text-muted text-lg max-w-2xl">
           Детальное сравнение всех казино по ключевым параметрам
         </p>

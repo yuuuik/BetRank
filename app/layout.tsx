@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Golos_Text } from 'next/font/google'
 import './globals.css'
-import { SITE_URL } from '@/lib/site'
+import { SITE_URL, YEAR } from '@/lib/site'
 
 const SITE_HOST = new URL(SITE_URL).hostname
 import { Header } from '@/components/layout/Header'
@@ -18,7 +18,7 @@ const sans = Golos_Text({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'BetRank — Рейтинг лучших онлайн-казино 2026',
+    default: `BetRank — Рейтинг лучших онлайн-казино ${YEAR}`,
     template: '%s | BetRank',
   },
   description: 'BetRank — независимый рейтинг онлайн-казино. Обзоры, бонусы и условия отыгрыша. Найдите лучшее казино с бонусом на первый депозит.',
@@ -27,16 +27,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'ru_RU',
-    url: SITE_URL,
+    // title и description не задаём: Next подставит их из метаданных самой страницы
+    url: './',
     siteName: 'BetRank',
-    title: 'BetRank — Рейтинг лучших онлайн-казино',
-    description: 'Независимый рейтинг онлайн-казино. Найдите лучшие бонусы и фриспины 2026.',
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'BetRank — рейтинг онлайн-казино' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BetRank — Топ онлайн-казино',
-    description: 'Сравнение бонусов, вейджеров и скорости выплат онлайн-казино',
     images: ['/og.jpg'],
   },
   robots: {
@@ -79,7 +76,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=107271083','ym');
           if (location.hostname === '${SITE_HOST}') ym(107271083,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
         ` }} />
-        <noscript><div><img src="https://mc.yandex.ru/watch/107271083" style={{position:'absolute',left:'-9999px'}} alt="" /></div></noscript>
+        {/* Только строкой: обычный <img> внутри noscript React предзагружает (<link rel="preload">),
+            и каждая загрузка страницы давала в Метрике второй, пустой визит */}
+        <noscript dangerouslySetInnerHTML={{ __html: '<div><img src="https://mc.yandex.ru/watch/107271083" style="position:absolute;left:-9999px" alt=""></div>' }} />
         <Header />
         <main>{children}</main>
         <Footer />
