@@ -59,13 +59,13 @@ export function GameLogo({ slug, name, color, size = 'md', variant = 'square', c
 
   if (variant === 'cover') {
     return (
-      <span className={`block relative w-full aspect-[16/9] overflow-hidden rounded-md bg-paper-2 ${className}`}>
+      <span className={`block relative w-full aspect-[16/9] overflow-hidden rounded-md bg-paper-2 ${className}`} style={{ containerType: 'inline-size' }}>
         {hasImg ? (
           <img src={src} alt={`${name} — слот`} width={400} height={225} loading="lazy" decoding="async"
             className="absolute inset-0 w-full h-full object-cover" />
         ) : (
-          <span className="absolute inset-0 flex items-center justify-center text-white font-700 text-lg px-3 text-center"
-            style={{ background: color }}>{name}</span>
+          <span className="absolute inset-0 flex items-center text-left text-white font-700 leading-tight"
+            style={{ background: `linear-gradient(135deg, color-mix(in srgb, ${color} 70%, #000), color-mix(in srgb, ${color} 35%, #000))`, fontSize: '10cqw', padding: '0 7cqw' }}>{name}</span>
         )}
       </span>
     )
@@ -81,7 +81,8 @@ export function GameLogo({ slug, name, color, size = 'md', variant = 'square', c
         <img src={src} alt={`${name} — слот`} width={px} height={px} loading="lazy" decoding="async"
           className="w-full h-full object-cover" />
       ) : (
-        <span className="text-white" style={{ background: color, fontSize: px * 0.34, fontWeight: 700 }}>{initials(name)}</span>
+        <span className="w-full h-full flex items-center justify-center text-white"
+          style={{ background: `color-mix(in srgb, ${color} 60%, #000)`, fontSize: px * 0.34, fontWeight: 700 }}>{initials(name)}</span>
       )}
     </span>
   )

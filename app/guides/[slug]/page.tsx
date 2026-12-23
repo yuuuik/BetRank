@@ -3,8 +3,20 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Clock, BookOpen } from 'lucide-react'
+import { WagerCalculator } from '@/components/ui/WagerCalculator'
 
-export const guides = [
+interface Guide {
+  slug: string
+  title: string
+  excerpt: string
+  readTime: string
+  category: string
+  emoji: string
+  content: string
+  faqs?: { q: string; a: string }[]
+}
+
+export const guides: Guide[] = [
   {
     slug: 'how-to-choose-casino',
     title: 'Как выбрать онлайн-казино: полный гайд',
@@ -64,46 +76,80 @@ export const guides = [
   },
   {
     slug: 'bonus-wagering-guide',
-    title: 'Вейджер бонусов: как правильно отыгрывать',
-    excerpt: 'Что такое вейджер, как его рассчитать и как выбирать игры для выполнения условий бонуса.',
-    readTime: '6 мин',
+    title: 'Что такое вейджер в казино: калькулятор и как отыграть бонус',
+    excerpt: 'Что значит вейджер x30, x40 и x50, как посчитать сумму отыгрыша и как отыграть бонус или фриспины. Калькулятор и примеры в рублях.',
+    readTime: '7 мин',
     category: 'Бонусы',
     emoji: '',
     content: `
-## Что такое вейджер?
+## Что такое вейджер
 
-Вейджер (wagering requirement) — это условие отыгрыша бонуса. Он показывает, сколько раз нужно поставить сумму бонуса, прежде чем вы сможете вывести средства.
+Вейджер — это множитель, который показывает, на какую сумму нужно сделать ставок, прежде чем бонусные деньги можно будет вывести. Его пишут как x30, x40 или 40x. Другое название — отыгрыш или wagering requirement.
 
-**Пример:** Вы получили бонус 5 000 ₽ с вейджером x30. Значит, вам нужно сделать ставок на сумму 5 000 × 30 = 150 000 ₽.
+**Пример:** бонус 5 000 ₽ с вейджером x30 требует ставок на 5 000 × 30 = 150 000 ₽. Это не сумма депозита, а оборот: один и тот же баланс вы ставите много раз.
 
-## Типы вейджера
+## Что значит вейджер x30, x40, x50
 
-- **Только бонус:** ставите только сумму бонуса × коэффициент
-- **Бонус + депозит:** ставите (депозит + бонус) × коэффициент (хуже для игрока)
+- **x1–x10** — мягкие условия, чаще всего у кэшбека
+- **x20–x35** — отыграть реально, если срок не меньше недели
+- **x40–x45** — обычное значение для приветственных бонусов
+- **x50 и выше** — отыграть до конца получается редко, так бывает у бездепозитных бонусов
 
-Всегда уточняйте, как именно считается вейджер.
+Для бонуса 1 000 ₽ вейджер x30 означает ставки на 30 000 ₽, x40 — на 40 000 ₽, x50 — на 50 000 ₽.
 
-## Какие игры считаются для вейджера?
+## Как посчитать сумму вейджера
 
-У каждой игры есть процент зачёта:
-- **Слоты** — обычно 100% (лучший выбор)
-- **Live-рулетка** — 10–50%
-- **Блэкджек** — 5–25%
-- **Видеопокер** — 5–20%
+Сначала найдите в правилах, на что начисляется вейджер:
 
-Для быстрого отыгрыша выбирайте слоты с высоким RTP.
+- **Только на бонус:** бонус × вейджер. Бонус 5 000 ₽ и x40 — ставки на 200 000 ₽
+- **На бонус и депозит:** (бонус + депозит) × вейджер. Те же 5 000 ₽ бонуса при депозите 5 000 ₽ и x40 — уже 400 000 ₽
+- **На выигрыш с фриспинов:** выигрыш × вейджер. Выиграли 800 ₽ при x40 — ставки на 32 000 ₽
 
-## Стратегия отыгрыша
+При одинаковом вейджере второй вариант вдвое тяжелее первого, поэтому сравнивать бонусы только по цифре «x40» нельзя.
 
-1. **Выбирайте слоты с высоким RTP** (96–98%): Book of Dead, Starburst, Gonzo's Quest
-2. **Ставьте средние суммы** — не слишком мало (долго) и не слишком много (высокий риск)
-3. **Следите за дедлайном** — у бонусов есть срок действия (7–30 дней)
-4. **Не гонитесь за джекпотом** — ставьте стабильно, без агрессии
+## Сколько обойдётся отыгрыш
 
-## Когда выгодно брать бонус?
+Казино в среднем забирает с каждой ставки 100% минус RTP. При RTP 96% это 4%.
 
-Берите бонус, если вейджер не выше x35 и у вас есть время для отыгрыша. Бонусы с вейджером x60+ лучше не брать — шансы на успешный отыгрыш низкие.
+**Пример:** ставки на 200 000 ₽ × 4% = 8 000 ₽ средних потерь. Бонус при этом 5 000 ₽, то есть в среднем он не покрывает отыгрыш. Это математическое ожидание: в отдельной сессии можно и выиграть, и потерять всё раньше.
+
+## Как отыграть бонус
+
+1. **Прочитайте правила акции:** вейджер, срок, максимальная ставка, список игр
+2. **Играйте в слоты со 100% зачётом.** Ставки в live-играх и рулетке обычно засчитываются частично или не засчитываются
+3. **Выбирайте слоты с RTP от 96%** и средней волатильностью: баланс меняется плавнее
+4. **Не превышайте максимальную ставку** из правил. За одну ставку выше лимита казино может аннулировать выигрыш
+5. **Следите за сроком.** Неотыгранный бонус сгорает вместе с выигрышем
+6. **Не запрашивайте вывод до конца отыгрыша:** чаще всего это отменяет бонус
+
+## Как отыграть фриспины
+
+Фриспины отыгрываются в два шага. Сначала используйте сами вращения: их дают в определённом слоте и на срок от 1 до 7 дней. Выигрыш попадёт на бонусный счёт, и уже к нему применяется вейджер.
+
+**Пример:** 100 фриспинов принесли 600 ₽, вейджер x45. Нужно сделать ставок на 600 × 45 = 27 000 ₽. При ставке 20 ₽ это 1 350 вращений.
+
+У фриспинов без депозита часто есть предел вывода. Если он 5 000 ₽, а вы отыграли и получили 12 000 ₽, выплатят 5 000 ₽.
+
+## Какие игры засчитываются
+
+Точные проценты указаны в правилах казино. Обычно они такие:
+
+- **Слоты** — 100%
+- **Live-рулетка** — 0–50%
+- **Блэкджек и видеопокер** — 0–25%
+
+При зачёте 10% ставка 1 000 ₽ уменьшает остаток отыгрыша только на 100 ₽.
+
+## Когда от бонуса лучше отказаться
+
+Если вы хотите быстро вывести выигрыш или играете в live-казино, бонус скорее помешает: до конца отыгрыша деньги заблокированы. Отключить его можно в кассе перед пополнением. Бонус с вейджером x60 и сроком 3 дня тоже лучше не брать.
     `,
+    faqs: [
+      { q: 'Что значит вейджер x40?', a: 'Сумму бонуса нужно поставить 40 раз. Для бонуса 1 000 ₽ это ставки на 40 000 ₽.' },
+      { q: 'Можно ли вывести бонус без отыгрыша?', a: 'Нет, если у бонуса есть вейджер. Без отыгрыша выводятся только деньги с основного счёта, а при выводе активный бонус обычно сгорает.' },
+      { q: 'Какой вейджер считается хорошим?', a: 'До x35 при сроке от недели. У приветственных бонусов чаще встречается x40–x45, у бездепозитных — x45–x60.' },
+      { q: 'Что значит бонус без вейджера?', a: 'Выигрыш с него сразу попадает на основной счёт. Проверьте в правилах предел вывода: у таких бонусов он встречается часто.' },
+    ],
   },
   {
     slug: 'sports-betting-basics',
@@ -318,6 +364,8 @@ export default function GuidePage({ params }: PageProps) {
   if (!guide) notFound()
 
   const paragraphs = guide.content.trim().split('\n')
+  const faqs = guide.faqs ?? []
+  const bold = (t: string) => t.split(/\*\*(.+?)\*\*/g).map((part, k) => k % 2 ? <strong key={k} className="text-ink">{part}</strong> : part)
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
@@ -350,6 +398,8 @@ export default function GuidePage({ params }: PageProps) {
         </div>
       </div>
 
+      {guide.slug === 'bonus-wagering-guide' && <WagerCalculator />}
+
       {/* Content */}
       <div className="service-card p-6 md:p-8">
         <div className="prose-custom">
@@ -364,19 +414,10 @@ export default function GuidePage({ params }: PageProps) {
                 {line.replace('### ', '')}
               </h3>
             )
-            if (line.startsWith('- **')) {
-              const match = line.match(/- \*\*(.+?)\*\*(.*)/)
-              return match ? (
-                <div key={i} className="flex items-start gap-2 my-1.5">
-                  <span className="text-accent mt-1 shrink-0">▸</span>
-                  <span className="text-ink-2 text-sm"><strong className="text-ink">{match[1]}</strong>{match[2]}</span>
-                </div>
-              ) : null
-            }
             if (line.startsWith('- ')) return (
               <div key={i} className="flex items-start gap-2 my-1.5">
                 <span className="text-accent mt-1 shrink-0">▸</span>
-                <span className="text-ink-2 text-sm">{line.replace('- ', '')}</span>
+                <span className="text-ink-2 text-sm">{bold(line.replace('- ', ''))}</span>
               </div>
             )
             if (line.match(/^\d+\. /)) {
@@ -384,23 +425,44 @@ export default function GuidePage({ params }: PageProps) {
               return num ? (
                 <div key={i} className="flex items-start gap-3 my-2">
                   <span className="w-6 h-6 rounded-full bg-accent-soft border border-line text-accent text-xs flex items-center justify-center shrink-0 mt-0.5">{num[1]}</span>
-                  <span className="text-ink-2 text-sm">{num[2]}</span>
+                  <span className="text-ink-2 text-sm">{bold(num[2])}</span>
                 </div>
               ) : null
-            }
-            if (line.startsWith('**')) {
-              const bold = line.replace(/\*\*(.+?)\*\*/g, '<strong class="text-ink">$1</strong>')
-              return <p key={i} className="text-ink-2 text-sm my-2" dangerouslySetInnerHTML={{__html: bold}} />
             }
             if (line.trim() === '') return <div key={i} className="h-2" />
             return (
               <p key={i} className="text-ink-2 text-sm leading-relaxed my-2">
-                {line.replace(/\*\*(.+?)\*\*/g, (_, m) => m)}
+                {bold(line)}
               </p>
             )
           })}
         </div>
       </div>
+
+      {faqs.length > 0 && (
+        <section className="mt-10">
+          <h2 className="section-title text-2xl text-ink mb-5">Частые вопросы</h2>
+          <div className="space-y-3">
+            {faqs.map(f => (
+              <div key={f.q} className="glass rounded-xl border border-line p-5">
+                <h3 className="text-ink font-600 mb-2">{f.q}</h3>
+                <p className="text-muted text-sm leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          }) }} />
+        </section>
+      )}
+
+      {guide.slug === 'bonus-wagering-guide' && (
+        <p className="text-muted text-sm mt-8">
+          Условия по каждому казино: <Link href="/bonuses/frispiny" className="text-accent hover:underline">фриспины</Link>, <Link href="/bonuses/bez-depozita" className="text-accent hover:underline">бонусы без депозита</Link>, <Link href="/bonuses/na-depozit" className="text-accent hover:underline">бонусы на депозит</Link>.
+        </p>
+      )}
 
       {/* Other guides */}
       <div className="mt-10">

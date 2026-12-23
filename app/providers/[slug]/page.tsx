@@ -114,9 +114,9 @@ export default function ProviderPage({ params }: Props) {
                       {game.isNew && <span className="ml-1.5 text-xs text-emerald-700">NEW</span>}
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-1">
-                      <span className="text-xs text-muted">RTP {game.rtp}</span>
+                      <span className="text-xs text-muted">{game.rtp ? `RTP ${game.rtp}` : 'RTP не указан'}</span>
                       <span className="text-xs text-subtle">·</span>
-                      <span className="text-xs text-muted">Макс. {game.maxWin}</span>
+                      <span className="text-xs text-muted">{game.maxWin ? `Макс. ${game.maxWin}` : ''}</span>
                     </div>
                     <div className="flex gap-1 mt-1.5">
                       {game.features.slice(0, 2).map(f => (

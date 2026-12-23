@@ -27,7 +27,7 @@ const nextConfig = {
       { source: '/payment/yumoney', destination: '/payment/yuimoney', permanent: true },
       { source: '/payment/umoney', destination: '/payment/yuimoney', permanent: true },
       // дубли игр под разными слагами
-      { source: '/games/the-dog-house', destination: '/games/dog-house', permanent: true },
+      { source: '/games/dog-house', destination: '/games/the-dog-house', permanent: true },
       { source: '/games/white-rabbit-megaways', destination: '/games/white-rabbit', permanent: true },
       { source: '/games/lucky-lady-s-charm', destination: '/games/lucky-ladys-charm', permanent: true },
     ]

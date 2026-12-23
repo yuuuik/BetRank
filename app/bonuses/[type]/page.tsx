@@ -28,7 +28,8 @@ export default function BonusTypePage({ params }: Props) {
 
   const bonuses = [...services].sort((a, b) => b.rating - a.rating).flatMap(s =>
     s.bonuses
-      .filter(b => b.type === cat.type)
+      // фриспины за регистрацию хранятся как бездепозитный бонус, но ищут их и на странице фриспинов
+      .filter(b => b.type === cat.type || (cat.type === 'freespins' && b.type === 'registration' && /фриспин/i.test(b.amount)))
       .map(b => ({ ...b, service: s }))
   )
 
@@ -128,6 +129,13 @@ export default function BonusTypePage({ params }: Props) {
             ))}
           </div>
         </div>
+      )}
+
+      {cat.type !== 'cashback' && (
+        <p className="text-muted mb-10 max-w-3xl">
+          Посчитать, сколько ставок потребует бонус, можно в <Link href="/guides/bonus-wagering-guide" className="text-accent hover:underline">калькуляторе вейджера</Link>.
+          {cat.type === 'freespins' || cat.type === 'registration' ? <> Попробовать слот до регистрации — в <Link href="/games/demo" className="text-accent hover:underline">каталоге демо</Link>.</> : null}
+        </p>
       )}
 
       {/* Другие типы бонусов */}

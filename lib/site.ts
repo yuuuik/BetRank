@@ -17,9 +17,9 @@ export const CONTENT_UPDATED_AT = {
   compare: '2026-12-24',
   guides: '2026-12-24',
   faq: '2026-12-24',
-  categories: '2026-12-16',
-  games: '2026-12-16',
-  providers: '2026-12-16',
+  categories: '2026-12-24',
+  games: '2026-12-24',
+  providers: '2026-12-24',
 }
 
 export function formatRuDate(iso: string) {

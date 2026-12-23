@@ -26,6 +26,8 @@ const footerLinks = {
     { href: '/bonuses/frispiny', label: 'Фриспины' },
     { href: '/bonuses/na-depozit', label: 'На депозит' },
     { href: '/bonuses/keshbek', label: 'Кэшбек' },
+    { href: '/games/demo', label: 'Демо слоты' },
+    { href: '/guides/bonus-wagering-guide', label: 'Калькулятор вейджера' },
   ],
   'Информация': [
     { href: '/news', label: 'Новости' },

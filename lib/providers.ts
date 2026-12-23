@@ -24,7 +24,7 @@ export const providers: Provider[] = [
     country: 'Мальта',
     description: 'Один из крупнейших провайдеров казино-игр. Создатели Gates of Olympus, Sweet Bonanza, The Dog House.',
     metaDesc: 'Pragmatic Play — игры казино онлайн 2026. Слоты Gates of Olympus, Sweet Bonanza. Список казино с Pragmatic Play.',
-    gameSlugs: ['gates-of-olympus', 'sweet-bonanza', 'dog-house', 'big-bass-bonanza', 'starlight-princess', 'sugar-rush'],
+    gameSlugs: ['gates-of-olympus', 'sweet-bonanza', 'the-dog-house', 'big-bass-bonanza', 'starlight-princess', 'sugar-rush'],
     gameCount: 300,
     licenses: ['MGA', 'UKGC', 'Curaçao'],
     popular: true,

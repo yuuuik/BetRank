@@ -7,17 +7,19 @@ import { Zap, Flame, Sparkles } from 'lucide-react'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/games' },
-  title: `Игры казино ${YEAR}: Aviator, Gates of Olympus, Crazy Time`,
-  description: 'Все популярные игры казино: слоты, краш-игры, live казино. Где играть, RTP, стратегии.',
+  title: `Игры казино ${YEAR}: слоты, краш-игры и live с RTP и демо`,
+  description: `Каталог из ${games.length} игр казино: слоты, краш-игры и live-шоу. RTP, волатильность, максимальный выигрыш и ссылки на официальные демо.`,
 }
 
 const typeColor: Record<string, string> = {
   slot: '#a855f7', crash: '#ef4444', live: '#4ade80', card: '#f59e0b', instant: '#38bdf8',
 }
 
+const typeName: Record<string, string> = { slot: 'слот', crash: 'краш', live: 'live', card: 'карты', instant: 'быстрая' }
+
 const TOP_RU_SLUGS = [
-  'aviator', 'lucky-jet', 'gates-of-olympus', 'sweet-bonanza',
-  'mines', 'crazy-time', 'plinko', 'book-of-ra', 'the-dog-house', 'lightning-roulette',
+  'the-dog-house', 'sugar-rush', 'sugar-rush-1000', 'gates-of-olympus', 'sweet-bonanza',
+  'aviator', 'mines', 'plinko', 'crazy-time', 'book-of-ra',
 ]
 
 const INITIAL = 6
@@ -43,7 +45,7 @@ function GameCard({ game }: { game: typeof games[0] }) {
       <div className="flex items-center justify-center gap-1 mt-2">
         <span className="text-xs px-1.5 py-0.5 rounded"
           style={{ background: `${color}15`, color, border: `1px solid ${color}25` }}>
-          {game.rtp}
+          {game.rtp || typeName[game.type]}
         </span>
       </div>
     </Link>
@@ -94,7 +96,7 @@ export default function GamesPage() {
       </div>
 
       <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Популярные игры казино</h1>
-      <p className="text-muted text-lg mb-10">Слоты, краш-игры, live казино — обзоры и где играть</p>
+      <p className="text-muted text-lg mb-10">Слоты, краш-игры, live казино — обзоры и где играть. Хотите попробовать бесплатно? Откройте <Link href="/games/demo" className="text-accent hover:underline">демо-слоты без регистрации</Link>.</p>
 
       <div className="flex items-center gap-2 mb-5">
         <Flame size={18} className="text-orange-700" />
