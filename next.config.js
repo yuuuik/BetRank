@@ -30,6 +30,10 @@ const nextConfig = {
       { source: '/games/dog-house', destination: '/games/the-dog-house', permanent: true },
       { source: '/games/white-rabbit-megaways', destination: '/games/white-rabbit', permanent: true },
       { source: '/games/lucky-lady-s-charm', destination: '/games/lucky-ladys-charm', permanent: true },
+      // таких игр у этих провайдеров нет, страницы заменены настоящими слотами
+      { source: '/games/book-of-magic', destination: '/providers/spinomenal', permanent: true },
+      { source: '/games/4-elements', destination: '/providers/spinomenal', permanent: true },
+      { source: '/games/pots-of-fortune', destination: '/providers/red-tiger', permanent: true },
     ]
   },
   async headers() {
