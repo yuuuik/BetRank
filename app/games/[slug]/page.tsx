@@ -6,12 +6,13 @@ import { games, getGameBySlug } from '@/lib/games'
 import { services } from '@/lib/data'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { GameLogo, ProviderLogo } from '@/components/ui/ProviderLogo'
-import { ChevronRight, HelpCircle, ExternalLink, Star, Zap, TrendingUp } from 'lucide-react'
+import { ChevronRight, HelpCircle, ExternalLink, Play, Star, Zap } from 'lucide-react'
 import { providers } from '@/lib/providers'
 import { buildGameSections } from '@/lib/gameContent'
 import { YEAR, withYear, formatRuDate } from '@/lib/site'
 import { GAME_IMAGES } from '@/lib/images'
-import { demoUrl, rtpFromProvider, seriesOf, FACTS_CHECKED_AT } from '@/lib/demos'
+import { DemoPlayer } from '@/components/ui/DemoPlayer'
+import { demoEmbed, rtpFromProvider, seriesOf, FACTS_CHECKED_AT } from '@/lib/demos'
 
 interface Props { params: { slug: string } }
 
@@ -22,10 +23,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGameBySlug(params.slug)
   if (!game) return {}
-  const demo = demoUrl(game.slug)
+  const demo = demoEmbed(game.slug)
   const metaDesc = withYear(game.metaDesc)
   const description = metaDesc.length < 110
-    ? `${metaDesc} ${demo ? 'Официальное демо без регистрации, правила' : 'Правила, волатильность'} и казино, где играть на деньги.`
+    ? `${metaDesc} ${demo ? 'Демо без регистрации прямо на странице, правила' : 'Правила, волатильность'} и казино, где играть на деньги.`
     : metaDesc
   // если у разных провайдеров игра с одинаковым названием — добавляем провайдера в title
   const label = games.filter(g => g.name === game.name).length > 1 ? `${game.name} (${game.provider})` : game.name
@@ -64,13 +65,13 @@ export default function GamePage({ params }: Props) {
 
   const provider = providers.find(p => p.slug === game.providerSlug)
   const sections = buildGameSections(game)
-  const demo = demoUrl(game.slug)
+  const demo = demoEmbed(game.slug)
   const series = seriesOf(game)
   const faqs = [
     ...game.faqs,
     ...(demo ? [{
       q: `Можно ли играть в ${game.name} бесплатно?`,
-      a: `Да. ${game.provider} выложил демо на своём сайте: оно запускается в браузере без регистрации и депозита, ставки идут на виртуальные кредиты. Выигрыш в демо вывести нельзя.`,
+      a: `Да. Демо запускается прямо на этой странице, без регистрации и депозита. Ставки идут на виртуальные кредиты, поэтому выигрыш в демо вывести нельзя.`,
     }] : []),
     ...(game.rtp ? [{
       q: `Какой RTP у ${game.name}?`,
@@ -104,6 +105,7 @@ export default function GamePage({ params }: Props) {
           {/* Иконка */}
           <div className="w-full md:w-72 shrink-0">
             <GameLogo
+              eager
               slug={game.slug}
               providerSlug={game.providerSlug}
               name={game.name}
@@ -147,10 +149,10 @@ export default function GamePage({ params }: Props) {
             </div>
             {demo && (
               <div className="mt-5">
-                <a href={demo} target="_blank" rel="nofollow noopener noreferrer" className="btn-neon text-sm inline-flex">
-                  Играть в демо <ExternalLink size={13} />
+                <a href="#demo" className="btn-neon text-sm inline-flex">
+                  <Play size={13} /> Играть в демо
                 </a>
-                <p className="text-xs text-muted mt-2">Откроется сайт {game.provider}. Без регистрации и депозита, 18+.</p>
+                <p className="text-xs text-muted mt-2">Запустится на этой странице. Без регистрации и депозита, 18+.</p>
               </div>
             )}
           </div>
@@ -177,6 +179,10 @@ export default function GamePage({ params }: Props) {
         </div>
       </div>
 
+      {demo && (
+        <DemoPlayer slug={game.slug} name={game.name} provider={game.provider} providerSlug={game.providerSlug} color={game.color} embed={demo} />
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Основной контент */}
         <div className="lg:col-span-2 space-y-8">
@@ -193,12 +199,12 @@ export default function GamePage({ params }: Props) {
             <section className="glass rounded-2xl border border-line p-6">
               <h2 className="section-title text-xl text-ink mb-4">Как играть в {game.name} demo бесплатно</h2>
               <ol className="list-decimal pl-5 space-y-2 text-muted text-sm leading-relaxed mb-4">
-                <li>Откройте <a href={demo} target="_blank" rel="nofollow noopener noreferrer" className="text-accent hover:underline">страницу {game.name} на сайте {game.provider}</a> и подтвердите, что вам есть 18 лет.</li>
-                <li>Запустите игру. Регистрация, депозит и установка не нужны, она работает в браузере на компьютере и телефоне.</li>
+                <li>Нажмите <a href="#demo" className="text-accent hover:underline">«Запустить демо»</a> вверху страницы. Регистрация, депозит и установка не нужны.</li>
+                <li>На телефоне игра откроется на весь экран, на компьютере — в окне, которое можно развернуть. Закрыть её можно крестиком в верхней панели.</li>
                 <li>Баланс в демо виртуальный, обычно в условной валюте или евро. Рубли чаще встречаются в демо-режиме казино. На правила и RTP валюта не влияет.</li>
               </ol>
               <p className="text-muted text-sm leading-relaxed">
-                Мы даём ссылку на разработчика, а не на копию: у неофициальных демо может стоять другой RTP. Если сайт провайдера не открывается в вашей сети, тот же режим обычно есть в лобби казино. Другие игры с бесплатным режимом собраны в <Link href="/games/demo" className="text-accent hover:underline">каталоге демо-слотов</Link>.
+                Демо загружается с сервера {game.provider}, это не копия игры. Провайдер может ограничить доступ из отдельных стран. Если игра не открывается, бесплатный режим обычно есть в лобби казино. Другие игры с бесплатным режимом собраны в <Link href="/games/demo" className="text-accent hover:underline">каталоге демо-слотов</Link>.
               </p>
             </section>
           )}
@@ -226,7 +232,7 @@ export default function GamePage({ params }: Props) {
                         </td>
                         <td className="py-2.5 pr-3 text-ink-2 tabular-nums">{g.rtp || '—'}</td>
                         <td className="py-2.5 pr-3 text-ink-2 tabular-nums">{g.maxWin || '—'}</td>
-                        <td className="py-2.5 text-ink-2">{demoUrl(g.slug) ? 'есть' : '—'}</td>
+                        <td className="py-2.5 text-ink-2">{demoEmbed(g.slug) ? 'есть' : '—'}</td>
                       </tr>
                     ))}
                   </tbody>

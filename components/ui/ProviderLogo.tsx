@@ -48,12 +48,14 @@ interface GameLogoProps {
   size?: Size
   /** cover — прямоугольная обложка 16:9 вместо квадратной иконки */
   variant?: 'square' | 'cover'
+  /** eager — для картинки на первом экране, остальные грузятся по мере прокрутки */
+  eager?: boolean
   className?: string
 }
 
 const GAME_PX: Record<Size, number> = { xs: 28, sm: 40, md: 56, lg: 80 }
 
-export function GameLogo({ slug, name, color, size = 'md', variant = 'square', className = '' }: GameLogoProps) {
+export function GameLogo({ slug, name, color, size = 'md', variant = 'square', eager = false, className = '' }: GameLogoProps) {
   const hasImg = GAME_IMAGES.has(slug)
   const src = `/img/games/${slug}.webp`
 
@@ -61,7 +63,7 @@ export function GameLogo({ slug, name, color, size = 'md', variant = 'square', c
     return (
       <span className={`block relative w-full aspect-[16/9] overflow-hidden rounded-md bg-paper-2 ${className}`} style={{ containerType: 'inline-size' }}>
         {hasImg ? (
-          <img src={src} alt={`${name} — слот`} width={400} height={225} loading="lazy" decoding="async"
+          <img src={src} alt={`${name} — слот`} width={400} height={225} loading={eager ? 'eager' : 'lazy'} decoding="async"
             className="absolute inset-0 w-full h-full object-cover" />
         ) : (
           <span className="absolute inset-0 flex items-center text-left text-white font-700 leading-tight"
@@ -78,7 +80,7 @@ export function GameLogo({ slug, name, color, size = 'md', variant = 'square', c
       style={{ width: px, height: px, minWidth: px, borderRadius: size === 'xs' ? 4 : 6 }}
     >
       {hasImg ? (
-        <img src={src} alt={`${name} — слот`} width={px} height={px} loading="lazy" decoding="async"
+        <img src={src} alt={`${name} — слот`} width={px} height={px} loading={eager ? 'eager' : 'lazy'} decoding="async"
           className="w-full h-full object-cover" />
       ) : (
         <span className="w-full h-full flex items-center justify-center text-white"

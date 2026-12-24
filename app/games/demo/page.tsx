@@ -1,14 +1,14 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { ChevronRight, ExternalLink } from 'lucide-react'
+import { ChevronRight, Play } from 'lucide-react'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { GameLogo } from '@/components/ui/ProviderLogo'
-import { demoGames, demoUrl, FACTS_CHECKED_AT } from '@/lib/demos'
+import { demoGames, FACTS_CHECKED_AT } from '@/lib/demos'
 import type { Game } from '@/lib/games'
 import { YEAR, formatRuDate } from '@/lib/site'
 
 const title = `Демо слоты ${YEAR}: играть бесплатно без регистрации`
-const description = `${demoGames.length} демо-игр по прямым ссылкам на сайты провайдеров: The Dog House, Sugar Rush, Gates of Olympus, Sweet Bonanza, Aviator. Без регистрации и депозита.`
+const description = `${demoGames.length} демо-игр прямо на сайте: The Dog House, Sugar Rush, Gates of Olympus, Sweet Bonanza, Aviator. Запуск в браузере, без регистрации и депозита.`
 
 export const metadata: Metadata = {
   title,
@@ -24,10 +24,10 @@ const POPULAR = [
 
 const faqs = [
   { q: 'Что такое демо-слот?', a: 'Бесплатная версия игры с виртуальным балансом. Правила, символы и бонусы те же, но ставки и выигрыши ненастоящие, поэтому вывести их нельзя.' },
-  { q: 'Нужна ли регистрация для игры в демо?', a: 'Нет. На сайте провайдера игра открывается в браузере, нужно только подтвердить возраст 18+.' },
-  { q: 'Можно ли играть в демо в рублях?', a: 'На сайтах провайдеров баланс обычно показан в евро, долларах или условных кредитах. Рубли бывают в демо-режиме казино. На механику и RTP валюта не влияет.' },
+  { q: 'Нужна ли регистрация для игры в демо?', a: 'Нет. Игра запускается прямо на странице, аккаунт и депозит не нужны. Возраст — от 18 лет.' },
+  { q: 'Можно ли играть в демо в рублях?', a: 'Валюту демо задаёт провайдер: чаще всего это евро, доллары или условные кредиты. На механику и RTP валюта не влияет.' },
   { q: 'Отличается ли демо от игры на деньги?', a: 'Механика одинаковая, но RTP может отличаться: провайдеры выпускают слот в нескольких версиях, и казино выбирает одну из них. Значение указано в правилах игры, сравните его перед ставкой.' },
-  { q: 'Что делать, если демо не открывается?', a: 'Провайдер может ограничивать доступ из отдельных стран. Попробуйте тот же слот в лобби казино: наведите на игру и выберите «Демо».' },
+  { q: 'Что делать, если демо не открывается?', a: 'Нажмите «Перезапустить» над игрой. Если не помогло, провайдер мог ограничить доступ из вашей страны. Тогда попробуйте тот же слот в лобби казино: наведите на игру и выберите «Демо».' },
 ]
 
 function Card({ game }: { game: Game }) {
@@ -38,10 +38,10 @@ function Card({ game }: { game: Game }) {
         <p className="text-ink text-sm font-600 group-hover:text-accent transition-colors leading-snug">{game.name}</p>
         <p className="text-muted text-xs mt-0.5">{game.rtp ? `RTP ${game.rtp}` : game.provider}</p>
       </Link>
-      <a href={demoUrl(game.slug)} target="_blank" rel="nofollow noopener noreferrer" aria-label={`Играть в демо ${game.name}`}
+      <Link href={`/games/${game.slug}#demo`} prefetch={false} aria-label={`Играть в демо ${game.name}`}
         className="mt-auto pt-3 inline-flex items-center gap-1.5 text-sm font-600 text-accent hover:text-accent-dark min-h-[44px]">
-        Играть в демо <ExternalLink size={13} />
-      </a>
+        <Play size={13} /> Играть в демо
+      </Link>
     </div>
   )
 }
@@ -73,9 +73,9 @@ export default function DemoSlotsPage() {
 
       <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Демо слоты: играть бесплатно без регистрации</h1>
       <p className="text-muted text-lg max-w-3xl mb-4">
-        {demoGames.length} игр, у которых есть официальное демо. Кнопка ведёт сразу на сайт разработчика: там слот запускается в браузере на виртуальные кредиты, без аккаунта и депозита.
+        {demoGames.length} игр с бесплатным режимом. Нажмите «Играть в демо», и слот запустится прямо на нашем сайте на виртуальные кредиты, без аккаунта и депозита.
       </p>
-      <p className="text-xs text-subtle mb-10">Ссылки проверены {formatRuDate(FACTS_CHECKED_AT)} года. 18+</p>
+      <p className="text-xs text-subtle mb-10">Список проверен {formatRuDate(FACTS_CHECKED_AT)} года. 18+</p>
 
       <h2 className="section-title text-2xl text-ink mb-5">Популярные демо</h2>
       <div className={grid}>{popular.map(g => <Card key={g.slug} game={g} />)}</div>
@@ -103,8 +103,8 @@ export default function DemoSlotsPage() {
           <p className="text-muted leading-relaxed">Удачная серия в демо не означает, что слот «даёт»: каждый спин случаен и не связан с предыдущими. RTP рассчитан на миллионы вращений, поэтому по одной сессии его не проверить. На виртуальные кредиты обычно играют смелее, чем на свои деньги, учитывайте это при выборе ставки.</p>
         </section>
         <section>
-          <h2 className="section-title text-2xl text-ink mb-3">Почему ссылки ведут на провайдера</h2>
-          <p className="text-muted leading-relaxed">Копии слотов на сторонних сайтах могут работать с другими настройками, и проверить это нельзя. На странице разработчика вы запускаете оригинал и видите официальный RTP, если провайдер его публикует.</p>
+          <h2 className="section-title text-2xl text-ink mb-3">Откуда загружаются игры</h2>
+          <p className="text-muted leading-relaxed">Мы не храним копии слотов: игра загружается с сервера разработчика и открывается в окне на нашей странице. Поэтому правила и математика в демо такие, какими их сделал провайдер. По той же причине он может отключить демо или закрыть его для отдельных стран.</p>
         </section>
       </div>
 
