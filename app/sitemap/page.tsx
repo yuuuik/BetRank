@@ -63,7 +63,7 @@ export default function SitemapPage() {
       color: 'text-emerald-700',
       links: [
         { href: '/games', label: 'Все игры' },
-        { href: '/games/demo', label: 'Демо слоты' },
+        { href: '/games/demo', label: 'Бесплатные слоты' },
         ...games.map(g => ({ href: `/games/${g.slug}`, label: g.name })),
       ],
     },

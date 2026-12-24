@@ -25,6 +25,7 @@ const fmt = (n: number) => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 
 const volText: Record<NonNullable<Game['volatility']>, string> = {
   low: 'низкая: выигрыши выпадают часто, но они небольшие. Баланс меняется плавно, такой игрой удобно отыгрывать бонусы',
   medium: 'средняя: баланс между частотой и размером выигрышей. Подходит и для отыгрыша бонусов, и для игры на крупный выигрыш',
+  'medium-high': 'выше средней: выигрыши чуть реже обычного, зато крупнее. Держите запас хотя бы на сотню ставок',
   high: 'высокая: выигрыши реже, но крупнее. Возможны длинные серии без выплат, поэтому нужен запас банкролла',
   'very-high': 'очень высокая: основная часть возврата приходится на редкие крупные выигрыши в бонусной игре. Длинные серии пустых спинов — норма, банкролл должен выдерживать сотни ставок',
 }
@@ -124,7 +125,7 @@ export function buildProviderSections(p: Provider): TextSection[] {
     const avg = rtps.reduce((a, x) => a + x.r, 0) / rtps.length
     const vol: Record<string, number> = {}
     pg.forEach(g => { if (g.volatility) vol[g.volatility] = (vol[g.volatility] ?? 0) + 1 })
-    const volNames: Record<string, string> = { low: 'низкой', medium: 'средней', high: 'высокой', 'very-high': 'очень высокой' }
+    const volNames: Record<string, string> = { low: 'низкой', medium: 'средней', 'medium-high': 'выше средней', high: 'высокой', 'very-high': 'очень высокой' }
     const topVol = Object.entries(vol).sort((a, b) => b[1] - a[1])[0]
     out.push({
       h: `RTP и волатильность игр ${p.name}`,

@@ -7,14 +7,14 @@ import { demoGames, FACTS_CHECKED_AT } from '@/lib/demos'
 import type { Game } from '@/lib/games'
 import { YEAR, formatRuDate } from '@/lib/site'
 
-const title = `Демо слоты ${YEAR}: играть бесплатно без регистрации`
-const description = `${demoGames.length} демо-игр прямо на сайте: The Dog House, Sugar Rush, Gates of Olympus, Sweet Bonanza, Aviator. Запуск в браузере, без регистрации и депозита.`
+const title = `Слоты: играть бесплатно без регистрации, демо ${YEAR}`
+const description = `${demoGames.length} слотов и быстрых игр в демо: The Dog House, Gates of Olympus, Sweet Bonanza, Aviator. Играйте бесплатно в браузере, без регистрации и депозита.`
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/games/demo' },
-  openGraph: { type: 'website', locale: 'ru_RU', siteName: 'BetRank', url: './', title, description, images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Демо слоты' }] },
+  openGraph: { type: 'website', locale: 'ru_RU', siteName: 'BetRank', url: './', title, description, images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Бесплатные слоты в демо' }] },
 }
 
 const POPULAR = [
@@ -25,7 +25,7 @@ const POPULAR = [
 const faqs = [
   { q: 'Что такое демо-слот?', a: 'Бесплатная версия игры с виртуальным балансом. Правила, символы и бонусы те же, но ставки и выигрыши ненастоящие, поэтому вывести их нельзя.' },
   { q: 'Нужна ли регистрация для игры в демо?', a: 'Нет. Игра запускается прямо на странице, аккаунт и депозит не нужны. Возраст — от 18 лет.' },
-  { q: 'Можно ли играть в демо в рублях?', a: 'Валюту демо задаёт провайдер: чаще всего это евро, доллары или условные кредиты. На механику и RTP валюта не влияет.' },
+  { q: 'Можно ли играть в демо в рублях?', a: 'Да, у игр Pragmatic Play баланс в демо показан в рублях. У остальных провайдеров это чаще евро, доллары или условные кредиты. На правила и RTP валюта не влияет.' },
   { q: 'Отличается ли демо от игры на деньги?', a: 'Механика одинаковая, но RTP может отличаться: провайдеры выпускают слот в нескольких версиях, и казино выбирает одну из них. Значение указано в правилах игры, сравните его перед ставкой.' },
   { q: 'Что делать, если демо не открывается?', a: 'Нажмите «Перезапустить» над игрой. Если не помогло, провайдер мог ограничить доступ из вашей страны. Тогда попробуйте тот же слот в лобби казино: наведите на игру и выберите «Демо».' },
 ]
@@ -57,7 +57,7 @@ export default function DemoSlotsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
-      <BreadcrumbJsonLd items={[{ name: 'Игры', path: '/games' }, { name: 'Демо слоты', path: '/games/demo' }]} />
+      <BreadcrumbJsonLd items={[{ name: 'Игры', path: '/games' }, { name: 'Бесплатные слоты', path: '/games/demo' }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -68,12 +68,12 @@ export default function DemoSlotsPage() {
         <ChevronRight size={13} />
         <Link href="/games" className="hover:text-ink">Игры</Link>
         <ChevronRight size={13} />
-        <span className="text-ink-2">Демо слоты</span>
+        <span className="text-ink-2">Бесплатные слоты</span>
       </div>
 
-      <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Демо слоты: играть бесплатно без регистрации</h1>
+      <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Слоты: играть бесплатно без регистрации</h1>
       <p className="text-muted text-lg max-w-3xl mb-4">
-        {demoGames.length} игр с бесплатным режимом. Нажмите «Играть в демо», и слот запустится прямо на нашем сайте на виртуальные кредиты, без аккаунта и депозита.
+        Здесь {demoGames.length} демо-слотов и быстрых игр. Нажмите «Играть в демо», и игра запустится прямо на странице на виртуальные кредиты, без аккаунта и депозита.
       </p>
       <p className="text-xs text-subtle mb-10">Список проверен {formatRuDate(FACTS_CHECKED_AT)} года. 18+</p>
 

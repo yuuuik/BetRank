@@ -96,7 +96,7 @@ export default function GamesPage() {
       </div>
 
       <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Популярные игры казино</h1>
-      <p className="text-muted text-lg mb-10">Слоты, краш-игры, live казино — обзоры и где играть. Хотите попробовать бесплатно? Откройте <Link href="/games/demo" className="text-accent hover:underline">демо-слоты без регистрации</Link>.</p>
+      <p className="text-muted text-lg mb-10">Слоты, краш-игры, live казино — обзоры и где играть. Хотите попробовать бесплатно? Откройте <Link href="/games/demo" className="text-accent hover:underline">бесплатные слоты без регистрации</Link>.</p>
 
       <div className="flex items-center gap-2 mb-5">
         <Flame size={18} className="text-orange-700" />

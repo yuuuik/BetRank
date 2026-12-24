@@ -32,7 +32,7 @@ const navLinks = [
     children: [
       { href: '/games/aviator',          icon: '', label: 'Aviator',          sub: 'Краш · Spribe',          color: '#1a73e8' },
       { href: '/games/gates-of-olympus', icon: '', label: 'Gates of Olympus', sub: 'Слот · Pragmatic Play',  color: '#f59e0b' },
-      { href: '/games/demo',             icon: '', label: 'Демо слоты',       sub: 'Без регистрации',        color: '#0ea5e9' },
+      { href: '/games/demo',             icon: '', label: 'Бесплатные слоты', sub: 'Без регистрации',        color: '#0ea5e9' },
       { href: '/games/crazy-time',       icon: '', label: 'Crazy Time',       sub: 'Live · Evolution',       color: '#4ade80' },
     ],
   },

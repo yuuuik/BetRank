@@ -134,7 +134,7 @@ export default function HomePage() {
                   <span className="text-xs text-subtle tabular-nums shrink-0 ml-2">{g.rtp && `RTP ${g.rtp}`}</span>
                 </li>
               ))}
-              <li className="pt-2 pb-1"><Link href="/games/demo" className="text-sm font-600 text-accent hover:underline">Демо слоты без регистрации</Link></li>
+              <li className="pt-2 pb-1"><Link href="/games/demo" className="text-sm font-600 text-accent hover:underline">Слоты бесплатно без регистрации</Link></li>
             </ul>
           </SideBlock>
         </aside>

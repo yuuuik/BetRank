@@ -49,8 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const typeLabel: Record<string, string> = { slot: 'Слот', crash: 'Краш-игра', live: 'Live казино', card: 'Карточная', instant: 'Мгновенная' }
-const volLabel: Record<string, string> = { low: 'Низкая', medium: 'Средняя', high: 'Высокая', 'very-high': 'Очень высокая' }
-const volColor: Record<string, string> = { low: '#4ade80', medium: '#f59e0b', high: '#f97316', 'very-high': '#ef4444' }
+const volLabel: Record<string, string> = { low: 'Низкая', medium: 'Средняя', 'medium-high': 'Выше средней', high: 'Высокая', 'very-high': 'Очень высокая' }
+const volColor: Record<string, string> = { low: '#4ade80', medium: '#f59e0b', 'medium-high': '#fb923c', high: '#f97316', 'very-high': '#ef4444' }
 
 export default function GamePage({ params }: Props) {
   const game = getGameBySlug(params.slug)
