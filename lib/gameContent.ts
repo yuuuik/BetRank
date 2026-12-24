@@ -10,13 +10,15 @@ import { demoEmbed } from '@/lib/demos'
 
 export interface TextSection { h: string; paragraphs: string[] }
 
+// «96.2–97.6%» — провайдер выпускает версии с разным RTP, в расчётах берём середину
+const rtpNums = (r: string) => (r.replace(/,/g, '.').match(/\d+(\.\d+)?/g) ?? []).map(Number)
 const rtpNum = (r: string) => {
-  const n = parseFloat(r.replace(',', '.'))
-  return Number.isFinite(n) ? n : null
+  const n = rtpNums(r)
+  return n.length ? n.reduce((a, b) => a + b, 0) / n.length : null
 }
 const fmt = (n: number) => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 })
 
-const volText: Record<Game['volatility'], string> = {
+const volText: Record<NonNullable<Game['volatility']>, string> = {
   low: 'низкая: выигрыши выпадают часто, но они небольшие. Баланс меняется плавно, такой игрой удобно отыгрывать бонусы',
   medium: 'средняя: баланс между частотой и размером выигрышей. Подходит и для отыгрыша бонусов, и для игры на крупный выигрыш',
   high: 'высокая: выигрыши реже, но крупнее. Возможны длинные серии без выплат, поэтому нужен запас банкролла',
@@ -34,7 +36,9 @@ export function buildGameSections(game: Game): TextSection[] {
 
   if (rtp) {
     const loss = 100 - rtp
+    const range = rtpNums(game.rtp)
     const paragraphs = [
+      range.length > 1 ? `RTP (return to player) ${game.name} — ${game.rtp}: провайдер выпускает версии с разным значением, какую подключить, решает казино. Это теоретический процент возврата на очень длинной дистанции: из каждых 100 000 ₽ ставок игра в среднем возвращает от ${fmt(1000 * range[0])} до ${fmt(1000 * range[1])} ₽. На коротких сессиях результат может отличаться от RTP в любую сторону.` :
       `RTP (return to player) ${game.name} — ${game.rtp}. Это теоретический процент возврата на очень длинной дистанции: из каждых 100 000 ₽ ставок игра в среднем возвращает игрокам около ${fmt(1000 * rtp)} ₽, а преимущество казино составляет ${fmt(loss)}%. На коротких сессиях результат может отличаться от RTP в любую сторону.`,
     ]
     if (avg) {
@@ -48,10 +52,10 @@ export function buildGameSections(game: Game): TextSection[] {
   }
 
   const mw = parseFloat(game.maxWin.replace(/\s/g, '').replace(',', '.'))
-  out.push({
-    h: game.maxWin ? 'Волатильность и максимальный выигрыш' : `Волатильность ${game.name}`,
+  if (game.volatility || game.maxWin) out.push({
+    h: !game.volatility ? 'Максимальный выигрыш' : game.maxWin ? 'Волатильность и максимальный выигрыш' : `Волатильность ${game.name}`,
     paragraphs: [
-      `Волатильность ${game.name} — ${volText[game.volatility]}.`,
+      ...(game.volatility ? [`Волатильность ${game.name} — ${volText[game.volatility]}.`] : []),
       ...(game.maxWin ? [`Максимальный выигрыш — ${game.maxWin} от ставки.${Number.isFinite(mw) ? ` При ставке 100 ₽ теоретический максимум — ${fmt(mw * 100)} ₽. Такие выигрыши случаются крайне редко, рассчитывать на них не стоит.` : ''}`] : []),
     ],
   })
@@ -106,7 +110,7 @@ export function buildProviderSections(p: Provider): TextSection[] {
   out.push({
     h: `О провайдере ${p.name}`,
     paragraphs: [
-      `${p.name} — разработчик игр для онлайн-казино (${p.country}), на рынке с ${p.founded} года. В портфолио ${p.gameCount}+ игр, лицензии: ${p.licenses.join(', ')}. Направления: ${p.tags.map(t => (/^[А-ЯЁ][а-яё]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t)).join(', ')}.`,
+      `${p.name} — разработчик игр для онлайн-казино (${p.country}), на рынке с ${p.founded} года. В портфолио ${p.gameCount}+ игр${p.licenses.length ? `, лицензии: ${p.licenses.join(', ')}` : ''}. Направления: ${p.tags.map(t => (/^[А-ЯЁ][а-яё]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t)).join(', ')}.`,
       p.description,
     ],
   })
@@ -115,14 +119,15 @@ export function buildProviderSections(p: Provider): TextSection[] {
     const sorted = [...rtps].sort((a, b) => b.r - a.r)
     const avg = rtps.reduce((a, x) => a + x.r, 0) / rtps.length
     const vol: Record<string, number> = {}
-    pg.forEach(g => { vol[g.volatility] = (vol[g.volatility] ?? 0) + 1 })
+    pg.forEach(g => { if (g.volatility) vol[g.volatility] = (vol[g.volatility] ?? 0) + 1 })
     const volNames: Record<string, string> = { low: 'низкой', medium: 'средней', high: 'высокой', 'very-high': 'очень высокой' }
     const topVol = Object.entries(vol).sort((a, b) => b[1] - a[1])[0]
     out.push({
       h: `RTP и волатильность игр ${p.name}`,
       paragraphs: [
-        `Средний RTP ${rtps.length} ${rtps.length === 1 ? 'игры' : 'игр'} ${p.name} в нашем каталоге — ${fmt(avg)}%. Самый высокий — у ${sorted[0].g.name} (${sorted[0].g.rtp})${sorted.length > 1 ? `, самый низкий — у ${sorted[sorted.length - 1].g.name} (${sorted[sorted.length - 1].g.rtp})` : ''}.`,
-        topVol ? `Большинство игр провайдера в каталоге — ${volNames[topVol[0]]} волатильности (${topVol[1]} из ${pg.length}). ${topVol[0] === 'high' || topVol[0] === 'very-high' ? 'Такие игры подходят для охоты за крупным выигрышем, но для отыгрыша бонусов удобнее слоты со средней волатильностью.' : 'Такие игры удобны для отыгрыша бонусов: баланс меняется плавнее.'}` : '',
+        rtps.length === 1 ? `RTP ${sorted[0].g.name} — ${sorted[0].g.rtp}. Других игр ${p.name} с известным RTP в нашем каталоге пока нет.` :
+        `Средний RTP ${rtps.length} игр ${p.name} в нашем каталоге — ${fmt(avg)}%. Самый высокий — у ${sorted[0].g.name} (${sorted[0].g.rtp})${sorted[0].r > sorted[sorted.length - 1].r ? `, самый низкий — у ${sorted[sorted.length - 1].g.name} (${sorted[sorted.length - 1].g.rtp})` : ''}.`,
+        topVol && pg.length > 1 && topVol[1] > pg.length / 2 ? `Большинство игр провайдера в каталоге — ${volNames[topVol[0]]} волатильности (${topVol[1]} из ${pg.length}). ${topVol[0] === 'high' || topVol[0] === 'very-high' ? 'Такие игры подходят для охоты за крупным выигрышем, но для отыгрыша бонусов удобнее слоты со средней волатильностью.' : 'Такие игры удобны для отыгрыша бонусов: баланс меняется плавнее.'}` : '',
       ].filter(Boolean),
     })
   }

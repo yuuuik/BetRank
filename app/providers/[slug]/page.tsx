@@ -115,14 +115,16 @@ export default function ProviderPage({ params }: Props) {
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-1">
                       <span className="text-xs text-muted">{game.rtp ? `RTP ${game.rtp}` : 'RTP не указан'}</span>
-                      <span className="text-xs text-subtle">·</span>
-                      <span className="text-xs text-muted">{game.maxWin ? `Макс. ${game.maxWin}` : ''}</span>
+                      {game.maxWin && <>
+                        <span className="text-xs text-subtle">·</span>
+                        <span className="text-xs text-muted">Макс. {game.maxWin}</span>
+                      </>}
                     </div>
-                    <div className="flex gap-1 mt-1.5">
-                      {game.features.slice(0, 2).map(f => (
+                    <div className="flex flex-wrap gap-1 mt-1.5">
+                      {game.features.filter(f => !/^(RTP|Макс\.)/.test(f)).slice(0, 2).map(f => (
                         <span key={f} className="text-xs px-1.5 py-0.5 rounded"
                           style={{ background: `${game.color}10`, color: game.color, border: `1px solid ${game.color}20` }}>
-                          {f.split(' ')[0]}
+                          {f}
                         </span>
                       ))}
                     </div>

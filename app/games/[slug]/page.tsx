@@ -169,7 +169,7 @@ export default function GamePage({ params }: Props) {
             </div>
             <div className="text-center">
               <p className="text-muted text-xs mb-1">Волатильность</p>
-              <p className="text-xs font-600" style={{ color: volColor[game.volatility] }}>{volLabel[game.volatility]}</p>
+              <p className="text-xs font-600" style={{ color: game.volatility && volColor[game.volatility] }}>{game.volatility ? volLabel[game.volatility] : '—'}</p>
             </div>
             <div className="text-center">
               <p className="text-muted text-xs mb-1">Демо</p>

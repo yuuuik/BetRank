@@ -1,3 +1,4 @@
+import { plural } from '@/lib/reviewContent'
 import { YEAR } from '@/lib/site'
 import { Metadata } from 'next'
 import Link from 'next/link'
@@ -22,7 +23,7 @@ export default function ProvidersPage() {
 
       <h1 className="section-title text-3xl md:text-4xl text-ink mb-3">Провайдеры игр</h1>
       <p className="text-muted text-lg mb-10">
-        {providers.length} провайдеров · {games.length}+ игр в каталоге
+        {providers.length} {plural(providers.length, 'провайдер', 'провайдера', 'провайдеров')} · {games.length} {plural(games.length, 'игра', 'игры', 'игр')} в каталоге
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
