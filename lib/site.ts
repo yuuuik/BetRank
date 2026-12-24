@@ -20,6 +20,7 @@ export const CONTENT_UPDATED_AT = {
   categories: '2026-12-24',
   games: '2026-12-24',
   providers: '2026-12-24',
+  payments: '2026-12-24',
 }
 
 export function formatRuDate(iso: string) {

@@ -8,6 +8,7 @@ import { Star, Check, X, ExternalLink, ChevronRight, Shield, Calendar, CreditCar
 import { services, getBySlug } from '@/lib/data'
 import { buildReviewContent, nameWithRu, plural, timeRank } from '@/lib/reviewContent'
 import { compareWith } from '@/lib/compare'
+import { paymentSlugFor } from '@/lib/payments'
 import { BrandLogo } from '@/components/ui/BrandLogo'
 import { NewsWidget } from '@/components/widgets/NewsWidget'
 import { TopWeekWidget } from '@/components/widgets/RatingChange'
@@ -267,7 +268,11 @@ export default function ReviewPage({ params }: Props) {
                     <tbody>
                       {service.paymentMethods.map(pm => (
                         <tr key={pm.name} className="border-b border-line">
-                          <td className="py-3 text-sm text-ink">{pm.name}</td>
+                          <td className="py-3 text-sm text-ink">
+                            {paymentSlugFor(pm.name)
+                              ? <Link href={`/payment/${paymentSlugFor(pm.name)}`} className="text-accent hover:underline">{pm.name}</Link>
+                              : pm.name}
+                          </td>
                           <td className="py-3 text-sm text-ink-2">{pm.minDeposit} ₽</td>
                           <td className="py-3 text-sm text-ink-2">{pm.maxWithdrawal ? `${pm.maxWithdrawal.toLocaleString('ru-RU')} ₽` : '—'}</td>
                           <td className="py-3 text-sm text-green-700">{pm.time}</td>

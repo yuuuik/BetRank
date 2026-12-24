@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...promoCodes.map(p => url(`/promo/${p.serviceSlug}`, 'weekly', 0.75)),
     ...casinoCategories.map(c => url(`/casino/${c.slug}`, 'weekly', 0.75, d.categories)),
     ...bonusCategories.map(c => url(`/bonuses/${c.slug}`, 'weekly', 0.7, d.categories)),
-    ...paymentMethods.map(m => url(`/payment/${m.slug}`, 'monthly', 0.7)),
+    ...paymentMethods.map(m => url(`/payment/${m.slug}`, 'monthly', 0.7, d.payments)),
     ...guides.map(g => url(`/guides/${g.slug}`, 'monthly', 0.6, d.guides)),
     ...games.map(g => url(`/games/${g.slug}`, 'monthly', 0.6, d.games)),
     ...providers.map(p => url(`/providers/${p.slug}`, 'monthly', 0.5, d.providers)),

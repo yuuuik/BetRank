@@ -1,5 +1,6 @@
 import type { Game } from '@/lib/games'
-import { games } from '@/lib/games'
+import { games, CASINO_LISTS_CHECKED_AT } from '@/lib/games'
+import { formatRuDate } from '@/lib/site'
 import { services } from '@/lib/data'
 import type { Provider } from '@/lib/providers'
 import { wagerNumber } from '@/lib/reviewContent'
@@ -7,6 +8,9 @@ import { demoEmbed } from '@/lib/demos'
 
 // Разделы для страниц игр и провайдеров, собранные из данных: RTP, волатильность,
 // максимальный выигрыш, список казино с игрой и их бонусы. Без выдуманных фактов.
+
+/** Откуда известно, что студия есть в казино. У игр 1Win каталог не нужен: они выходят только на 1Win. */
+const checkedNote = (providerSlug: string) => providerSlug === '1win-games' ? '' : `Наличие студии сверили по каталогам AskGamblers и LCB ${formatRuDate(CASINO_LISTS_CHECKED_AT)} года. `
 
 export interface TextSection { h: string; paragraphs: string[] }
 
@@ -69,7 +73,7 @@ export function buildGameSections(game: Game): TextSection[] {
       .filter(x => x.w !== null)
       .sort((a, b) => (a.w as number) - (b.w as number))[0]
     const paragraphs = [
-      `Игры ${game.provider} есть в ${casinos.length} казино нашего рейтинга. Выше всех по оценке — ${casinos.slice(0, 3).map(c => `${c.name} (${c.rating})`).join(', ')}. Набор игр в лобби меняется, поэтому перед депозитом найдите ${game.name} через поиск по названию.`,
+      `Игры ${game.provider} есть в ${casinos.length} казино нашего рейтинга. Выше всех по оценке — ${casinos.slice(0, 3).map(c => `${c.name} (${c.rating})`).join(', ')}. ${checkedNote(game.providerSlug)}Отдельной игры в лобби может не быть, поэтому перед депозитом найдите ${game.name} через поиск по названию.`,
     ]
     if (withReg.length && game.type === 'slot') paragraphs.push(`Попробовать игру без вложений можно с бездепозитными фриспинами: их дают ${withReg.map(c => c.name).join(', ')}. Фриспины обычно привязаны к конкретному слоту из правил акции, поэтому ${game.name} может в него не входить — проверьте условия.`)
     if (bestWager?.b) paragraphs.push(`Если играете с бонусом на депозит, самый низкий вейджер среди этих казино — у ${bestWager.c.name}: ${bestWager.b.amount}, ${bestWager.b.wagering}. ${game.type === 'slot' ? 'Слоты обычно засчитываются в отыгрыш на 100%.' : 'Ставки в краш- и live-играх часто не засчитываются в отыгрыш бонуса или засчитываются частично — уточните в правилах.'}`)
@@ -138,7 +142,7 @@ export function buildProviderSections(p: Provider): TextSection[] {
     out.push({
       h: `Где играть в игры ${p.name}`,
       paragraphs: [
-        `Игры ${p.name} доступны в ${casinos.length} казино нашего рейтинга: ${casinos.map(c => c.name).join(', ')}. Набор игр в разных казино отличается — список конкретных игр указан на странице каждой игры.`,
+        `Игры ${p.name} доступны в ${casinos.length} казино нашего рейтинга: ${casinos.map(c => c.name).join(', ')}. ${checkedNote(p.slug)}Набор игр у казино разный, поэтому нужный слот лучше сначала найти в лобби.`,
         'Перед игрой на деньги проверьте, что игра запускается с официального сервера провайдера: в правилах игры должен быть указан RTP и название разработчика.',
       ],
     })

@@ -256,7 +256,7 @@ export default function GamePage({ params }: Props) {
             </h2>
             {casinosForGame.length > 0 ? (
               <div className="space-y-3">
-                {casinosForGame.map((casino, i) => (
+                {casinosForGame.slice(0, 8).map((casino, i) => (
                   <div key={casino.slug} className="service-card p-4 flex items-center gap-4">
                     <span className="text-subtle font-700 text-sm w-6 text-center shrink-0">{i + 1}</span>
                     <BrandLogo website={casino.website} name={casino.name}
@@ -286,6 +286,11 @@ export default function GamePage({ params }: Props) {
                     </div>
                   </div>
                 ))}
+                {casinosForGame.length > 8 && (
+                  <Link href={`/providers/${game.providerSlug}`} className="inline-block text-accent hover:underline text-sm pt-1">
+                    Все {casinosForGame.length} казино с играми {game.provider}
+                  </Link>
+                )}
               </div>
             ) : (
               <div className="glass rounded-2xl border border-line p-8 text-center">
